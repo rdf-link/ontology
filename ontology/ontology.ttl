@@ -1,0 +1,197 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix :                <https://ns.rdf.link/ontology/>
+prefix dc:              <http://purl.org/dc/terms/>
+prefix foaf:            <http://xmlns.com/foaf/0.1/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix vann:            <http://purl.org/vocab/vann/>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Ontology
+<https://ns.rdf.link/ontology/>
+    a owl:Ontology ;
+    owl:versionIRI <https://ns.rdf.link/ontology/1.0.0/> ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    :title "Defining ontologies in RDF Link"@en, "Définir des ontologies avec RDF Link"@fr, "Definir ontologías con RDF Link"@es, "Definir ontologias com RDF Link"@pt ;
+    :creator [
+        :creatorName "Matthieu Bosquet" ;
+    ] ;
+    :description "Defines the terms used to describe RDF Link ontologies: their titles, creators, versions, licences and languages."@en, "Définit les termes utilisés pour décrire les ontologies RDF Link : leurs titres, créateurs, versions, licences et langues."@fr, "Define los términos utilizados para describir las ontologías de RDF Link: sus títulos, creadores, versiones, licencias e idiomas."@es, "Define os termos usados para descrever as ontologias do RDF Link: seus títulos, criadores, versões, licenças e idiomas."@pt ;
+    :issued "2026-11-14"^^xsd:date ;
+    :modified "2026-11-14"^^xsd:date ;
+    :versionInfo "1.0.0" ;
+    :license <https://creativecommons.org/licenses/by/4.0/> ;
+    :language
+        <http://publications.europa.eu/resource/authority/language/ENG>,
+        <http://publications.europa.eu/resource/authority/language/FRA>,
+        <http://publications.europa.eu/resource/authority/language/SPA>,
+        <http://publications.europa.eu/resource/authority/language/POR> ;
+    :preferredNamespacePrefix "ontology" ;
+    :preferredNamespaceUri "https://ns.rdf.link/ontology/"^^xsd:anyURI ;
+    rdfs:seeAlso <https://ontology.rdf.link/ontology/> ;
+.
+
+
+## Classes
+:Ontology
+    a owl:Class ;
+    rdfs:subClassOf owl:Ontology ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "Ontology"@en, "Ontologie"@fr, "Ontología"@es, "Ontologia"@pt ;
+    rdfs:comment "An ontology defined in RDF Link."@en, "Une ontologie définie dans RDF Link."@fr, "Una ontología definida en RDF Link."@es, "Uma ontologia definida no RDF Link."@pt ;
+.
+
+:OntologyCreator
+    a owl:Class ;
+    rdfs:subClassOf dc:Agent ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "Ontology creator"@en, "Créateur d'ontologie"@fr, "Creador de ontología"@es, "Criador de ontologia"@pt ;
+    rdfs:comment "A person or organisation that created an ontology."@en, "Une personne ou une organisation qui a créé une ontologie."@fr, "Una persona u organización que ha creado una ontología."@es, "Uma pessoa ou organização que criou uma ontologia."@pt ;
+.
+
+
+## Properties
+:backwardCompatibleWith
+    a owl:AnnotationProperty ;
+    rdfs:subPropertyOf owl:backwardCompatibleWith ;
+    rdfs:domain :Ontology ;
+    rdfs:range :Ontology ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "backward compatible with"@en, "rétrocompatible avec"@fr, "retrocompatible con"@es, "retrocompatível com"@pt ;
+    rdfs:comment "A prior version of an ontology that this version is compatible with."@en, "Une version antérieure d'une ontologie avec laquelle cette version est compatible."@fr, "Una versión anterior de una ontología con la que esta versión es compatible."@es, "Uma versão anterior de uma ontologia com a qual esta versão é compatível."@pt ;
+.
+
+:creator
+    a owl:AnnotationProperty ;
+    rdfs:subPropertyOf dc:creator ;
+    rdfs:domain :Ontology ;
+    rdfs:range :OntologyCreator ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "creator"@en, "créateur"@fr, "creador"@es, "criador"@pt ;
+    rdfs:comment "The creator of an ontology."@en, "Le créateur d'une ontologie."@fr, "El creador de una ontología."@es, "O criador de uma ontologia."@pt ;
+.
+
+:creatorName
+    a owl:AnnotationProperty ;
+    rdfs:subPropertyOf foaf:name ;
+    rdfs:domain :OntologyCreator ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "creator name"@en, "nom du créateur"@fr, "nombre del creador"@es, "nome do criador"@pt ;
+    rdfs:comment "The name of an ontology creator."@en, "Le nom du créateur d'une ontologie."@fr, "El nombre del creador de una ontología."@es, "O nome do criador de uma ontologia."@pt ;
+.
+
+:description
+    a owl:AnnotationProperty ;
+    rdfs:subPropertyOf dc:description ;
+    rdfs:domain :Ontology ;
+    rdfs:range rdf:langString ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
+    rdfs:comment "A description of an ontology."@en, "Une description d'une ontologie."@fr, "Una descripción de una ontología."@es, "Uma descrição de uma ontologia."@pt ;
+.
+
+:incompatibleWith
+    a owl:AnnotationProperty ;
+    rdfs:subPropertyOf owl:incompatibleWith ;
+    rdfs:domain :Ontology ;
+    rdfs:range :Ontology ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "incompatible with"@en, "incompatible avec"@fr, "incompatible con"@es, "incompatível com"@pt ;
+    rdfs:comment "A prior version of an ontology that this version is not compatible with."@en, "Une version antérieure d'une ontologie avec laquelle cette version n'est pas compatible."@fr, "Una versión anterior de una ontología con la que esta versión no es compatible."@es, "Uma versão anterior de uma ontologia com a qual esta versão não é compatível."@pt ;
+.
+
+:issued
+    a owl:AnnotationProperty ;
+    rdfs:subPropertyOf dc:issued ;
+    rdfs:domain :Ontology ;
+    rdfs:range xsd:date ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "issued"@en, "date de publication"@fr, "fecha de publicación"@es, "data de publicação"@pt ;
+    rdfs:comment "The date an ontology was formally issued."@en, "La date à laquelle une ontologie a été officiellement publiée."@fr, "La fecha en que una ontología se publicó oficialmente."@es, "A data em que uma ontologia foi publicada oficialmente."@pt ;
+.
+
+:language
+    a owl:AnnotationProperty ;
+    rdfs:subPropertyOf dc:language ;
+    rdfs:domain :Ontology ;
+    rdfs:range dc:LinguisticSystem ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "language"@en, "langue"@fr, "idioma"@es, "idioma"@pt ;
+    rdfs:comment "A language in which an ontology's labels and descriptions are available."@en, "Une langue dans laquelle les libellés et les descriptions d'une ontologie sont disponibles."@fr, "Un idioma en el que están disponibles las etiquetas y las descripciones de una ontología."@es, "Um idioma em que os rótulos e as descrições de uma ontologia estão disponíveis."@pt ;
+.
+
+:license
+    a owl:AnnotationProperty ;
+    rdfs:subPropertyOf dc:license ;
+    rdfs:domain :Ontology ;
+    rdfs:range dc:LicenseDocument ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "licence"@en, "licence"@fr, "licencia"@es, "licença"@pt ;
+    rdfs:comment "The licence under which an ontology is published."@en, "La licence sous laquelle une ontologie est publiée."@fr, "La licencia bajo la que se publica una ontología."@es, "A licença sob a qual uma ontologia é publicada."@pt ;
+.
+
+:modified
+    a owl:AnnotationProperty ;
+    rdfs:subPropertyOf dc:modified ;
+    rdfs:domain :Ontology ;
+    rdfs:range xsd:date ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "modified"@en, "date de modification"@fr, "fecha de modificación"@es, "data de modificação"@pt ;
+    rdfs:comment "The date an ontology was last changed."@en, "La date de la dernière modification d'une ontologie."@fr, "La fecha de la última modificación de una ontología."@es, "A data da última modificação de uma ontologia."@pt ;
+.
+
+:preferredNamespacePrefix
+    a owl:AnnotationProperty ;
+    rdfs:subPropertyOf vann:preferredNamespacePrefix ;
+    rdfs:domain :Ontology ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "preferred namespace prefix"@en, "préfixe d'espace de noms préféré"@fr, "prefijo de espacio de nombres preferido"@es, "prefixo preferencial do espaço de nomes"@pt ;
+    rdfs:comment "The preferred prefix to use when abbreviating the namespace of an ontology."@en, "Le préfixe à utiliser de préférence pour abréger l'espace de noms d'une ontologie."@fr, "El prefijo que se debe usar preferentemente para abreviar el espacio de nombres de una ontología."@es, "O prefixo preferencial a ser usado para abreviar o espaço de nomes de uma ontologia."@pt ;
+.
+
+:preferredNamespaceUri
+    a owl:AnnotationProperty ;
+    rdfs:subPropertyOf vann:preferredNamespaceUri ;
+    rdfs:domain :Ontology ;
+    rdfs:range xsd:anyURI ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "preferred namespace URI"@en, "URI d'espace de noms préféré"@fr, "URI de espacio de nombres preferido"@es, "URI preferencial do espaço de nomes"@pt ;
+    rdfs:comment "The preferred URI of the namespace of an ontology."@en, "L'URI à utiliser de préférence pour l'espace de noms d'une ontologie."@fr, "El URI que se debe usar preferentemente para el espacio de nombres de una ontología."@es, "A URI preferencial a ser usada para o espaço de nomes de uma ontologia."@pt ;
+.
+
+:priorVersion
+    a owl:AnnotationProperty ;
+    rdfs:subPropertyOf owl:priorVersion ;
+    rdfs:domain :Ontology ;
+    rdfs:range :Ontology ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "prior version"@en, "version précédente"@fr, "versión anterior"@es, "versão anterior"@pt ;
+    rdfs:comment "The previous version of an ontology."@en, "La version précédente d'une ontologie."@fr, "La versión anterior de una ontología."@es, "A versão anterior de uma ontologia."@pt ;
+.
+
+:title
+    a owl:AnnotationProperty ;
+    rdfs:subPropertyOf dc:title, rdfs:label ;
+    rdfs:domain :Ontology ;
+    rdfs:range rdf:langString ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "title"@en, "titre"@fr, "título"@es, "título"@pt ;
+    rdfs:comment "The title of an ontology."@en, "Le titre d'une ontologie."@fr, "El título de una ontología."@es, "O título de uma ontologia."@pt ;
+.
+
+:versionInfo
+    a owl:AnnotationProperty ;
+    rdfs:subPropertyOf owl:versionInfo ;
+    rdfs:domain :Ontology ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+    rdfs:label "version info"@en, "information de version"@fr, "información de versión"@es, "informações de versão"@pt ;
+    rdfs:comment "The version of an ontology."@en, "La version d'une ontologie."@fr, "La versión de una ontología."@es, "A versão de uma ontologia."@pt ;
+.
