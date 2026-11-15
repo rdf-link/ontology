@@ -163,11 +163,11 @@ Then check that:
 
 ### Automated checks
 
-[`check.js`](.github/workflows/check.js) runs in CI on every push and pull request ([`.github/workflows/check.yml`](.github/workflows/check.yml)). To run it locally:
+[`check.js`](.github/scripts/check.js) runs in CI on every push and pull request ([`.github/workflows/check.yml`](.github/workflows/check.yml)). To run it locally:
 
 ```sh
 npm install --no-save n3
-node .github/workflows/check.js
+node .github/scripts/check.js
 ```
 
 It checks that:

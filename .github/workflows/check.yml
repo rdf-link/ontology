@@ -18,4 +18,4 @@ jobs:
         with:
           node-version: 24
       - run: npm install --no-save n3@2.13.12
-      - run: node .github/workflows/check.js
+      - run: node .github/scripts/check.js

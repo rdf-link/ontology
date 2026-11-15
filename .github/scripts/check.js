@@ -11,7 +11,7 @@
 // 3. No snapshot in .version/ has ever been modified or deleted, in any
 //    commit or in the working tree. Needs the full git history.
 //
-// Usage, from the repository root: node .github/workflows/check.js
+// Usage, from the repository root: node .github/scripts/check.js
 
 const fs = require("fs");
 const path = require("path");
