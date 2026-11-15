@@ -45,7 +45,7 @@ Then come `## Namespaces`, SPARQL-style `prefix` declarations, alphabetical, IRI
 }
 ```
 
-The namespace is `https://ns.rdf.link/<name>/`, bound to `:`. The root `ontology.trig` is the exception: it defines no terms, so it binds `:` to `https://ns.rdf.link/ontology/`, whose terms describe its header.
+The namespace is `https://ns.rdf.link/<name>/`, bound to `:`. The root `ontology.trig` is the exception: it defines no terms, so it binds `:` to `https://ns.rdf.link/ontology/`, whose terms describe its header. IRIs use slash semantics, never hash: a term's IRI is the namespace followed by its local name, such as `https://ns.rdf.link/ontology/title`, so each term resolves to its own resource.
 
 
 ## Ontology definition
