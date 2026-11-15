@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+name: Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # check.js reads the full history of .version/.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save n3@2.13.12
+      - run: node .github/workflows/check.js

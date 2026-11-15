@@ -6,7 +6,7 @@ RDF Link is a family of multilingual ontologies, each in its own namespace under
 
 | File | IRI | Purpose | Documentation |
 |---|---|---|---|
-| [`ontology.ttl`](ontology.ttl) | `https://ns.rdf.link/` | Root ontology. Imports the RDF Link vocabularies. | [ontology.rdf.link/](https://ontology.rdf.link/) |
+| [`ontology.ttl`](ontology.ttl) | `https://ns.rdf.link/` | Root ontology. Imports a version of each RDF Link vocabulary. | [ontology.rdf.link/](https://ontology.rdf.link/) |
 | [`ontology/ontology.ttl`](ontology/ontology.ttl) | `https://ns.rdf.link/ontology/` | Terms for describing ontologies: title, creator, version, licence, languages. | [ontology.rdf.link/ontology/](https://ontology.rdf.link/ontology/) |
 
 
@@ -34,7 +34,7 @@ Then come these sections in order, separated by two blank lines. Leave out empty
 3. `## Classes`: alphabetical.
 4. `## Properties`: alphabetical.
 
-The namespace is `https://ns.rdf.link/<name>/`, bound to `:`.
+The namespace is `https://ns.rdf.link/<name>/`, bound to `:`. The root `ontology.ttl` is the exception: it defines no terms, so it binds `:` to `https://ns.rdf.link/ontology/`, whose terms describe its header.
 
 
 ## Ontology definition
@@ -57,9 +57,45 @@ Model the header on [`ontology/ontology.ttl`](ontology/ontology.ttl).
 ## Versioning
 
 - Semantic versions: `versionInfo "1.0.0"`.
-- The ontology IRI `https://ns.rdf.link/<name>/` is the latest version. The version IRI `https://ns.rdf.link/<name>/<version>/` is a frozen snapshot.
+- The ontology IRI `https://ns.rdf.link/<name>/` is the latest version. The version IRI `https://version.rdf.link/<name>/<version>` (no trailing slash) is a frozen snapshot. The root ontology's is `https://version.rdf.link/<version>`.
 - `issued` is the first release date. `modified` is the current version's date.
-- From the second release, add `priorVersion` and either `backwardCompatibleWith` or `incompatibleWith`.
+- From the second release, add `priorVersion` and either `backwardCompatibleWith` or `incompatibleWith`. All three take version IRIs, for example `<https://version.rdf.link/ontology/1.0.0>`, never ontology IRIs.
+
+### Imports
+
+Every `owl:imports` takes a version IRI, never an ontology IRI. A version then always pulls in the same ontologies, and an import closure never holds two versions of the same ontology, which OWL forbids.
+
+Releasing an ontology therefore means releasing every ontology that imports it, up to the root. Each importer takes the largest bump among its changed imports: a patch release of an import gives a patch release, a breaking release gives a major one.
+
+### Version snapshots
+
+A version of an ontology is a named graph: its name is the version IRI, and it contains the ontology as released at that version. Each version is stored as a TriG file that mirrors its version IRI:
+
+| Source | Version IRI | Snapshot |
+|---|---|---|
+| `<path>/ontology.ttl` | `https://version.rdf.link/<path>/<version>` | `.version/<path>/<version>.trig` |
+| `ontology.ttl` | `https://version.rdf.link/1.0.0` | [`.version/1.0.0.trig`](.version/1.0.0.trig) |
+| `ontology/ontology.ttl` | `https://version.rdf.link/ontology/1.0.0` | [`.version/ontology/1.0.0.trig`](.version/ontology/1.0.0.trig) |
+
+A snapshot keeps the source's SPDX header and `## Namespaces` section, then a `## Graph` section holding the rest of the file, indented by four spaces, inside the named graph:
+
+```trig
+## Graph
+<https://version.rdf.link/ontology/1.0.0> {
+    ## Ontology
+    <https://ns.rdf.link/ontology/>
+        a owl:Ontology ;
+        ...
+    .
+}
+```
+
+Never edit or delete a released snapshot. Every source always matches the snapshot of its current version, so any edit to a source is a new release:
+
+1. Bump `versionInfo`, `owl:versionIRI` and `modified` in the source file, and add `priorVersion` and a compatibility link.
+2. Release every importer in turn (see [Imports](#imports)).
+3. Add each new snapshot alongside the earlier ones.
+4. Run the [automated checks](#automated-checks).
 
 
 ## Defining terms
@@ -123,7 +159,27 @@ Then check that:
 - the header matches [`ontology/ontology.ttl`](ontology/ontology.ttl);
 - all text is in all four languages;
 - every property has a range, and no domain misclassifies;
-- the root `ontology.ttl` imports any new vocabulary.
+- the root `ontology.ttl` imports the current version IRI of every vocabulary.
+
+### Automated checks
+
+[`check.js`](.github/workflows/check.js) runs in CI on every push and pull request ([`.github/workflows/check.yml`](.github/workflows/check.yml)). To run it locally:
+
+```sh
+npm install --no-save n3
+node .github/workflows/check.js
+```
+
+It checks that:
+
+1. **Every `.ttl` and `.trig` file parses.**
+2. **Every source matches its current version.** For `ontology.ttl` and every `<name>/ontology.ttl`:
+   - every `owl:imports` is a version IRI that has a snapshot;
+   - the version IRI matches the file's path and `versionInfo`;
+   - the snapshot exists, holds a single graph named by the version IRI, and that graph holds exactly the source's triples.
+3. **Released versions are never edited.** No file in `.version/` has been modified, deleted or renamed in any commit, or in the working tree. This reads the full git history, so CI checks out with `fetch-depth: 0`.
+
+It prints any differences and exits with status 1 if a check fails.
 
 
 ## Documentation
@@ -146,7 +202,14 @@ For this to keep working:
 - Keep [`CNAME`](CNAME) set to `ontology.rdf.link`.
 - Link between pages with relative links to `.md` files. GitHub Pages rewrites them to the published pages.
 
-GitHub Pages only serves static files: it can't do content negotiation. Dereferencing the `https://ns.rdf.link/` IRIs is handled separately.
+GitHub Pages only serves static files: it can't do content negotiation. Dereferencing the `https://ns.rdf.link/` and `https://version.rdf.link/` IRIs is handled separately. Jekyll also skips folders starting with a dot, so `.version/` is not published to `ontology.rdf.link`.
+
+### Serving version IRIs
+
+`https://version.rdf.link/<path>/<version>` is served from `.version/<path>/<version>.trig`:
+
+- **By default, and for `text/turtle`:** the contents of the named graph, as Turtle. OWL has no named graphs: `owl:imports` reads a single graph and expects to find an ontology whose version IRI is the one it fetched. Served as TriG, the data would sit outside the default graph, and imports would find nothing.
+- **For `application/trig`:** the snapshot file as it is, with its named graph.
 
 
 ## Licence
