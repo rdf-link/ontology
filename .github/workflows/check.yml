@@ -13,9 +13,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # check.js reads the full history of .version/.
+          fetch-depth: 0 # check.js compares every release tag.
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm install --no-save n3@2.13.12
+      - run: npm install --no-save n3@2
       - run: node .github/scripts/check.js

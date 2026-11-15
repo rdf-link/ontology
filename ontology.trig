@@ -9,12 +9,12 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
 ## Graph
-<https://version.rdf.link/1.0.0> {
+<https://ns.rdf.link/1.0.0> {
     ## Ontology
     <https://ns.rdf.link/>
         a owl:Ontology ;
-        owl:imports <https://version.rdf.link/ontology/1.0.0> ;
-        owl:versionIRI <https://version.rdf.link/1.0.0> ;
+        owl:imports <https://ns.rdf.link/ontology/1.0.0> ;
+        owl:versionIRI <https://ns.rdf.link/1.0.0> ;
         rdfs:isDefinedBy <https://ns.rdf.link/> ;
         :title "RDF Link Ontology"@en, "Ontologie RDF Link"@fr, "Ontología RDF Link"@es, "Ontologia RDF Link"@pt ;
         :creator [
