@@ -59,7 +59,7 @@ Model the header on [`ontology/ontology.trig`](ontology/ontology.trig).
 
 **Values:**
 
-- **Creator:** a blank node with `creatorName`, not a string.
+- **Creator:** a blank node or IRI with `creatorName`, not a string.
 - **Languages:** IRIs from the [EU Publications Office language list](http://publications.europa.eu/resource/authority/language), declared on every ontology. Annotations don't carry over through imports.
 - **Licence:** CC BY 4.0.
 - **See also:** `https://ontology.rdf.link/<name>/`.
