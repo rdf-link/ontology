@@ -4,23 +4,31 @@
 // Repository check, run in CI on every push and pull request, and before
 // every release:
 // 1. Every RDF file is TriG and parses.
-// 2. Every ontology source is a single named graph, named by its version IRI:
-//    - its version IRI matches its path and versionInfo;
-//    - its owl:imports are all version IRIs, either released or current;
+// 2. Every versioned file is a single named graph, named by its version IRI:
+//    - an ontology's version IRI matches its path and versionInfo;
+//    - shapes and example data share their ontology's version, and shapes
+//      import the ontology at that version;
+//    - every owl:imports is a version IRI, either released or current;
+//    - after a first release, an ontology or its shapes link to the previous
+//      release with priorVersion and backwardCompatibleWith or incompatibleWith;
 //    - if its version is already released, it matches that snapshot.
-// 3. Every release tag's snapshots are unchanged in the working tree.
+// 3. Every ontology, shapes graph and example conforms to every shapes graph.
+// 4. Every release tag's snapshots are unchanged in the working tree.
 //    Needs the full git history and tags.
 //
 // Usage, from the repository root: node .github/scripts/check.js
 
 const fs = require("fs");
 const path = require("path");
-const { OWL, VERSIONINFO, NS, parse, sources, value, versionIRIFor, snapshotOf, git } = require("./ontologies");
+const rdf = require("@zazuko/env-node").default;
+const SHACLValidator = require("rdf-validate-shacl").default;
+const { OWL, LINK, VERSIONINFO, NS, parse, versioned, value, versionIRIFor, snapshotOf, priorOf, git } = require("./ontologies");
 
 let failures = 0;
 const fail = (file, message) => { failures++; console.error(`FAIL ${file}: ${message}`); };
 const ok = message => console.log(`OK   ${message}`);
 
+(async () => {
 
 // 1. Every RDF file is TriG and parses.
 
@@ -41,52 +49,81 @@ for (const file of walk(".").sort()) {
 }
 
 
-// 2. Every source is a single named graph, named by its current version IRI.
+// 2. Every versioned file is a single named graph, named by its current version IRI.
 
-console.log("\n## Sources");
+console.log("\n## Versions");
 
-// Names blank nodes by their outgoing triples, so the same data parsed from
-// two files compares equal. Enough for the non-nested blank nodes used here.
+// Names each blank node by its outgoing triples, recursively, so the same data
+// parsed from two files compares equal. Turtle and TriG blank nodes, including
+// nested ones such as RDF lists, form trees, so the recursion ends.
 const statements = quads => {
-    const term = t => t.termType === "Literal"
+    const out = {};
+    for (const q of quads) if (q.subject.termType === "BlankNode") (out[q.subject.value] ??= []).push(q);
+    const names = {};
+    const name = t => t.termType === "Literal"
         ? JSON.stringify(t.value) + (t.language ? "@" + t.language : "^^" + t.datatype.value)
-        : t.termType === "BlankNode" ? "_:" + t.value
+        : t.termType === "BlankNode"
+            ? names[t.value] ??= "[" + (out[t.value] ?? []).map(q => `<${q.predicate.value}> ${name(q.object)}`).sort().join("; ") + "]"
         : t.termType === "DefaultGraph" ? "(default)" : "<" + t.value + ">";
-    const label = {};
-    for (const q of quads) if (q.subject.termType === "BlankNode")
-        (label[q.subject.value] ??= []).push(q.predicate.value + " " + term(q.object));
-    const name = t => t.termType === "BlankNode" ? "_:[" + (label[t.value] ?? []).sort().join(";") + "]" : term(t);
-    return new Set(quads.map(q => [name(q.subject), term(q.predicate), name(q.object), term(q.graph)].join(" ")));
+    return new Set(quads.map(q => [name(q.subject), name(q.predicate), name(q.object), name(q.graph)].join(" ")));
 };
 
-const current = {}; // source -> { quads, versionIRI }
-for (const source of sources()) {
-    let quads;
-    try { quads = parse(source); } catch { continue; } // Reported above.
-    const versionIRI = value(quads, OWL + "versionIRI");
-    const expected = versionIRIFor(source, value(quads, VERSIONINFO));
-    if (versionIRI !== expected) { fail(source, `version IRI is ${versionIRI}, expected ${expected}`); continue; }
+const current = []; // { source, kind, ontology, quads, version, graph }
+for (const { source, kind, ontology } of versioned()) {
+    let quads, version;
+    try { quads = parse(source); version = value(parse(ontology), VERSIONINFO); }
+    catch { continue; } // Reported above.
+    const graph = versionIRIFor(source, version);
+
+    if (kind !== "example") {
+        const versionIRI = value(quads, OWL + "versionIRI"), info = value(quads, VERSIONINFO);
+        if (versionIRI !== graph || info !== version) {
+            fail(source, kind === "ontology"
+                ? `version IRI is ${versionIRI}, expected ${graph}`
+                : `version is ${info}, ${versionIRI}, expected ${version}, ${graph}, the version of ${ontology}`);
+            continue;
+        }
+    }
     const graphs = new Set(quads.map(q => q.graph.value));
-    if (graphs.size !== 1 || !graphs.has(versionIRI)) {
-        fail(source, `graphs are ${[...graphs].map(g => g || "(default)").join(", ")}, expected only ${versionIRI}`);
+    if (graphs.size !== 1 || !graphs.has(graph)) {
+        fail(source, `graphs are ${[...graphs].map(g => g || "(default)").join(", ")}, expected only ${graph}`);
         continue;
     }
-    current[source] = { quads, versionIRI };
+    current.push({ source, kind, ontology, quads, version, graph });
 }
-const currentIRIs = new Set(Object.values(current).map(c => c.versionIRI));
+const currentIRIs = new Set(current.filter(c => c.kind !== "example").map(c => c.graph));
 
-for (const [source, { quads, versionIRI }] of Object.entries(current)) {
+for (const { source, kind, ontology, quads, version, graph } of current) {
     let bad = false;
-    for (const q of quads.filter(q => q.predicate.value === OWL + "imports")) {
-        const iri = q.object.value;
-        if (!iri.startsWith(NS)) { bad = true; fail(source, `imports ${iri}, not an RDF Link version IRI`); }
-        else if (!currentIRIs.has(iri) && !fs.existsSync(snapshotOf(iri))) {
-            bad = true; fail(source, `imports ${iri}, which is neither released nor current`);
+
+    if (kind !== "example") {
+        for (const q of quads.filter(q => q.predicate.value === OWL + "imports")) {
+            const iri = q.object.value;
+            if (!iri.startsWith(NS)) { bad = true; fail(source, `imports ${iri}, not an RDF Link version IRI`); }
+            else if (!currentIRIs.has(iri) && !fs.existsSync(snapshotOf(iri))) {
+                bad = true; fail(source, `imports ${iri}, which is neither released nor current`);
+            }
+        }
+
+        const prior = priorOf(source, version);
+        const links = p => quads.filter(q => q.predicate.value === LINK + p).map(q => q.object.value);
+        const want = prior ? [versionIRIFor(source, prior)] : [];
+        const got = { priorVersion: links("priorVersion"), compatibility: [...links("backwardCompatibleWith"), ...links("incompatibleWith")] };
+        for (const [p, values] of Object.entries(got)) if (values.join() !== want.join()) {
+            bad = true;
+            fail(source, `${p} is ${values.join(", ") || "missing"}, expected ${want.join() || "none before the first release"}`);
         }
     }
 
-    const snapshot = snapshotOf(versionIRI);
-    if (!fs.existsSync(snapshot)) { if (!bad) ok(`${source} is ${versionIRI}, not yet released`); continue; }
+    if (kind === "shapes") {
+        const imported = versionIRIFor(ontology, version);
+        if (!quads.some(q => q.predicate.value === OWL + "imports" && q.object.value === imported)) {
+            bad = true; fail(source, `does not import ${imported}, the ontology at the same version`);
+        }
+    }
+
+    const snapshot = snapshotOf(graph);
+    if (!fs.existsSync(snapshot)) { if (!bad) ok(`${source} is ${graph}, not yet released`); continue; }
 
     let snapshotQuads;
     try { snapshotQuads = parse(snapshot); } catch { continue; } // Reported above.
@@ -100,7 +137,28 @@ for (const [source, { quads, versionIRI }] of Object.entries(current)) {
 }
 
 
-// 3. Every release tag's snapshots are unchanged.
+// 3. Everything conforms to the shapes.
+
+console.log("\n## Shapes");
+
+// The quads of a file, moved to the default graph, as a dataset.
+const dataset = quads => rdf.dataset(quads.map(q => rdf.quad(q.subject, q.predicate, q.object)));
+
+const shapes = current.filter(c => c.kind === "shapes");
+if (shapes.length) {
+    // Imports are not followed: each file is validated on its own.
+    const validator = new SHACLValidator(dataset(shapes.flatMap(s => s.quads)),
+        { factory: rdf, importGraph: async () => rdf.dataset() });
+    for (const { source, quads } of current) {
+        const report = await validator.validate(dataset(quads));
+        for (const r of report.results)
+            fail(source, `${r.focusNode?.value} ${r.path?.value ?? ""} ${r.sourceConstraintComponent.value.split("#")[1]}`);
+        if (report.conforms) ok(`${source} conforms to ${shapes.map(s => s.source).join(", ")}`);
+    }
+} else ok("no shapes");
+
+
+// 4. Every release tag's snapshots are unchanged.
 
 console.log("\n## Releases");
 
@@ -110,11 +168,11 @@ if (git("rev-parse", "--is-shallow-repository").trim() === "true")
 const tags = git("tag", "--list").split("\n").filter(Boolean);
 for (const tag of tags) {
     const root = path.join(".version", tag + ".trig");
-    try { git("cat-file", "-e", `${tag}:${root}`); }
+    try { git("cat-file", "-e", `refs/tags/${tag}:${root}`); }
     catch { fail(tag, `tag has no root snapshot ${root}`); continue; }
 
     // Renames count as a deletion plus an addition.
-    const changed = git("diff", tag, "--no-renames", "--diff-filter=MDT", "--name-only", "--", ".version")
+    const changed = git("diff", `refs/tags/${tag}`, "--no-renames", "--diff-filter=MDT", "--name-only", "--", ".version")
         .split("\n").filter(Boolean);
     for (const file of changed) fail(file, `released in ${tag}, since modified or deleted`);
     if (!changed.length) ok(`${tag} unchanged`);
@@ -122,3 +180,5 @@ for (const tag of tags) {
 if (!tags.length) ok("no releases yet");
 
 process.exit(failures ? 1 : 0);
+
+})();

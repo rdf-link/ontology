@@ -10,6 +10,15 @@ RDF Link is a family of multilingual ontologies, each in its own namespace under
 | [`ontology/ontology.trig`](ontology/ontology.trig) | `https://ns.rdf.link/ontology/` | Terms for describing ontologies: title, creator, version, licence, languages. | [ontology.rdf.link/ontology/](https://ontology.rdf.link/ontology/) |
 
 
+## Shapes
+
+An ontology that defines classes and properties also has [SHACL](https://www.w3.org/TR/shacl/) shapes, and example data that conforms to them, in its folder. The shapes for `https://ns.rdf.link/<name>/` form an ontology of their own, `https://ns.rdf.link/<name>/shapes`. Ontologies never import their shapes: the shapes import the ontology.
+
+| Shapes | IRI | Validates | Example | Documentation |
+|---|---|---|---|---|
+| [`ontology/shapes.trig`](ontology/shapes.trig) | `https://ns.rdf.link/ontology/shapes` | `https://ns.rdf.link/ontology/` | [`ontology/example.trig`](ontology/example.trig) | [ontology.rdf.link/ontology/#shapes](https://ontology.rdf.link/ontology/#shapes) |
+
+
 ## Principles
 
 1. **Multilingual.** Every term is labelled and described in English, French, Spanish and Brazilian Portuguese.
@@ -47,6 +56,19 @@ Then come `## Namespaces`, SPARQL-style `prefix` declarations, alphabetical, IRI
 
 The namespace is `https://ns.rdf.link/<name>/`, bound to `:`. The root `ontology.trig` is the exception: it defines no terms, so it binds `:` to `https://ns.rdf.link/ontology/`, whose terms describe its header.
 
+### Shapes and examples
+
+An ontology folder can also hold, in the same layout:
+
+- `<name>/shapes.trig`: the shapes, in a named graph `https://ns.rdf.link/<name>/shapes/<version>`, their version IRI. The namespace `https://ns.rdf.link/<name>/shapes/` is bound to `:`, and the ontology's namespace to its preferred prefix. Inside the graph come `## Ontology`, the header described like any ontology's, so the shapes conform to the shapes that check ontologies, then `## Shapes`.
+- `<name>/example.trig`: data that conforms to the shapes, in a named graph `https://ns.rdf.link/<name>/example/<version>`.
+
+In `## Shapes`, alphabetical, there is one `sh:NodeShape` per class, named `<Class>Shape`. Each node shape:
+
+- targets its class, and the subjects of every property whose domain is that class, since the data may not state the class;
+- has an `rdfs:label` and `rdfs:comment` in all four languages;
+- has one property shape per property, each with an `sh:name` in all four languages.
+
 
 ## Ontology definition
 
@@ -71,6 +93,7 @@ Model the header on [`ontology/ontology.trig`](ontology/ontology.trig).
 - The ontology IRI `https://ns.rdf.link/<name>/` is the latest version. The version IRI `https://ns.rdf.link/<name>/<version>` (no trailing slash) names one version, and is also the name of the graph that holds it. The root ontology's is `https://ns.rdf.link/<version>`.
 - `issued` is the first release date. `modified` is the current version's date.
 - From the second release, add `priorVersion` and either `backwardCompatibleWith` or `incompatibleWith`. All three take version IRIs, for example `<https://ns.rdf.link/ontology/1.0.0>`, never ontology IRIs.
+- Shapes and example data share their ontology's version. For version `<version>` of `https://ns.rdf.link/<name>/`, the shapes have `versionInfo "<version>"`, import `https://ns.rdf.link/<name>/<version>`, and are named `https://ns.rdf.link/<name>/shapes/<version>`. The example data's graph is `https://ns.rdf.link/<name>/example/<version>`. Bumping an ontology therefore bumps its shapes and example too, even when they don't change. Shapes link to their own prior version, for example `<https://ns.rdf.link/ontology/shapes/1.0.0>`.
 
 ### Imports
 
@@ -84,18 +107,20 @@ A release is a version of the root ontology. It is tagged with that version, for
 
 To release:
 
-1. Bump `versionInfo`, `owl:versionIRI`, the graph name and `modified` of every changed ontology, and add `priorVersion` and a compatibility link.
+1. Bump `versionInfo`, `owl:versionIRI`, the graph name and `modified` of every changed ontology, and add `priorVersion` and a compatibility link. Do the same for its shapes, and bump its example's graph name.
 2. Do the same for every importer in turn, up to the root (see [Imports](#imports)). The root changes with every release.
 3. Merge to `main` with the [automated checks](#automated-checks) passing.
 4. Run the **Release** workflow ([`.github/workflows/release.yml`](.github/workflows/release.yml)) from the Actions tab.
 
-The workflow copies every ontology whose version has no snapshot yet to `.version/`, where the path mirrors the version IRI:
+The workflow copies every ontology, shapes graph and example whose version has no snapshot yet to `.version/`, where the path mirrors the version IRI:
 
 | Version IRI | Snapshot |
 |---|---|
 | `https://ns.rdf.link/<path>/<version>` | `.version/<path>/<version>.trig` |
 | `https://ns.rdf.link/1.0.0` | `.version/1.0.0.trig` |
 | `https://ns.rdf.link/ontology/1.0.0` | `.version/ontology/1.0.0.trig` |
+| `https://ns.rdf.link/ontology/shapes/1.0.0` | `.version/ontology/shapes/1.0.0.trig` |
+| `https://ns.rdf.link/ontology/example/1.0.0` | `.version/ontology/example/1.0.0.trig` |
 
 Then it commits the snapshots to `main`, tags that commit with the root version and publishes the GitHub release. It refuses a version that is already tagged.
 
@@ -170,19 +195,21 @@ Then check that:
 [`check.js`](.github/scripts/check.js) runs in CI on every push and pull request ([`.github/workflows/check.yml`](.github/workflows/check.yml)), and before every release. To run it locally:
 
 ```sh
-npm install --no-save n3
+npm install --no-save n3@2 rdf-validate-shacl@0.6 @zazuko/env-node@3
 node .github/scripts/check.js
 ```
 
 It checks that:
 
 1. **Every RDF file is TriG and parses.**
-2. **Every source is its current version.** For `ontology.trig` and every `<name>/ontology.trig`:
-   - the version IRI matches the file's path and `versionInfo`;
+2. **Every file is its current version.** For `ontology.trig`, every `<name>/ontology.trig`, and every `<name>/shapes.trig` and `<name>/example.trig`:
+   - the version IRI matches the file's path and `versionInfo`, and shapes and examples are at their ontology's version;
    - the file holds a single graph, named by the version IRI;
-   - every `owl:imports` is a version IRI that is either released or the current version of a source;
+   - every `owl:imports` is a version IRI that is either released or the current version of a file, and shapes import their ontology at the same version;
+   - after a first release, an ontology or its shapes link to the latest earlier snapshot with `priorVersion` and a compatibility link;
    - if the version is already released, the file holds exactly the snapshot's quads.
-3. **Releases are never edited.** For every tag, no file in `.version/` at that tag has since been modified, deleted or renamed. This reads the tags, so CI checks out with `fetch-depth: 0`.
+3. **Everything conforms to the shapes.** Every ontology, shapes graph and example, each on its own, conforms to all the shapes graphs together.
+4. **Releases are never edited.** For every tag, no file in `.version/` at that tag has since been modified, deleted or renamed. This reads the tags, so CI checks out with `fetch-depth: 0`.
 
 It prints any differences and exits with status 1 if a check fails.
 
@@ -196,10 +223,12 @@ The repository documents itself. GitHub Pages publishes it to `https://ontology.
 | `README.md` | `https://ontology.rdf.link/` |
 | `<name>/README.md` | `https://ontology.rdf.link/<name>/` |
 | `<name>/ontology.trig` | `https://ontology.rdf.link/<name>/ontology.trig` |
+| `<name>/shapes.trig` | `https://ontology.rdf.link/<name>/shapes.trig` |
+| `<name>/example.trig` | `https://ontology.rdf.link/<name>/example.trig` |
 
-Each ontology's `rdfs:seeAlso` points to its published page, so the data links to its own documentation.
+Each ontology's `rdfs:seeAlso` points to its published page, so the data links to its own documentation. Shapes are documented in a `## Shapes` section of their ontology's page, and their `rdfs:seeAlso` is `https://ontology.rdf.link/<name>/#shapes`.
 
-To add an ontology, create `<name>/ontology.trig` and `<name>/README.md`, and add a row to [Ontologies](#ontologies).
+To add an ontology, create `<name>/ontology.trig` and `<name>/README.md`, and add a row to [Ontologies](#ontologies). If it defines classes and properties, also create `<name>/shapes.trig` and `<name>/example.trig`, document the shapes in its `README.md`, and add a row to [Shapes](#shapes).
 
 For this to keep working:
 
@@ -212,7 +241,8 @@ GitHub Pages only serves static files: it can't do content negotiation. Derefere
 ### Serving ontology IRIs
 
 - `https://ns.rdf.link/<path>/` is served from `<path>/ontology.trig`, the latest version.
-- `https://ns.rdf.link/<path>/<version>` is served from `.version/<path>/<version>.trig`.
+- `https://ns.rdf.link/<name>/shapes` and `https://ns.rdf.link/<name>/example` are served from `<name>/shapes.trig` and `<name>/example.trig`, the latest versions.
+- `https://ns.rdf.link/<path>/<version>` is served from `.version/<path>/<version>.trig`. This covers shapes and examples too, for example `https://ns.rdf.link/ontology/shapes/1.0.0` from `.version/ontology/shapes/1.0.0.trig`.
 
 Either way:
 

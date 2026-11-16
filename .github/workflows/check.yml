@@ -17,5 +17,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm install --no-save n3@2
+      - run: npm install --no-save n3@2 rdf-validate-shacl@0.6 @zazuko/env-node@3
       - run: node .github/scripts/check.js
