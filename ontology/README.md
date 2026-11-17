@@ -9,7 +9,30 @@ Defines the terms used to describe RDF Link ontologies: their titles, creators, 
 
 ## Shapes
 
-SHACL shapes that check the description of an RDF Link ontology: its title, creator, version, licence and languages. Every ontology in this repository, and these shapes themselves, conform to them.
+SHACL shapes that check an RDF Link ontology: its description, its classes and properties, and its shapes. Every ontology in this repository, and these shapes themselves, conform to them.
+
+Text in all four languages means exactly one language-tagged string in each of `en`, `fr`, `es` and `pt`.
+
+
+### `ClassShape`
+
+Targets `owl:Class`.
+
+| Property | Constraint |
+|---|---|
+| `rdfs:subClassOf` | at least one IRI |
+| `rdfs:isDefinedBy` | exactly one IRI |
+| `rdfs:label`, `rdfs:comment` | text in all four languages |
+
+
+### `NodeShapeShape`
+
+Targets `sh:NodeShape`.
+
+| Property | Constraint |
+|---|---|
+| `rdfs:isDefinedBy` | exactly one IRI |
+| `rdfs:label`, `rdfs:comment` | text in all four languages |
 
 
 ### `OntologyShape`
@@ -21,7 +44,7 @@ Targets `ontology:Ontology` and the subject of any property whose domain it is.
 | `rdf:type` | includes `owl:Ontology` |
 | `owl:imports` | IRIs |
 | `owl:versionIRI` | exactly one IRI |
-| `title`, `description` | at least one language-tagged string, at most one per language |
+| `title`, `description` | text in all four languages |
 | `creator` | at least one, an IRI or blank node conforming to `OntologyCreatorShape` |
 | `issued` | exactly one `xsd:date`, no later than `modified` |
 | `modified` | exactly one `xsd:date` |
@@ -43,3 +66,25 @@ Targets `ontology:OntologyCreator` and the subject of `creatorName`.
 | Property | Constraint |
 |---|---|
 | `creatorName` | exactly one non-empty `xsd:string` |
+
+
+### `PropertyShape`
+
+Targets `owl:AnnotationProperty`, `owl:DatatypeProperty` and `owl:ObjectProperty`.
+
+| Property | Constraint |
+|---|---|
+| `rdfs:subPropertyOf` | at least one IRI |
+| `rdfs:range` | at least one IRI |
+| `rdfs:isDefinedBy` | exactly one IRI |
+| `rdfs:label`, `rdfs:comment` | text in all four languages |
+
+
+### `PropertyShapeShape`
+
+Targets `sh:PropertyShape` and the object of `sh:property`.
+
+| Property | Constraint |
+|---|---|
+| `sh:path` | exactly one |
+| `sh:name` | text in all four languages |

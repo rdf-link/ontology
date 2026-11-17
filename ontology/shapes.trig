@@ -8,25 +8,26 @@ prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
 prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix vann:            <http://purl.org/vocab/vann/>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
 ## Graph
-<https://ns.rdf.link/ontology/shapes/1.0.0> {
+<https://ns.rdf.link/ontology/shapes/0.1.0> {
     ## Ontology
-    <https://ns.rdf.link/ontology/shapes>
+    <https://ns.rdf.link/ontology/shapes/>
         a owl:Ontology ;
-        owl:imports <https://ns.rdf.link/ontology/1.0.0> ;
-        owl:versionIRI <https://ns.rdf.link/ontology/shapes/1.0.0> ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes> ;
+        owl:imports <https://ns.rdf.link/ontology/0.1.0> ;
+        owl:versionIRI <https://ns.rdf.link/ontology/shapes/0.1.0> ;
+        rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes/> ;
         ontology:title "Shapes for defining ontologies in RDF Link"@en, "Formes pour définir des ontologies avec RDF Link"@fr, "Formas para definir ontologías con RDF Link"@es, "Formas para definir ontologias com RDF Link"@pt ;
         ontology:creator [
             ontology:creatorName "Matthieu Bosquet" ;
         ] ;
-        ontology:description "SHACL shapes that check the description of an RDF Link ontology: its title, creator, version, licence and languages."@en, "Des formes SHACL qui vérifient la description d'une ontologie RDF Link : son titre, son créateur, sa version, sa licence et ses langues."@fr, "Formas SHACL que comprueban la descripción de una ontología de RDF Link: su título, su creador, su versión, su licencia y sus idiomas."@es, "Formas SHACL que verificam a descrição de uma ontologia do RDF Link: seu título, seu criador, sua versão, sua licença e seus idiomas."@pt ;
+        ontology:description "SHACL shapes that check an RDF Link ontology: its description, its classes and properties, and its shapes."@en, "Des formes SHACL qui vérifient une ontologie RDF Link : sa description, ses classes et propriétés, et ses formes."@fr, "Formas SHACL que comprueban una ontología de RDF Link: su descripción, sus clases y propiedades, y sus formas."@es, "Formas SHACL que verificam uma ontologia do RDF Link: sua descrição, suas classes e propriedades, e suas formas."@pt ;
         ontology:issued "2026-11-15"^^xsd:date ;
         ontology:modified "2026-11-15"^^xsd:date ;
-        ontology:versionInfo "1.0.0" ;
+        ontology:versionInfo "0.1.0" ;
         ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
         ontology:language
             <http://publications.europa.eu/resource/authority/language/ENG>,
@@ -35,16 +36,84 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             <http://publications.europa.eu/resource/authority/language/POR> ;
         ontology:preferredNamespacePrefix "ontology-shapes" ;
         ontology:preferredNamespaceUri "https://ns.rdf.link/ontology/shapes/"^^xsd:anyURI ;
+        ontology:example <https://example.rdf.link/ontology/shapes/0.1.0/recipe> ;
         rdfs:seeAlso <https://ontology.rdf.link/ontology/#shapes> ;
     .
 
 
     ## Shapes
+    :ClassShape
+        a sh:NodeShape ;
+        sh:targetClass owl:Class ;
+        rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes/> ;
+        rdfs:label "Class shape"@en, "Forme de classe"@fr, "Forma de clase"@es, "Forma de classe"@pt ;
+        rdfs:comment "The constraints on the definition of a class."@en, "Les contraintes sur la définition d'une classe."@fr, "Las restricciones sobre la definición de una clase."@es, "As restrições sobre a definição de uma classe."@pt ;
+        sh:property [
+            sh:path rdfs:subClassOf ;
+            sh:name "subclass of"@en, "sous-classe de"@fr, "subclase de"@es, "subclasse de"@pt ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path rdfs:isDefinedBy ;
+            sh:name "defined by"@en, "défini par"@fr, "definido por"@es, "definido por"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path rdfs:label ;
+            sh:name "label"@en, "libellé"@fr, "etiqueta"@es, "rótulo"@pt ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
+            sh:uniqueLang true ;
+        ], [
+            sh:path rdfs:comment ;
+            sh:name "comment"@en, "commentaire"@fr, "comentario"@es, "comentário"@pt ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
+            sh:uniqueLang true ;
+        ] ;
+    .
+
+    :NodeShapeShape
+        a sh:NodeShape ;
+        sh:targetClass sh:NodeShape ;
+        rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes/> ;
+        rdfs:label "Node shape shape"@en, "Forme de forme de nœud"@fr, "Forma de forma de nodo"@es, "Forma de forma de nó"@pt ;
+        rdfs:comment "The constraints on the definition of a node shape."@en, "Les contraintes sur la définition d'une forme de nœud."@fr, "Las restricciones sobre la definición de una forma de nodo."@es, "As restrições sobre a definição de uma forma de nó."@pt ;
+        sh:property [
+            sh:path rdfs:isDefinedBy ;
+            sh:name "defined by"@en, "défini par"@fr, "definido por"@es, "definido por"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path rdfs:label ;
+            sh:name "label"@en, "libellé"@fr, "etiqueta"@es, "rótulo"@pt ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
+            sh:uniqueLang true ;
+        ], [
+            sh:path rdfs:comment ;
+            sh:name "comment"@en, "commentaire"@fr, "comentario"@es, "comentário"@pt ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
+            sh:uniqueLang true ;
+        ] ;
+    .
+
     :OntologyCreatorShape
         a sh:NodeShape ;
         sh:targetClass ontology:OntologyCreator ;
         sh:targetSubjectsOf ontology:creatorName ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes> ;
+        rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes/> ;
         rdfs:label "Ontology creator shape"@en, "Forme de créateur d'ontologie"@fr, "Forma de creador de ontología"@es, "Forma de criador de ontologia"@pt ;
         rdfs:comment "The constraints on the description of an ontology creator."@en, "Les contraintes sur la description du créateur d'une ontologie."@fr, "Las restricciones sobre la descripción del creador de una ontología."@es, "As restrições sobre a descrição do criador de uma ontologia."@pt ;
         sh:property [
@@ -64,6 +133,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             ontology:backwardCompatibleWith,
             ontology:creator,
             ontology:description,
+            ontology:example,
             ontology:incompatibleWith,
             ontology:issued,
             ontology:language,
@@ -74,7 +144,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             ontology:priorVersion,
             ontology:title,
             ontology:versionInfo ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes> ;
+        rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes/> ;
         rdfs:label "Ontology shape"@en, "Forme d'ontologie"@fr, "Forma de ontología"@es, "Forma de ontologia"@pt ;
         rdfs:comment "The constraints on the description of an ontology."@en, "Les contraintes sur la description d'une ontologie."@fr, "Las restricciones sobre la descripción de una ontología."@es, "As restrições sobre a descrição de uma ontologia."@pt ;
         sh:message "An ontology with a prior version must state whether it is backward compatible with it."@en, "Une ontologie qui a une version précédente doit indiquer si elle est rétrocompatible avec elle."@fr, "Una ontología con una versión anterior debe indicar si es retrocompatible con ella."@es, "Uma ontologia com uma versão anterior deve indicar se é retrocompatível com ela."@pt ;
@@ -100,8 +170,10 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ], [
             sh:path ontology:title ;
             sh:name "title"@en, "titre"@fr, "título"@es, "título"@pt ;
-            sh:minCount 1 ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
             sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
             sh:uniqueLang true ;
         ], [
             sh:path ontology:creator ;
@@ -112,9 +184,15 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ], [
             sh:path ontology:description ;
             sh:name "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
-            sh:minCount 1 ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
             sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
             sh:uniqueLang true ;
+        ], [
+            sh:path ontology:example ;
+            sh:name "example"@en, "exemple"@fr, "ejemplo"@es, "exemplo"@pt ;
+            sh:nodeKind sh:IRI ;
         ], [
             sh:path ontology:issued ;
             sh:name "issued"@en, "date de publication"@fr, "fecha de publicación"@es, "data de publicação"@pt ;
@@ -179,6 +257,70 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:name "see also"@en, "voir aussi"@fr, "véase también"@es, "veja também"@pt ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
+        ] ;
+    .
+
+    :PropertyShape
+        a sh:NodeShape ;
+        sh:targetClass owl:AnnotationProperty, owl:DatatypeProperty, owl:ObjectProperty ;
+        rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes/> ;
+        rdfs:label "Property shape"@en, "Forme de propriété"@fr, "Forma de propiedad"@es, "Forma de propriedade"@pt ;
+        rdfs:comment "The constraints on the definition of a property."@en, "Les contraintes sur la définition d'une propriété."@fr, "Las restricciones sobre la definición de una propiedad."@es, "As restrições sobre a definição de uma propriedade."@pt ;
+        sh:property [
+            sh:path rdfs:subPropertyOf ;
+            sh:name "subproperty of"@en, "sous-propriété de"@fr, "subpropiedad de"@es, "subpropriedade de"@pt ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path rdfs:range ;
+            sh:name "range"@en, "co-domaine"@fr, "rango"@es, "contradomínio"@pt ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path rdfs:isDefinedBy ;
+            sh:name "defined by"@en, "défini par"@fr, "definido por"@es, "definido por"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path rdfs:label ;
+            sh:name "label"@en, "libellé"@fr, "etiqueta"@es, "rótulo"@pt ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
+            sh:uniqueLang true ;
+        ], [
+            sh:path rdfs:comment ;
+            sh:name "comment"@en, "commentaire"@fr, "comentario"@es, "comentário"@pt ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
+            sh:uniqueLang true ;
+        ] ;
+    .
+
+    :PropertyShapeShape
+        a sh:NodeShape ;
+        sh:targetClass sh:PropertyShape ;
+        sh:targetObjectsOf sh:property ;
+        rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes/> ;
+        rdfs:label "Property shape shape"@en, "Forme de forme de propriété"@fr, "Forma de forma de propiedad"@es, "Forma de forma de propriedade"@pt ;
+        rdfs:comment "The constraints on the definition of a property shape."@en, "Les contraintes sur la définition d'une forme de propriété."@fr, "Las restricciones sobre la definición de una forma de propiedad."@es, "As restrições sobre a definição de uma forma de propriedade."@pt ;
+        sh:property [
+            sh:path sh:path ;
+            sh:name "path"@en, "chemin"@fr, "ruta"@es, "caminho"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+        ], [
+            sh:path sh:name ;
+            sh:name "name"@en, "nom"@fr, "nombre"@es, "nome"@pt ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
+            sh:uniqueLang true ;
         ] ;
     .
 }

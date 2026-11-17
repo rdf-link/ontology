@@ -45,7 +45,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:subClassOf owl:Ontology ;
         rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
         rdfs:label "Ontology"@en, "Ontologie"@fr, "Ontología"@es, "Ontologia"@pt ;
-        rdfs:comment "An ontology defined in RDF Link."@en, "Une ontologie définie dans RDF Link."@fr, "Una ontología definida en RDF Link."@es, "Uma ontologia definida no RDF Link."@pt ;
+        rdfs:comment "An ontology described with RDF Link terms."@en, "Une ontologie décrite avec les termes de RDF Link."@fr, "Una ontología descrita con los términos de RDF Link."@es, "Uma ontologia descrita com os termos do RDF Link."@pt ;
     .
 
     :OntologyCreator
@@ -62,7 +62,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         a owl:AnnotationProperty ;
         rdfs:subPropertyOf owl:backwardCompatibleWith ;
         rdfs:domain :Ontology ;
-        rdfs:range :Ontology ;
+        rdfs:range owl:Ontology ;
         rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
         rdfs:label "backward compatible with"@en, "rétrocompatible avec"@fr, "retrocompatible con"@es, "retrocompatível com"@pt ;
         rdfs:comment "A prior version of an ontology that this version is compatible with."@en, "Une version antérieure d'une ontologie avec laquelle cette version est compatible."@fr, "Una versión anterior de una ontología con la que esta versión es compatible."@es, "Uma versão anterior de uma ontologia com a qual esta versão é compatível."@pt ;
@@ -98,11 +98,21 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:comment "A description of an ontology."@en, "Une description d'une ontologie."@fr, "Una descripción de una ontología."@es, "Uma descrição de uma ontologia."@pt ;
     .
 
+    :example
+        a owl:AnnotationProperty ;
+        rdfs:subPropertyOf vann:example ;
+        rdfs:domain :Ontology ;
+        rdfs:range rdfs:Resource ;
+        rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+        rdfs:label "example"@en, "exemple"@fr, "ejemplo"@es, "exemplo"@pt ;
+        rdfs:comment "A resource, such as a named graph of example data, that illustrates the use of an ontology."@en, "Une ressource, comme un graphe nommé de données d'exemple, qui illustre l'utilisation d'une ontologie."@fr, "Un recurso, como un grafo con nombre de datos de ejemplo, que ilustra el uso de una ontología."@es, "Um recurso, como um grafo nomeado de dados de exemplo, que ilustra o uso de uma ontologia."@pt ;
+    .
+
     :incompatibleWith
         a owl:AnnotationProperty ;
         rdfs:subPropertyOf owl:incompatibleWith ;
         rdfs:domain :Ontology ;
-        rdfs:range :Ontology ;
+        rdfs:range owl:Ontology ;
         rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
         rdfs:label "incompatible with"@en, "incompatible avec"@fr, "incompatible con"@es, "incompatível com"@pt ;
         rdfs:comment "A prior version of an ontology that this version is not compatible with."@en, "Une version antérieure d'une ontologie avec laquelle cette version n'est pas compatible."@fr, "Una versión anterior de una ontología con la que esta versión no es compatible."@es, "Uma versão anterior de uma ontologia com a qual esta versão não é compatível."@pt ;
@@ -172,7 +182,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         a owl:AnnotationProperty ;
         rdfs:subPropertyOf owl:priorVersion ;
         rdfs:domain :Ontology ;
-        rdfs:range :Ontology ;
+        rdfs:range owl:Ontology ;
         rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
         rdfs:label "prior version"@en, "version précédente"@fr, "versión anterior"@es, "versão anterior"@pt ;
         rdfs:comment "The previous version of an ontology."@en, "La version précédente d'une ontologie."@fr, "La versión anterior de una ontología."@es, "A versão anterior de uma ontologia."@pt ;

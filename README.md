@@ -1,30 +1,57 @@
 # RDF Link
 
-RDF Link is a family of multilingual ontologies, each in its own namespace under `https://ns.rdf.link/`, following the principles below.
+[RDF Link](https://ns.rdf.link/) is a family of multilingual ontologies following the principles below.
 
 ## Ontologies
 
-| File | IRI | Purpose | Documentation |
-|---|---|---|---|
-| [`ontology.trig`](ontology.trig) | `https://ns.rdf.link/` | Root ontology. Imports a version of each RDF Link vocabulary. | [ontology.rdf.link/](https://ontology.rdf.link/) |
-| [`ontology/ontology.trig`](ontology/ontology.trig) | `https://ns.rdf.link/ontology/` | Terms for describing ontologies: title, creator, version, licence, languages. | [ontology.rdf.link/ontology/](https://ontology.rdf.link/ontology/) |
+The root ontology imports a version of each vocabulary contributing to the namespace `https://ns.rdf.link/`.
+
+The namespace uses exclusively 303 URIs.
+
+Ontologies IRIs end in `/`.
 
 
 ## Shapes
 
-An ontology that defines classes and properties also has [SHACL](https://www.w3.org/TR/shacl/) shapes, and example data that conforms to them, in its folder. The shapes for `https://ns.rdf.link/<name>/` form an ontology of their own, `https://ns.rdf.link/<name>/shapes`. Ontologies never import their shapes: the shapes import the ontology.
+Ontologies that define classes and properties correspond to a [SHACL](https://www.w3.org/TR/shacl/) shapes ontology.
 
-| Shapes | IRI | Validates | Example | Documentation |
-|---|---|---|---|---|
-| [`ontology/shapes.trig`](ontology/shapes.trig) | `https://ns.rdf.link/ontology/shapes` | `https://ns.rdf.link/ontology/` | [`ontology/example.trig`](ontology/example.trig) | [ontology.rdf.link/ontology/#shapes](https://ontology.rdf.link/ontology/#shapes) |
+The shapes ontology for `<namespace>/<ontology>/` is found at `<namespace>/<ontology>/shapes/`.
+
+A Shape ontology imports its corresponding ontology version.
 
 
-## Principles
+## Example data
 
-1. **Multilingual.** Every term is labelled and described in English, French, Spanish and Brazilian Portuguese.
-2. **RDF Link terms first.** Use standard terms directly only where RDF Link has no equivalent, or where tools require them.
-3. **RDFS inference.** Each RDF Link term specialises a standard term, so stores with RDFS inference also see the Dublin Core, OWL, VANN and FOAF triples.
-4. **Only true inferences.** Domains and ranges never let inference derive a false triple.
+Shapes ontologies have corresponding example data graphs that correspond to their defined shapes.
+
+Shapes ontologies point to corresponding example data graphs via `vann:example`.
+
+The example data graphs for `<namespace>/<name>/shapes/<version>` live in `<example-namespace>/<name>/shapes/<version>/<example-id>`.
+
+Some example data graphs will be valid, others will illustrate validation errors.
+
+The RDF Link namespace for example data graphs is `https://example.rdf.link/`.
+
+Example data graphs point to their corresponding shapes graph via `sh:shapesGraph`.
+
+
+## Versioning
+
+Versions are stored in named graphs ending in their semantic versioning number `MAJOR.MINOR.PATCH`. For example: `https://ns.rdf.link/0.17.0`.
+
+An ontology always starts at version `0.1.0`, signaling early development, where anything may change at any time. The first major version `1.0.0` should only be released after significant usage and testing.
+
+Each ontology version has corresponding semantically versioned shapes and example data.
+
+
+## Internationalisation
+
+Every term defined by RDF Link ontologies is labelled and described in at least English, French, Spanish and Brazilian Portuguese.
+
+
+## Inferencing
+
+Domains and ranges never let inference derive a false triple.
 
 
 ## File layout
@@ -68,6 +95,20 @@ In `## Shapes`, alphabetical, there is one `sh:NodeShape` per class, named `<Cla
 - targets its class, and the subjects of every property whose domain is that class, since the data may not state the class;
 - has an `rdfs:label` and `rdfs:comment` in all four languages;
 - has one property shape per property, each with an `sh:name` in all four languages.
+
+A standard class can have a shape too, named the same way: `ClassShape` checks every `owl:Class`. Never target `rdfs:Class` or `rdf:Property`, since RDFS inference gives those types to every standard term the ontology specialises.
+
+
+### Tests
+
+`.github/tests/<name>/<case>.trig` holds data that must not conform to the shapes of `https://ns.rdf.link/<name>/`. Each file breaks one rule, is named for it, and states every result it expects in a comment line:
+
+```trig
+# The title is missing its Portuguese translation.
+# Expect: MinCountConstraintComponent https://ns.rdf.link/ontology/title
+```
+
+An expectation is a SHACL constraint component, then the path of the property shape that fails, left out for a constraint on the node itself. Tests are not versioned or published: write the data in the default graph. Add a test with every new constraint.
 
 
 ## Ontology definition
@@ -174,6 +215,8 @@ Every property has a range.
 | URI literals | `xsd:anyURI` |
 | Resources | The target class. Use an IRI or blank node, never a literal. |
 
+Under RDFS inference, a range classifies every value, and a shape that targets the class then checks it. Use an RDF Link class only when every value is described as its shape requires. `creator` has the range `OntologyCreator`, since a creator is described where it is used. `priorVersion` has the range `owl:Ontology`, since an earlier version is only named, not described.
+
 
 ## Checking a file
 
@@ -183,12 +226,11 @@ Parse it with [N3.js](https://github.com/rdfjs/N3.js) (`npm install n3`):
 node -e 'const {Parser}=require("n3");console.log(new Parser({format:"TriG"}).parse(require("fs").readFileSync(process.argv[1],"utf8")).length,"quads OK")' ontology/ontology.trig
 ```
 
-Then check that:
+Then run the [automated checks](#automated-checks), and check what they can't:
 
-- the header matches [`ontology/ontology.trig`](ontology/ontology.trig);
-- all text is in all four languages;
-- every property has a range, and no domain misclassifies;
-- the root `ontology.trig` imports the current version IRI of every vocabulary.
+- no domain or range misclassifies;
+- translations read naturally;
+- the file follows the [layout](#file-layout).
 
 ### Automated checks
 
@@ -205,11 +247,15 @@ It checks that:
 2. **Every file is its current version.** For `ontology.trig`, every `<name>/ontology.trig`, and every `<name>/shapes.trig` and `<name>/example.trig`:
    - the version IRI matches the file's path and `versionInfo`, and shapes and examples are at their ontology's version;
    - the file holds a single graph, named by the version IRI;
-   - every `owl:imports` is a version IRI that is either released or the current version of a file, and shapes import their ontology at the same version;
+   - every `owl:imports` is a version IRI that is either released or the current version of a file, shapes import their ontology at the same version, and the root ontology imports the current version of every other ontology;
    - after a first release, an ontology or its shapes link to the latest earlier snapshot with `priorVersion` and a compatibility link;
    - if the version is already released, the file holds exactly the snapshot's quads.
-3. **Everything conforms to the shapes.** Every ontology, shapes graph and example, each on its own, conforms to all the shapes graphs together.
-4. **Releases are never edited.** For every tag, no file in `.version/` at that tag has since been modified, deleted or renamed. This reads the tags, so CI checks out with `fetch-depth: 0`.
+3. **Every term is defined.** Every `https://ns.rdf.link/` IRI used in a file or a test is an ontology, class, property or shape defined in the current files, or a current or released version IRI. This catches misspelt terms.
+4. **Shapes cover, accept and reject.**
+   - Every class an ontology defines has its `<Class>Shape`, which targets the class and, for every property whose domain it is, targets its subjects and has a property shape.
+   - Every ontology, shapes graph and example, each on its own, conforms to all the shapes graphs together. The shapes check the header, every class and property, and every node shape and property shape, including their four languages.
+   - Every [test](#tests) fails with exactly the results it expects.
+5. **Releases are never edited.** For every tag, no file in `.version/` at that tag has since been modified, deleted or renamed. This reads the tags, so CI checks out with `fetch-depth: 0`.
 
 It prints any differences and exits with status 1 if a check fails.
 
@@ -228,7 +274,7 @@ The repository documents itself. GitHub Pages publishes it to `https://ontology.
 
 Each ontology's `rdfs:seeAlso` points to its published page, so the data links to its own documentation. Shapes are documented in a `## Shapes` section of their ontology's page, and their `rdfs:seeAlso` is `https://ontology.rdf.link/<name>/#shapes`.
 
-To add an ontology, create `<name>/ontology.trig` and `<name>/README.md`, and add a row to [Ontologies](#ontologies). If it defines classes and properties, also create `<name>/shapes.trig` and `<name>/example.trig`, document the shapes in its `README.md`, and add a row to [Shapes](#shapes).
+To add an ontology, create `<name>/ontology.trig` and `<name>/README.md`, and add a row to [Ontologies](#ontologies). If it defines classes and properties, also create `<name>/shapes.trig`, `<name>/example.trig` and [tests](#tests) in `.github/tests/<name>/`, document the shapes in its `README.md`, and add a row to [Shapes](#shapes).
 
 For this to keep working:
 
@@ -248,6 +294,14 @@ Either way:
 
 - **By default, and for `text/turtle`:** the contents of the named graph, as Turtle. OWL has no named graphs: `owl:imports` reads a single graph and expects to find an ontology whose version IRI is the one it fetched. Served as TriG, the data would sit outside the default graph, and imports would find nothing.
 - **For `application/trig`:** the file as it is, with its named graph.
+
+
+## Contents
+
+| File | IRI | Purpose |
+|---|---|---|
+| [`ontology.trig`](ontology.trig) | `https://ns.rdf.link/` | Root ontology. Imports a version of each RDF Link vocabulary. |
+| [`ontology/ontology.trig`](ontology/ontology.trig) | `https://ns.rdf.link/ontology/` | Terms for describing ontologies. |
 
 
 ## Licence
