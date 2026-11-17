@@ -1,26 +1,61 @@
 # RDF Link
 
-[RDF Link](https://ns.rdf.link/) is a family of multilingual ontologies following the principles below.
+[RDF Link](https://ns.rdf.link/) is a family of multilingual [OWL](https://en.wikipedia.org/wiki/Web_Ontology_Language) ontologies following the principles below, it is envisaged to be [FAIR](https://en.wikipedia.org/wiki/FAIR_data).
+
+[RDF](https://en.wikipedia.org/wiki/Resource_Description_Framework) is at the heart of [Semantic Web](https://en.wikipedia.org/wiki/Semantic_Web) technologies, extending the [World Wide Web](https://en.wikipedia.org/wiki/World_Wide_Web) to make [Internet](https://en.wikipedia.org/wiki/Internet) data [machine-readable](https://en.wikipedia.org/wiki/Machine-readable_medium_and_data), enabling [decentralisation](https://en.wikipedia.org/wiki/Decentralized_web) and [federated querying](https://en.wikipedia.org/wiki/SPARQL) accross [trusted](https://en.wikipedia.org/wiki/Wikipedia:Trust_network) and [reliable](https://en.wikipedia.org/wiki/Wikipedia:Reliable_sources) data sources.
+
+***Note: This document uses [RFC 6570: URI Template](https://www.rfc-editor.org/info/rfc6570/) to define IRI naming conventions.***
+
+## Namespace
+
+Namespaces start at the root of the NS subdomain: `https://ns.example.org/`.
+
+Namespaces define ontologies whose IRIs end in slash: `https://ns.example.org/{ontology}/`.
+
+Namespaces use exclusively 303 IRIs.
+
+Namespaces serve the root ontology at their base.
+
+Namespaces are flat because information is not hierarchical, it is a graph.
+
+The root ontology imports a version of each ontology defined in its namespace.
+
+Namespace ontologies use lowercase hyphenated names for their namespace segment: `https://ns.example.org/{example-hyphenated-name-ontology}/`.
+
 
 ## Ontologies
 
-The root ontology imports a version of each vocabulary contributing to the namespace `https://ns.rdf.link/`.
+Ontologies are OWL: `<https://ns.example.org/{ontology-name}/> a owl:Ontology .`.
 
-The namespace uses exclusively 303 URIs.
+Ontologies are defined by themselves: `<https://ns.example.org/{ontology-name}/> rdfs:isDefinedBy <https://ns.example.org/{ontology-name}/> .`.
 
-Ontologies IRIs end in `/`.
+Ontologies relate to their documentation: `<https://ns.example.org/{ontology-name}/> rdfs:seeAlso <https://ontology.example.org/{ontology-name}/> .`.
+
+### Versioning
+
+Ontologies are versioned using semantic version numbers: `<https://ns.example.org/{ontology-name}/> owl:versionInfo "{MAJOR}.{MINOR}.{PATCH}"`.
+
+Ontologies start on a minor version: `0.1.0` (signaling early development, where anything may change at any time).
+
+Ontologies reach their first major version only after significant usage and testing: `1.0.0`.
+
+Ontologies are version controlled in [TriG files](https://en.wikipedia.org/wiki/TriG_(syntax)): `ontology.trig`.
+
+Ontologies versions are created in the named graph corresponding to their version: `<https://ns.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}> { <https://ns.example.org/{ontology-name}/> a owl:Ontology . }`.
+
+Ontologies' version IRI is the named graph they are created in: `<https://ns.example.org/{ontology-name}/> owl:versionIRI <https://ns.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}>`.
 
 
-## Shapes
+### Shapes
 
-Ontologies that define classes and properties correspond to a [SHACL](https://www.w3.org/TR/shacl/) shapes ontology.
+Shapes are written using the [Shapes Constraint Language (SHACL)](https://www.w3.org/TR/shacl/).
 
-The shapes ontology for `<namespace>/<ontology>/` is found at `<namespace>/<ontology>/shapes/`.
+Shapes graphs are OWL ontologies via their version IRI: `<https://ns.example.org/{ontology-name-shapes}/> a owl:Ontology ; owl:versionIRI <https://ns.example.org/{ontology-name-shapes}/{MAJOR}.{MINOR}.{PATCH}> .`.
 
-A Shape ontology imports its corresponding ontology version.
+Shapes ontologies imports their corresponding ontology version: `<https://ns.example.org/{ontology-name-shapes}/> owl:imports <https://ns.example.org/{ontology-name}/> .`.
 
 
-## Example data
+### Example data
 
 Shapes ontologies have corresponding example data graphs that correspond to their defined shapes.
 
@@ -35,19 +70,22 @@ The RDF Link namespace for example data graphs is `https://example.rdf.link/`.
 Example data graphs point to their corresponding shapes graph via `sh:shapesGraph`.
 
 
-## Versioning
-
-Versions are stored in named graphs ending in their semantic versioning number `MAJOR.MINOR.PATCH`. For example: `https://ns.rdf.link/0.17.0`.
-
-An ontology always starts at version `0.1.0`, signaling early development, where anything may change at any time. The first major version `1.0.0` should only be released after significant usage and testing.
-
-Each ontology version has corresponding semantically versioned shapes and example data.
-
-
 ## Internationalisation
 
 Every term defined by RDF Link ontologies is labelled and described in at least English, French, Spanish and Brazilian Portuguese.
 
+
+## Property order
+
+```
+<x>
+    a owl:Ontology ;
+    rdfs:isDefinedBy <https://ns.rdf.link/> ;
+    rdfs:seeAlso <https://ontology.rdf.link/> ;
+    owl:imports <https://ns.rdf.link/ontology/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    owl:versionIRI <https://ns.rdf.link/0.1.0> ;
+```
 
 ## Inferencing
 
@@ -170,7 +208,7 @@ Never write or edit `.version/` by hand. Once a version is released, its source 
 
 ## Defining terms
 
-Order the statements as: type, superclass or superproperty, domain, range, `rdfs:isDefinedBy`, `rdfs:label`, `rdfs:comment`.
+Order the statements as: type, superclass or superproperty, `rdfs:isDefinedBy`, domain, range, `rdfs:label`, `rdfs:comment`.
 
 ```trig
 :issued

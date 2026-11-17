@@ -13,9 +13,11 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     ## Ontology
     <https://ns.rdf.link/>
         a owl:Ontology ;
-        owl:imports <https://ns.rdf.link/ontology/0.1.0> ;
-        owl:versionIRI <https://ns.rdf.link/0.1.0> ;
         rdfs:isDefinedBy <https://ns.rdf.link/> ;
+        rdfs:seeAlso <https://ontology.rdf.link/> ;
+        owl:imports <https://ns.rdf.link/ontology/0.1.0> ;
+        owl:versionInfo "0.1.0" ;
+        owl:versionIRI <https://ns.rdf.link/0.1.0> ;
         :title "RDF Link Ontology"@en, "Ontologie RDF Link"@fr, "Ontología RDF Link"@es, "Ontologia RDF Link"@pt ;
         :creator [
             :creatorName "Matthieu Bosquet" ;
@@ -23,7 +25,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         :description "The RDF Link ontology brings together vocabularies that make up RDF Link. All of its terms are labelled and described in several languages."@en, "L'ontologie RDF Link rassemble les vocabulaires qui composent RDF Link. Tous ses termes sont nommés et décrits en plusieurs langues."@fr, "La ontología RDF Link reúne los vocabularios que componen RDF Link. Todos sus términos están etiquetados y descritos en varios idiomas."@es, "A ontologia RDF Link reúne os vocabulários que compõem o RDF Link. Todos os seus termos estão rotulados e descritos em vários idiomas."@pt ;
         :issued "2026-11-14"^^xsd:date ;
         :modified "2026-11-14"^^xsd:date ;
-        :versionInfo "0.1.0" ;
         :license <https://creativecommons.org/licenses/by/4.0/> ;
         :language
             <http://publications.europa.eu/resource/authority/language/ENG>,
@@ -32,6 +33,5 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             <http://publications.europa.eu/resource/authority/language/POR> ;
         :preferredNamespacePrefix "link" ;
         :preferredNamespaceUri "https://ns.rdf.link/"^^xsd:anyURI ;
-        rdfs:seeAlso <https://ontology.rdf.link/> ;
     .
 }

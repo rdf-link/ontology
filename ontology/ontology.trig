@@ -17,8 +17,10 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     ## Ontology
     <https://ns.rdf.link/ontology/>
         a owl:Ontology ;
-        owl:versionIRI <https://ns.rdf.link/ontology/1.0.0> ;
         rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+        rdfs:seeAlso <https://ontology.rdf.link/ontology/> ;
+        owl:versionInfo "1.0.0" ;
+        owl:versionIRI <https://ns.rdf.link/ontology/1.0.0> ;
         :title "Defining ontologies in RDF Link"@en, "Définir des ontologies avec RDF Link"@fr, "Definir ontologías con RDF Link"@es, "Definir ontologias com RDF Link"@pt ;
         :creator [
             :creatorName "Matthieu Bosquet" ;
@@ -26,7 +28,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         :description "Defines the terms used to describe RDF Link ontologies: their titles, creators, versions, licences and languages."@en, "Définit les termes utilisés pour décrire les ontologies RDF Link : leurs titres, créateurs, versions, licences et langues."@fr, "Define los términos utilizados para describir las ontologías de RDF Link: sus títulos, creadores, versiones, licencias e idiomas."@es, "Define os termos usados para descrever as ontologias do RDF Link: seus títulos, criadores, versões, licenças e idiomas."@pt ;
         :issued "2026-11-14"^^xsd:date ;
         :modified "2026-11-14"^^xsd:date ;
-        :versionInfo "1.0.0" ;
         :license <https://creativecommons.org/licenses/by/4.0/> ;
         :language
             <http://publications.europa.eu/resource/authority/language/ENG>,
@@ -35,7 +36,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             <http://publications.europa.eu/resource/authority/language/POR> ;
         :preferredNamespacePrefix "ontology" ;
         :preferredNamespaceUri "https://ns.rdf.link/ontology/"^^xsd:anyURI ;
-        rdfs:seeAlso <https://ontology.rdf.link/ontology/> ;
     .
 
 
@@ -196,15 +196,5 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
         rdfs:label "title"@en, "titre"@fr, "título"@es, "título"@pt ;
         rdfs:comment "The title of an ontology."@en, "Le titre d'une ontologie."@fr, "El título de una ontología."@es, "O título de uma ontologia."@pt ;
-    .
-
-    :versionInfo
-        a owl:AnnotationProperty ;
-        rdfs:subPropertyOf owl:versionInfo ;
-        rdfs:domain :Ontology ;
-        rdfs:range xsd:string ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
-        rdfs:label "version info"@en, "information de version"@fr, "información de versión"@es, "informações de versão"@pt ;
-        rdfs:comment "The version of an ontology."@en, "La version d'une ontologie."@fr, "La versión de una ontología."@es, "A versão de uma ontologia."@pt ;
     .
 }
