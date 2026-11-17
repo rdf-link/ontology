@@ -25,6 +25,24 @@ Targets `owl:Class`.
 | `rdfs:label`, `rdfs:comment` | text in all four languages |
 
 
+### `DeclaredLanguageTextShape`
+
+Targets the subject of `language`.
+
+A [SHACL-SPARQL](https://www.w3.org/TR/shacl/#sparql-constraints) constraint, so it needs a validator that supports SHACL-SPARQL, such as [`shacl-engine`](https://github.com/rdf-ext/shacl-engine) with its SPARQL plugin. Validators that only support SHACL Core skip it.
+
+| Property | Constraint |
+|---|---|
+| `title`, `description` | at least one string in each declared `language`, tagged with its ISO 639-1 code or a subtag of it, such as `pt` or `pt-BR` |
+
+The constraint maps each of these [EU language authority](http://publications.europa.eu/resource/authority/language) entries, such as `<http://publications.europa.eu/resource/authority/language/POR>`, to its tag, such as `pt`, taken from the entry's ISO 639-1 notation:
+
+- the 24 official EU languages: Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Irish, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Slovak, Slovenian, Spanish and Swedish;
+- 33 of the most spoken other languages: Amharic, Arabic, Bengali, Burmese, Chinese, Filipino (`fil`, which has no ISO 639-1 code), Gujarati, Hausa, Hindi, Indonesian, Japanese, Javanese, Kannada, Korean, Malay, Malayalam, Marathi, Odia, Pashto, Persian, Punjabi, Russian, Swahili, Tagalog, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Uzbek, Vietnamese and Yoruba.
+
+Declared languages outside that mapping are not checked.
+
+
 ### `NodeShapeShape`
 
 Targets `sh:NodeShape`.
@@ -44,7 +62,7 @@ Targets `ontology:Ontology` and the subject of any property whose domain it is.
 | `rdf:type` | includes `owl:Ontology` |
 | `owl:imports` | IRIs |
 | `owl:versionIRI` | exactly one IRI |
-| `title`, `description` | text in all four languages |
+| `title`, `description` | at least one language-tagged string, at most one per language tag |
 | `creator` | at least one, an IRI or blank node conforming to `OntologyCreatorShape` |
 | `issued` | exactly one `xsd:date`, no later than `modified` |
 | `modified` | exactly one `xsd:date` |

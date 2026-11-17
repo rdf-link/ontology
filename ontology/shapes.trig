@@ -26,7 +26,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ] ;
         ontology:description "SHACL shapes that check an RDF Link ontology: its description, its classes and properties, and its shapes."@en, "Des formes SHACL qui vérifient une ontologie RDF Link : sa description, ses classes et propriétés, et ses formes."@fr, "Formas SHACL que comprueban una ontología de RDF Link: su descripción, sus clases y propiedades, y sus formas."@es, "Formas SHACL que verificam uma ontologia do RDF Link: sua descrição, suas classes e propriedades, e suas formas."@pt ;
         ontology:issued "2026-11-15"^^xsd:date ;
-        ontology:modified "2026-11-15"^^xsd:date ;
+        ontology:modified "2026-11-17"^^xsd:date ;
         ontology:versionInfo "0.1.0" ;
         ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
         ontology:language
@@ -38,6 +38,10 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ontology:preferredNamespaceUri "https://ns.rdf.link/ontology/shapes/"^^xsd:anyURI ;
         ontology:example <https://example.rdf.link/ontology/shapes/0.1.0/recipe> ;
         rdfs:seeAlso <https://ontology.rdf.link/ontology/#shapes> ;
+        sh:declare [
+            sh:prefix "ontology" ;
+            sh:namespace "https://ns.rdf.link/ontology/"^^xsd:anyURI ;
+        ] ;
     .
 
 
@@ -75,6 +79,89 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:datatype rdf:langString ;
             sh:languageIn ( "en" "fr" "es" "pt" ) ;
             sh:uniqueLang true ;
+        ] ;
+    .
+
+    :DeclaredLanguageTextShape
+        a sh:NodeShape ;
+        sh:targetSubjectsOf ontology:language ;
+        rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes/> ;
+        rdfs:label "Declared language text shape"@en, "Forme de texte des langues déclarées"@fr, "Forma de texto de los idiomas declarados"@es, "Forma de texto dos idiomas declarados"@pt ;
+        rdfs:comment "The constraints on the text of an ontology in each language it declares."@en, "Les contraintes sur le texte d'une ontologie dans chaque langue qu'elle déclare."@fr, "Las restricciones sobre el texto de una ontología en cada idioma que declara."@es, "As restrições sobre o texto de uma ontologia em cada idioma que declara."@pt ;
+        sh:sparql [
+            a sh:SPARQLConstraint ;
+            sh:message "The ontology declares {?value} but has no {?path} in that language."@en, "L'ontologie déclare {?value} mais n'a pas de {?path} dans cette langue."@fr, "La ontología declara {?value} pero no tiene {?path} en ese idioma."@es, "A ontologia declara {?value} mas não tem {?path} nesse idioma."@pt ;
+            sh:prefixes <https://ns.rdf.link/ontology/shapes/> ;
+            sh:select """
+                SELECT $this ?path ?value
+                WHERE {
+                    $this ontology:language ?value .
+                    VALUES (?value ?tag) {
+                        (<http://publications.europa.eu/resource/authority/language/AMH> "am")
+                        (<http://publications.europa.eu/resource/authority/language/ARA> "ar")
+                        (<http://publications.europa.eu/resource/authority/language/BEN> "bn")
+                        (<http://publications.europa.eu/resource/authority/language/BUL> "bg")
+                        (<http://publications.europa.eu/resource/authority/language/CES> "cs")
+                        (<http://publications.europa.eu/resource/authority/language/DAN> "da")
+                        (<http://publications.europa.eu/resource/authority/language/DEU> "de")
+                        (<http://publications.europa.eu/resource/authority/language/ELL> "el")
+                        (<http://publications.europa.eu/resource/authority/language/ENG> "en")
+                        (<http://publications.europa.eu/resource/authority/language/EST> "et")
+                        (<http://publications.europa.eu/resource/authority/language/FAS> "fa")
+                        (<http://publications.europa.eu/resource/authority/language/FIL> "fil")
+                        (<http://publications.europa.eu/resource/authority/language/FIN> "fi")
+                        (<http://publications.europa.eu/resource/authority/language/FRA> "fr")
+                        (<http://publications.europa.eu/resource/authority/language/GLE> "ga")
+                        (<http://publications.europa.eu/resource/authority/language/GUJ> "gu")
+                        (<http://publications.europa.eu/resource/authority/language/HAU> "ha")
+                        (<http://publications.europa.eu/resource/authority/language/HIN> "hi")
+                        (<http://publications.europa.eu/resource/authority/language/HRV> "hr")
+                        (<http://publications.europa.eu/resource/authority/language/HUN> "hu")
+                        (<http://publications.europa.eu/resource/authority/language/IND> "id")
+                        (<http://publications.europa.eu/resource/authority/language/ITA> "it")
+                        (<http://publications.europa.eu/resource/authority/language/JAV> "jv")
+                        (<http://publications.europa.eu/resource/authority/language/JPN> "ja")
+                        (<http://publications.europa.eu/resource/authority/language/KAN> "kn")
+                        (<http://publications.europa.eu/resource/authority/language/KOR> "ko")
+                        (<http://publications.europa.eu/resource/authority/language/LAV> "lv")
+                        (<http://publications.europa.eu/resource/authority/language/LIT> "lt")
+                        (<http://publications.europa.eu/resource/authority/language/MAL> "ml")
+                        (<http://publications.europa.eu/resource/authority/language/MAR> "mr")
+                        (<http://publications.europa.eu/resource/authority/language/MLT> "mt")
+                        (<http://publications.europa.eu/resource/authority/language/MSA> "ms")
+                        (<http://publications.europa.eu/resource/authority/language/MYA> "my")
+                        (<http://publications.europa.eu/resource/authority/language/NLD> "nl")
+                        (<http://publications.europa.eu/resource/authority/language/ORI> "or")
+                        (<http://publications.europa.eu/resource/authority/language/PAN> "pa")
+                        (<http://publications.europa.eu/resource/authority/language/POL> "pl")
+                        (<http://publications.europa.eu/resource/authority/language/POR> "pt")
+                        (<http://publications.europa.eu/resource/authority/language/PUS> "ps")
+                        (<http://publications.europa.eu/resource/authority/language/RON> "ro")
+                        (<http://publications.europa.eu/resource/authority/language/RUS> "ru")
+                        (<http://publications.europa.eu/resource/authority/language/SLK> "sk")
+                        (<http://publications.europa.eu/resource/authority/language/SLV> "sl")
+                        (<http://publications.europa.eu/resource/authority/language/SPA> "es")
+                        (<http://publications.europa.eu/resource/authority/language/SWA> "sw")
+                        (<http://publications.europa.eu/resource/authority/language/SWE> "sv")
+                        (<http://publications.europa.eu/resource/authority/language/TAM> "ta")
+                        (<http://publications.europa.eu/resource/authority/language/TEL> "te")
+                        (<http://publications.europa.eu/resource/authority/language/TGL> "tl")
+                        (<http://publications.europa.eu/resource/authority/language/THA> "th")
+                        (<http://publications.europa.eu/resource/authority/language/TUR> "tr")
+                        (<http://publications.europa.eu/resource/authority/language/UKR> "uk")
+                        (<http://publications.europa.eu/resource/authority/language/URD> "ur")
+                        (<http://publications.europa.eu/resource/authority/language/UZB> "uz")
+                        (<http://publications.europa.eu/resource/authority/language/VIE> "vi")
+                        (<http://publications.europa.eu/resource/authority/language/YOR> "yo")
+                        (<http://publications.europa.eu/resource/authority/language/ZHO> "zh")
+                    }
+                    VALUES ?path { ontology:title ontology:description }
+                    FILTER NOT EXISTS {
+                        $this ?path ?text .
+                        FILTER (langMatches(lang(?text), ?tag))
+                    }
+                }
+            """ ;
         ] ;
     .
 
@@ -170,10 +257,8 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ], [
             sh:path ontology:title ;
             sh:name "title"@en, "titre"@fr, "título"@es, "título"@pt ;
-            sh:minCount 4 ;
-            sh:maxCount 4 ;
+            sh:minCount 1 ;
             sh:datatype rdf:langString ;
-            sh:languageIn ( "en" "fr" "es" "pt" ) ;
             sh:uniqueLang true ;
         ], [
             sh:path ontology:creator ;
@@ -184,10 +269,8 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ], [
             sh:path ontology:description ;
             sh:name "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
-            sh:minCount 4 ;
-            sh:maxCount 4 ;
+            sh:minCount 1 ;
             sh:datatype rdf:langString ;
-            sh:languageIn ( "en" "fr" "es" "pt" ) ;
             sh:uniqueLang true ;
         ], [
             sh:path ontology:example ;
