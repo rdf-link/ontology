@@ -37,7 +37,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             <http://publications.europa.eu/resource/authority/language/POR> ;
         ontology:preferredNamespacePrefix "ontology-shapes" ;
         ontology:preferredNamespaceUri "https://ns.rdf.link/ontology-shapes/"^^xsd:anyURI ;
-        ontology:example <https://example.rdf.link/ontology-shapes/0.1.0/recipe> ;
         sh:declare [
             sh:prefix "ontology" ;
             sh:namespace "https://ns.rdf.link/ontology/"^^xsd:anyURI ;
@@ -229,8 +228,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             ontology:preferredNamespacePrefix,
             ontology:preferredNamespaceUri,
             ontology:priorVersion,
-            ontology:title,
-            ontology:versionInfo ;
+            ontology:title ;
         rdfs:isDefinedBy <https://ns.rdf.link/ontology-shapes/> ;
         rdfs:label "Ontology shape"@en, "Forme d'ontologie"@fr, "Forma de ontología"@es, "Forma de ontologia"@pt ;
         rdfs:comment "The constraints on the description of an ontology."@en, "Les contraintes sur la description d'une ontologie."@fr, "Las restricciones sobre la descripción de una ontología."@es, "As restrições sobre a descrição de uma ontologia."@pt ;
@@ -290,7 +288,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:maxCount 1 ;
             sh:datatype xsd:date ;
         ], [
-            sh:path ontology:versionInfo ;
+            sh:path owl:versionInfo ;
             sh:name "version info"@en, "information de version"@fr, "información de versión"@es, "informações de versão"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;

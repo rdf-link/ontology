@@ -13,14 +13,14 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
 ## Graph
-<https://ns.rdf.link/ontology/1.0.0> {
+<https://ns.rdf.link/ontology/0.1.0> {
     ## Ontology
     <https://ns.rdf.link/ontology/>
         a owl:Ontology ;
         rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
         rdfs:seeAlso <https://ontology.rdf.link/ontology/> ;
-        owl:versionInfo "1.0.0" ;
-        owl:versionIRI <https://ns.rdf.link/ontology/1.0.0> ;
+        owl:versionInfo "0.1.0" ;
+        owl:versionIRI <https://ns.rdf.link/ontology/0.1.0> ;
         :title "Defining ontologies in RDF Link"@en, "Définir des ontologies avec RDF Link"@fr, "Definir ontologías con RDF Link"@es, "Definir ontologias com RDF Link"@pt ;
         :creator [
             :creatorName "Matthieu Bosquet" ;
@@ -36,6 +36,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             <http://publications.europa.eu/resource/authority/language/POR> ;
         :preferredNamespacePrefix "ontology" ;
         :preferredNamespaceUri "https://ns.rdf.link/ontology/"^^xsd:anyURI ;
+        :example <https://example.rdf.link/ontology-examples/recipe/0.1.0> ;
     .
 
 

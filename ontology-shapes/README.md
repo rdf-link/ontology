@@ -1,10 +1,10 @@
-# Defining ontologies in RDF Link
+# Shapes for defining ontologies in RDF Link
 
-Defines the terms used to describe RDF Link ontologies: their titles, creators, versions, licences and languages.
+SHACL shapes that check an RDF Link ontology: its description, its classes and properties, and its shapes.
 
-- [`ontology.trig`](ontology.trig): the ontology `https://ns.rdf.link/ontology/`, version `https://ns.rdf.link/ontology/1.0.0`.
-- [`shapes.trig`](shapes.trig): its shapes `https://ns.rdf.link/ontology/shapes`, version `https://ns.rdf.link/ontology/shapes/1.0.0`.
-- [`example.trig`](example.trig): a conforming ontology description, in the graph `https://ns.rdf.link/ontology/example/1.0.0`.
+- [`ontology-shapes.trig`](ontology-shapes.trig): the shapes `https://ns.rdf.link/ontology-shapes/`, version `https://ns.rdf.link/ontology-shapes/0.1.0`.
+- [`ontology.trig`](../ontology/ontology.trig): the ontology they check, `https://ns.rdf.link/ontology/`, version `https://ns.rdf.link/ontology/0.1.0`.
+- [`ontology-examples`](../ontology-examples/README.md) and [`ontology-tests`](../ontology-tests/README.md): examples checked against these shapes, and the tests that check them.
 
 
 ## Shapes
@@ -66,7 +66,7 @@ Targets `ontology:Ontology` and the subject of any property whose domain it is.
 | `creator` | at least one, an IRI or blank node conforming to `OntologyCreatorShape` |
 | `issued` | exactly one `xsd:date`, no later than `modified` |
 | `modified` | exactly one `xsd:date` |
-| `versionInfo` | exactly one semantic version, such as `1.0.0` |
+| `owl:versionInfo` | exactly one semantic version, such as `0.1.0` |
 | `license` | exactly `<https://creativecommons.org/licenses/by/4.0/>` |
 | `language` | at least one IRI matching the [EU language authority](http://publications.europa.eu/resource/authority/language) pattern `…/language/<CODE>` |
 | `preferredNamespacePrefix` | exactly one `xsd:string` usable as a Turtle prefix |

@@ -1,0 +1,161 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix mf:              <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>
+prefix ontology:        <https://ns.rdf.link/ontology/>
+prefix ontology-shapes: <https://ns.rdf.link/ontology-shapes/>
+prefix ontology-tests:  <https://ns.rdf.link/ontology-tests/>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+# Not dereferenceable; see https://w3c.github.io/data-shapes/data-shapes-test-suite/
+prefix sht:             <http://www.w3.org/ns/shacl-test#>
+
+
+## Graph
+<https://ns.rdf.link/ontology-tests/0.1.0> {
+    ## Manifest
+    <https://ns.rdf.link/ontology-tests/>
+        a mf:Manifest ;
+        rdfs:label "RDF Link Ontology SHACL tests" ;
+        rdfs:comment "Each test validates a named graph, its data graph, against a shapes graph, and states the expected validation report. Data and shapes graphs are named graphs in this repository's TriG files." ;
+        mf:entries (
+            ontology-tests:root-ontology
+            ontology-tests:ontology-ontology
+            ontology-tests:ontology-shapes
+            ontology-tests:ontology-example-recipe
+            ontology-tests:ontology-example-menu-missing-title
+            ontology-tests:ontology-example-pantry-no-compatibility
+            ontology-tests:ontology-example-kitchen-property-without-range
+        ) ;
+    .
+
+
+    ## Ontologies
+    ontology-tests:root-ontology
+        a sht:Validate ;
+        rdfs:label "The root ontology conforms to the ontology shapes" ;
+        mf:action [
+            sht:dataGraph <https://ns.rdf.link/0.1.0> ;
+            sht:shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+        ] ;
+        mf:result [
+            a sh:ValidationReport ;
+            sh:conforms true ;
+        ] ;
+        mf:status sht:approved ;
+    .
+
+    ontology-tests:ontology-ontology
+        a sht:Validate ;
+        rdfs:label "The ontology for defining ontologies conforms to its shapes" ;
+        mf:action [
+            sht:dataGraph <https://ns.rdf.link/ontology/0.1.0> ;
+            sht:shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+        ] ;
+        mf:result [
+            a sh:ValidationReport ;
+            sh:conforms true ;
+        ] ;
+        mf:status sht:approved ;
+    .
+
+
+    ## Shapes
+    ontology-tests:ontology-shapes
+        a sht:Validate ;
+        rdfs:label "The ontology shapes conform to themselves" ;
+        mf:action [
+            sht:dataGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+            sht:shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+        ] ;
+        mf:result [
+            a sh:ValidationReport ;
+            sh:conforms true ;
+        ] ;
+        mf:status sht:approved ;
+    .
+
+
+    ## Examples
+    ontology-tests:ontology-example-recipe
+        a sht:Validate ;
+        rdfs:label "The recipe example conforms" ;
+        mf:action [
+            sht:dataGraph <https://example.rdf.link/ontology-examples/recipe/0.1.0> ;
+            sht:shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+        ] ;
+        mf:result [
+            a sh:ValidationReport ;
+            sh:conforms true ;
+        ] ;
+        mf:status sht:approved ;
+    .
+
+    ontology-tests:ontology-example-menu-missing-title
+        a sht:Validate ;
+        rdfs:label "The menu example fails, as it declares Portuguese but has no title in Portuguese" ;
+        mf:action [
+            sht:dataGraph <https://example.rdf.link/ontology-examples/menu-missing-title/0.1.0> ;
+            sht:shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+        ] ;
+        mf:result [
+            a sh:ValidationReport ;
+            sh:conforms false ;
+            sh:result [
+                a sh:ValidationResult ;
+                sh:focusNode <https://example.org/menu/> ;
+                sh:resultPath ontology:title ;
+                sh:value <http://publications.europa.eu/resource/authority/language/POR> ;
+                sh:resultSeverity sh:Violation ;
+                sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+                sh:sourceShape ontology-shapes:DeclaredLanguageTextShape ;
+            ] ;
+        ] ;
+        mf:status sht:approved ;
+    .
+
+    ontology-tests:ontology-example-pantry-no-compatibility
+        a sht:Validate ;
+        rdfs:label "The pantry example fails, as it has a prior version but does not say whether it is backward compatible with it" ;
+        mf:action [
+            sht:dataGraph <https://example.rdf.link/ontology-examples/pantry-no-compatibility/0.1.0> ;
+            sht:shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+        ] ;
+        mf:result [
+            a sh:ValidationReport ;
+            sh:conforms false ;
+            sh:result [
+                a sh:ValidationResult ;
+                sh:focusNode <https://example.org/pantry/> ;
+                sh:value <https://example.org/pantry/> ;
+                sh:resultSeverity sh:Violation ;
+                sh:sourceConstraintComponent sh:OrConstraintComponent ;
+                sh:sourceShape ontology-shapes:OntologyShape ;
+            ] ;
+        ] ;
+        mf:status sht:approved ;
+    .
+
+    ontology-tests:ontology-example-kitchen-property-without-range
+        a sht:Validate ;
+        rdfs:label "The kitchen example fails, as its property has no range" ;
+        rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of ontology-shapes:PropertyShape, which cannot be named from this graph." ;
+        mf:action [
+            sht:dataGraph <https://example.rdf.link/ontology-examples/kitchen-property-without-range/0.1.0> ;
+            sht:shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+        ] ;
+        mf:result [
+            a sh:ValidationReport ;
+            sh:conforms false ;
+            sh:result [
+                a sh:ValidationResult ;
+                sh:focusNode <https://example.org/kitchen/appliance> ;
+                sh:resultPath rdfs:range ;
+                sh:resultSeverity sh:Violation ;
+                sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            ] ;
+        ] ;
+        mf:status sht:approved ;
+    .
+}
