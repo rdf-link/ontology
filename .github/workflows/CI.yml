@@ -16,4 +16,4 @@ jobs:
         with:
           node-version: 26
       - run: npm install --no-save n3@2
-      - run: node .github/scripts/parse.js
+      - run: node .github/scripts/parse.mjs

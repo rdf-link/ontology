@@ -3,11 +3,11 @@
 
 // Checks that every tracked RDF file parses.
 //
-// Usage, from the repository root: node .github/scripts/parse.js
+// Usage, from the repository root: node .github/scripts/parse.mjs
 
-const fs = require("fs");
-const { execFileSync } = require("child_process");
-const { Parser } = require("n3");
+import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { Parser } from "n3";
 
 const formats = { ".ttl": "Turtle", ".trig": "TriG", ".nt": "N-Triples", ".nq": "N-Quads", ".n3": "N3" };
 const extension = file => file.slice(file.lastIndexOf("."));
@@ -19,7 +19,7 @@ const files = execFileSync("git", ["ls-files"], { encoding: "utf8" })
 let failures = 0;
 for (const file of files) {
     try {
-        new Parser({ format: formats[extension(file)] }).parse(fs.readFileSync(file, "utf8"));
+        new Parser({ format: formats[extension(file)] }).parse(readFileSync(file, "utf8"));
         console.log(`PARSER SUCCEEDED: ${file}`);
     } catch (error) {
         failures++;
