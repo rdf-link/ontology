@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix :                <https://ns.rdf.link/validation/>
+prefix earl:            <http://www.w3.org/ns/earl#>
+prefix mf:              <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>
+prefix ontology:        <https://ns.rdf.link/ontology/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+# Not dereferenceable; see https://w3c.github.io/data-shapes/data-shapes-test-suite/
+prefix sht:             <http://www.w3.org/ns/shacl-test#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph
+<https://ns.rdf.link/validation/0.1.0> {
+    ## Ontology
+    <https://ns.rdf.link/validation/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://ns.rdf.link/validation/> ;
+        rdfs:seeAlso <https://ontology.rdf.link/validation/> ;
+        owl:imports <https://ns.rdf.link/ontology/0.1.0> ;
+        owl:versionInfo "0.1.0" ;
+        owl:versionIRI <https://ns.rdf.link/validation/0.1.0> ;
+        ontology:title "Validating data in RDF Link"@en, "Valider des données avec RDF Link"@fr, "Validar datos con RDF Link"@es, "Validar dados com RDF Link"@pt ;
+        ontology:creator [
+            ontology:creatorName "Matthieu Bosquet" ;
+        ] ;
+        ontology:description "Defines the terms used to describe the validation of data against RDF Link shapes: test manifests, their tests and the results the tests expect."@en, "Définit les termes utilisés pour décrire la validation de données par rapport aux formes RDF Link : les manifestes de tests, leurs tests et les résultats attendus par les tests."@fr, "Define los términos utilizados para describir la validación de datos con respecto a las formas de RDF Link: los manifiestos de pruebas, sus pruebas y los resultados que esperan las pruebas."@es, "Define os termos usados para descrever a validação de dados em relação às formas do RDF Link: os manifestos de testes, seus testes e os resultados que os testes esperam."@pt ;
+        ontology:issued "2026-11-18"^^xsd:date ;
+        ontology:modified "2026-11-19"^^xsd:date ;
+        ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
+        ontology:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        ontology:preferredNamespacePrefix "validation" ;
+        ontology:preferredNamespaceUri "https://ns.rdf.link/validation/"^^xsd:anyURI ;
+        ontology:example <https://example.rdf.link/validation-examples/recipe-tests/0.1.0> ;
+    .
+
+
+    ## Classes
+    :Manifest
+        a owl:Class ;
+        rdfs:subClassOf mf:Manifest ;
+        rdfs:isDefinedBy <https://ns.rdf.link/validation/> ;
+        rdfs:label "Manifest"@en, "Manifeste"@fr, "Manifiesto"@es, "Manifesto"@pt ;
+        rdfs:comment "A list of tests that each validate data against shapes and state the expected result."@en, "Une liste de tests qui valident chacun des données par rapport à des formes et indiquent le résultat attendu."@fr, "Una lista de pruebas que validan cada una datos con respecto a unas formas e indican el resultado esperado."@es, "Uma lista de testes que validam, cada um, dados em relação a formas e indicam o resultado esperado."@pt ;
+    .
+
+    :Test
+        a owl:Class ;
+        rdfs:subClassOf earl:TestCase ;
+        rdfs:isDefinedBy <https://ns.rdf.link/validation/> ;
+        rdfs:label "Test"@en, "Test"@fr, "Prueba"@es, "Teste"@pt ;
+        rdfs:comment "A check that validates data against shapes and states the expected result."@en, "Une vérification qui valide des données par rapport à des formes et indique le résultat attendu."@fr, "Una comprobación que valida datos con respecto a unas formas e indica el resultado esperado."@es, "Uma verificação que valida dados em relação a formas e indica o resultado esperado."@pt ;
+    .
+
+    :Validation
+        a owl:Class ;
+        rdfs:subClassOf rdfs:Resource ;
+        rdfs:isDefinedBy <https://ns.rdf.link/validation/> ;
+        rdfs:label "Validation"@en, "Validation"@fr, "Validación"@es, "Validação"@pt ;
+        rdfs:comment "A check of one data graph against one shapes graph."@en, "La vérification d'un graphe de données par rapport à un graphe de formes."@fr, "La comprobación de un grafo de datos con respecto a un grafo de formas."@es, "A verificação de um grafo de dados em relação a um grafo de formas."@pt ;
+    .
+
+
+    ## Properties
+    :dataGraph
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf sht:dataGraph ;
+        rdfs:domain :Validation ;
+        rdfs:range rdfs:Resource ;
+        rdfs:isDefinedBy <https://ns.rdf.link/validation/> ;
+        rdfs:label "data graph"@en, "graphe de données"@fr, "grafo de datos"@es, "grafo de dados"@pt ;
+        rdfs:comment "The graph of data that a validation checks."@en, "Le graphe de données que vérifie une validation."@fr, "El grafo de datos que comprueba una validación."@es, "O grafo de dados que uma validação verifica."@pt ;
+    .
+
+    :entries
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf mf:entries ;
+        rdfs:domain :Manifest ;
+        rdfs:range rdf:List ;
+        rdfs:isDefinedBy <https://ns.rdf.link/validation/> ;
+        rdfs:label "entries"@en, "entrées"@fr, "entradas"@es, "entradas"@pt ;
+        rdfs:comment "The ordered list of the tests in a manifest."@en, "La liste ordonnée des tests d'un manifeste."@fr, "La lista ordenada de las pruebas de un manifiesto."@es, "A lista ordenada dos testes de um manifesto."@pt ;
+    .
+
+    :result
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf mf:result ;
+        rdfs:domain :Test ;
+        rdfs:range sh:ValidationReport ;
+        rdfs:isDefinedBy <https://ns.rdf.link/validation/> ;
+        rdfs:label "result"@en, "résultat"@fr, "resultado"@es, "resultado"@pt ;
+        rdfs:comment "The validation report that a test expects."@en, "Le rapport de validation qu'attend un test."@fr, "El informe de validación que espera una prueba."@es, "O relatório de validação que um teste espera."@pt ;
+    .
+
+    :shapesGraph
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf sht:shapesGraph ;
+        rdfs:domain :Validation ;
+        rdfs:range rdfs:Resource ;
+        rdfs:isDefinedBy <https://ns.rdf.link/validation/> ;
+        rdfs:label "shapes graph"@en, "graphe de formes"@fr, "grafo de formas"@es, "grafo de formas"@pt ;
+        rdfs:comment "The graph of shapes that a validation checks data against."@en, "Le graphe de formes par rapport auquel une validation vérifie des données."@fr, "El grafo de formas con respecto al cual una validación comprueba datos."@es, "O grafo de formas em relação ao qual uma validação verifica dados."@pt ;
+    .
+
+    :validation
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf mf:action ;
+        rdfs:domain :Test ;
+        rdfs:range :Validation ;
+        rdfs:isDefinedBy <https://ns.rdf.link/validation/> ;
+        rdfs:label "validation"@en, "validation"@fr, "validación"@es, "validação"@pt ;
+        rdfs:comment "The validation that a test runs."@en, "La validation qu'exécute un test."@fr, "La validación que ejecuta una prueba."@es, "A validação que um teste executa."@pt ;
+    .
+}

@@ -74,7 +74,7 @@ Example data graphs point to their corresponding shapes graph via `sh:shapesGrap
 
 ### Test manifest
 
-Test manifests use the [SHACL test suite](https://w3c.github.io/data-shapes/data-shapes-test-suite/) vocabulary: `<https://ns.example.org/{ontology-name}-tests/> a mf:Manifest .`.
+Test manifests use the [validation ontology](validation/validation.trig), which specialises the [SHACL test suite](https://w3c.github.io/data-shapes/data-shapes-test-suite/) vocabulary: `<https://ns.example.org/{ontology-name}-tests/> a validation:Manifest .`.
 
 Test manifests are created in the named graph corresponding to their version: `<https://ns.example.org/{ontology-name}-tests/{MAJOR}.{MINOR}.{PATCH}>`.
 
@@ -175,9 +175,9 @@ An example that fails its shapes says so in its graph heading, naming the shape 
 
 ### Tests
 
-`<name>-tests/<name>-tests.trig` holds a [SHACL test suite](https://w3c.github.io/data-shapes/data-shapes-test-suite/) manifest. Inside the graph come `## Manifest`, an `mf:Manifest` listing every test in `mf:entries`, then the tests, grouped by what they check: `## Ontologies`, `## Shapes` and `## Examples`.
+`<name>-tests/<name>-tests.trig` holds a test manifest, described with the [validation ontology](validation/validation.trig), whose namespace `https://ns.rdf.link/validation/` it binds to `:`. Inside the graph come `## Manifest`, a `:Manifest` listing every test in `:entries`, then the tests, grouped by what they check: `## Ontologies`, `## Shapes` and `## Examples`.
 
-Each test is an `sht:Validate` with an `rdfs:label`, an `mf:action` naming its `sht:dataGraph` and `sht:shapesGraph`, the `sh:ValidationReport` it expects as `mf:result`, and `mf:status sht:approved`. Data and shapes graphs are named by their version IRIs, the graph names in this repository's files. Add a test, and a failing example, with every new constraint.
+Each test has an `rdfs:label`, a `:validation` naming its `:dataGraph` and `:shapesGraph`, and the `sh:ValidationReport` it expects as `:result`. Data and shapes graphs are named by their version IRIs, the graph names in this repository's files. Add a test, and a failing example, with every new constraint.
 
 
 ## Ontology definition
@@ -373,6 +373,10 @@ Either way:
 | [`ontology-shapes/ontology-shapes.trig`](ontology-shapes/ontology-shapes.trig) | `https://ns.rdf.link/ontology-shapes/` | Shapes that check ontologies. |
 | [`ontology-examples/`](ontology-examples/README.md) | `https://example.rdf.link/ontology-examples/` | Example ontology descriptions, valid and invalid. |
 | [`ontology-tests/ontology-tests.trig`](ontology-tests/ontology-tests.trig) | `https://ns.rdf.link/ontology-tests/` | Tests of the ontologies, shapes and examples against the shapes. |
+| [`validation/validation.trig`](validation/validation.trig) | `https://ns.rdf.link/validation/` | Terms for describing data validation. |
+| [`validation-shapes/validation-shapes.trig`](validation-shapes/validation-shapes.trig) | `https://ns.rdf.link/validation-shapes/` | Shapes that check test manifests. |
+| [`validation-examples/`](validation-examples/) | `https://example.rdf.link/validation-examples/` | Example test manifests, valid and invalid. |
+| [`validation-tests/validation-tests.trig`](validation-tests/validation-tests.trig) | `https://ns.rdf.link/validation-tests/` | Tests of the validation ontology, shapes and examples. |
 
 
 ## Licence
