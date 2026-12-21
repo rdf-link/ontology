@@ -78,6 +78,11 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:datatype rdf:langString ;
             sh:languageIn ( "en" "fr" "es" "pt" ) ;
             sh:uniqueLang true ;
+        ], [
+            sh:path owl:deprecated ;
+            sh:name "deprecated"@en, "obsolète"@fr, "obsoleto"@es, "obsoleto"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:boolean ;
         ] ;
     .
 
@@ -253,6 +258,11 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
         ], [
+            sh:path owl:deprecated ;
+            sh:name "deprecated"@en, "obsolète"@fr, "obsoleto"@es, "obsoleto"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:boolean ;
+        ], [
             sh:path ontology:title ;
             sh:name "title"@en, "titre"@fr, "título"@es, "título"@pt ;
             sh:minCount 1 ;
@@ -379,6 +389,11 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:datatype rdf:langString ;
             sh:languageIn ( "en" "fr" "es" "pt" ) ;
             sh:uniqueLang true ;
+        ], [
+            sh:path owl:deprecated ;
+            sh:name "deprecated"@en, "obsolète"@fr, "obsoleto"@es, "obsoleto"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:boolean ;
         ] ;
     .
 

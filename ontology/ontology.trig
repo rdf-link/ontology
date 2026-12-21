@@ -21,6 +21,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:seeAlso <https://ontology.rdf.link/ontology/> ;
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://ns.rdf.link/ontology/0.1.0> ;
+        owl:deprecated false ;
         :title "Defining ontologies in RDF Link"@en, "Définir des ontologies avec RDF Link"@fr, "Definir ontologías con RDF Link"@es, "Definir ontologias com RDF Link"@pt ;
         :creator [
             :creatorName "Matthieu Bosquet" ;

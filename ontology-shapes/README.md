@@ -23,6 +23,7 @@ Targets `owl:Class`.
 | `rdfs:subClassOf` | at least one IRI |
 | `rdfs:isDefinedBy` | exactly one IRI |
 | `rdfs:label`, `rdfs:comment` | text in all four languages |
+| `owl:deprecated` | at most one `xsd:boolean` |
 
 
 ### `DeclaredLanguageTextShape`
@@ -62,6 +63,7 @@ Targets `ontology:Ontology` and the subject of any property whose domain it is.
 | `rdf:type` | includes `owl:Ontology` |
 | `owl:imports` | IRIs |
 | `owl:versionIRI` | exactly one IRI |
+| `owl:deprecated` | at most one `xsd:boolean` |
 | `title`, `description` | at least one language-tagged string, at most one per language tag |
 | `creator` | at least one, an IRI or blank node conforming to `OntologyCreatorShape` |
 | `issued` | exactly one `xsd:date`, no later than `modified` |
@@ -96,6 +98,7 @@ Targets `owl:AnnotationProperty`, `owl:DatatypeProperty` and `owl:ObjectProperty
 | `rdfs:range` | at least one IRI |
 | `rdfs:isDefinedBy` | exactly one IRI |
 | `rdfs:label`, `rdfs:comment` | text in all four languages |
+| `owl:deprecated` | at most one `xsd:boolean` |
 
 
 ### `PropertyShapeShape`
