@@ -4,6 +4,7 @@
 ## Namespaces
 prefix :                <https://ns.rdf.link/ontology/>
 prefix dc:              <http://purl.org/dc/terms/>
+prefix dcat:            <http://www.w3.org/ns/dcat#>
 prefix foaf:            <http://xmlns.com/foaf/0.1/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -22,6 +23,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://ns.rdf.link/ontology/0.1.0> ;
         owl:deprecated false ;
+        :hasCurrentVersion <https://ns.rdf.link/ontology/0.1.0> ;
         :title "Defining ontologies in RDF Link"@en, "Définir des ontologies avec RDF Link"@fr, "Definir ontologías con RDF Link"@es, "Definir ontologias com RDF Link"@pt ;
         :creator [
             :creatorName "Matthieu Bosquet" ;
@@ -110,6 +112,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:comment "A resource, such as a named graph of example data, that illustrates the use of an ontology."@en, "Une ressource, comme un graphe nommé de données d'exemple, qui illustre l'utilisation d'une ontologie."@fr, "Un recurso, como un grafo con nombre de datos de ejemplo, que ilustra el uso de una ontología."@es, "Um recurso, como um grafo nomeado de dados de exemplo, que ilustra o uso de uma ontologia."@pt ;
     .
 
+    :hasCurrentVersion
+        a owl:AnnotationProperty ;
+        rdfs:subPropertyOf dcat:hasCurrentVersion ;
+        rdfs:domain :Ontology ;
+        rdfs:range owl:Ontology ;
+        rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+        rdfs:label "has current version"@en, "a pour version actuelle"@fr, "tiene como versión actual"@es, "tem como versão atual"@pt ;
+        rdfs:comment "The current version of an ontology: this version if it is the latest, otherwise the latest version."@en, "La version actuelle d'une ontologie : cette version si elle est la plus récente, sinon la version la plus récente."@fr, "La versión actual de una ontología: esta versión si es la más reciente, si no, la versión más reciente."@es, "A versão atual de uma ontologia: esta versão se for a mais recente, caso contrário, a versão mais recente."@pt ;
+    .
+
     :incompatibleWith
         a owl:AnnotationProperty ;
         rdfs:subPropertyOf owl:incompatibleWith ;
@@ -118,6 +130,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
         rdfs:label "incompatible with"@en, "incompatible avec"@fr, "incompatible con"@es, "incompatível com"@pt ;
         rdfs:comment "A prior version of an ontology that this version is not compatible with."@en, "Une version antérieure d'une ontologie avec laquelle cette version n'est pas compatible."@fr, "Una versión anterior de una ontología con la que esta versión no es compatible."@es, "Uma versão anterior de uma ontologia com a qual esta versão não é compatível."@pt ;
+    .
+
+    :isReplacedBy
+        a owl:AnnotationProperty ;
+        rdfs:subPropertyOf dc:isReplacedBy ;
+        rdfs:domain :Ontology ;
+        rdfs:range owl:Ontology ;
+        rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+        rdfs:label "is replaced by"@en, "est remplacée par"@fr, "es reemplazada por"@es, "é substituída por"@pt ;
+        rdfs:comment "A version of an ontology that replaces this deprecated version."@en, "Une version d'une ontologie qui remplace cette version obsolète."@fr, "Una versión de una ontología que reemplaza esta versión obsoleta."@es, "Uma versão de uma ontologia que substitui esta versão obsoleta."@pt ;
     .
 
     :issued

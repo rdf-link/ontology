@@ -21,6 +21,8 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:seeAlso <https://example.org/pantry/docs/> ;
         owl:versionInfo "2.0.0" ;
         owl:versionIRI <https://example.org/pantry/2.0.0> ;
+        owl:deprecated false ;
+        ontology:hasCurrentVersion <https://example.org/pantry/2.0.0> ;
         ontology:title "Pantry"@en, "Garde-manger"@fr, "Despensa"@es, "Despensa"@pt ;
         ontology:creator [
             ontology:creatorName "Alex Martin" ;

@@ -115,6 +115,23 @@ prefix shapes:          <https://ns.rdf.link/ontology-shapes/>
                 ] ;
             ]
             [
+                rdfs:label "The larder example fails, as it is deprecated but does not say what replaces it" ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/larder-deprecated-without-replacement/0.1.0> ;
+                    :shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/larder/> ;
+                        sh:value <https://example.org/larder/> ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:OrConstraintComponent ;
+                        sh:sourceShape shapes:DeprecatedOntologyShape ;
+                    ] ;
+                ] ;
+            ]
+            [
                 rdfs:label "The cellar example fails, as its deprecation status is not a boolean" ;
                 rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of shapes:OntologyShape, which cannot be named from this graph." ;
                 :validation [

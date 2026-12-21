@@ -22,6 +22,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://example.org/cellar/0.1.0> ;
         owl:deprecated "yes" ;
+        ontology:hasCurrentVersion <https://example.org/cellar/0.1.0> ;
         ontology:title "Cellars"@en, "Caves"@fr, "Bodegas"@es, "Adegas"@pt ;
         ontology:creator [
             ontology:creatorName "Alex Martin" ;

@@ -45,6 +45,12 @@ Ontologies versions are created in the named graph corresponding to their versio
 
 Ontologies' version IRI is the named graph they are created in: `<https://ns.example.org/{ontology-name}/> owl:versionIRI <https://ns.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}>`.
 
+Ontologies state whether they are deprecated: `<https://ns.example.org/{ontology-name}/> owl:deprecated false`.
+
+Ontologies point to their current version, their own version IRI when they are the latest version: `<https://ns.example.org/{ontology-name}/> ontology:hasCurrentVersion <https://ns.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}>`.
+
+Deprecated ontologies point to the version that replaces them: `<https://ns.example.org/{ontology-name}/> owl:deprecated true ; ontology:isReplacedBy <https://ns.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}> .`.
+
 
 ### Shapes
 

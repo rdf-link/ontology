@@ -44,6 +44,15 @@ The constraint maps each of these [EU language authority](http://publications.eu
 Declared languages outside that mapping are not checked.
 
 
+### `DeprecatedOntologyShape`
+
+Targets `owl:Ontology`.
+
+| Property | Constraint |
+|---|---|
+| `isReplacedBy` | at least one when `owl:deprecated` is `true` |
+
+
 ### `NodeShapeShape`
 
 Targets `sh:NodeShape`.
@@ -63,7 +72,8 @@ Targets `ontology:Ontology` and the subject of any property whose domain it is.
 | `rdf:type` | includes `owl:Ontology` |
 | `owl:imports` | IRIs |
 | `owl:versionIRI` | exactly one IRI |
-| `owl:deprecated` | at most one `xsd:boolean` |
+| `owl:deprecated` | exactly one `xsd:boolean` |
+| `hasCurrentVersion` | exactly one IRI |
 | `title`, `description` | at least one language-tagged string, at most one per language tag |
 | `creator` | at least one, an IRI or blank node conforming to `OntologyCreatorShape` |
 | `issued` | exactly one `xsd:date`, no later than `modified` |
@@ -76,6 +86,7 @@ Targets `ontology:Ontology` and the subject of any property whose domain it is.
 | `priorVersion` | at most one IRI. If present, the ontology also needs `backwardCompatibleWith` or `incompatibleWith` |
 | `backwardCompatibleWith` | IRIs, never also `incompatibleWith` |
 | `incompatibleWith` | IRIs |
+| `isReplacedBy` | IRIs |
 | `rdfs:seeAlso` | at least one IRI |
 
 

@@ -25,6 +25,8 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         owl:imports <https://ns.rdf.link/ontology/0.1.0> ;
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://ns.rdf.link/validation/0.1.0> ;
+        owl:deprecated false ;
+        ontology:hasCurrentVersion <https://ns.rdf.link/validation/0.1.0> ;
         ontology:title "Validating data in RDF Link"@en, "Valider des données avec RDF Link"@fr, "Validar datos con RDF Link"@es, "Validar dados com RDF Link"@pt ;
         ontology:creator [
             ontology:creatorName "Matthieu Bosquet" ;

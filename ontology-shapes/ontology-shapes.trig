@@ -22,6 +22,8 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         owl:imports <https://ns.rdf.link/ontology/0.1.0> ;
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+        owl:deprecated false ;
+        ontology:hasCurrentVersion <https://ns.rdf.link/ontology-shapes/0.1.0> ;
         ontology:title "Shapes for defining ontologies in RDF Link"@en, "Formes pour définir des ontologies avec RDF Link"@fr, "Formas para definir ontologías con RDF Link"@es, "Formas para definir ontologias com RDF Link"@pt ;
         ontology:creator [
             ontology:creatorName "Matthieu Bosquet" ;
@@ -169,6 +171,19 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ] ;
     .
 
+    :DeprecatedOntologyShape
+        a sh:NodeShape ;
+        sh:targetClass owl:Ontology ;
+        rdfs:isDefinedBy <https://ns.rdf.link/ontology-shapes/> ;
+        rdfs:label "Deprecated ontology shape"@en, "Forme d'ontologie obsolète"@fr, "Forma de ontología obsoleta"@es, "Forma de ontologia obsoleta"@pt ;
+        rdfs:comment "The constraints on a deprecated ontology."@en, "Les contraintes sur une ontologie obsolète."@fr, "Las restricciones sobre una ontología obsoleta."@es, "As restrições sobre uma ontologia obsoleta."@pt ;
+        sh:message "A deprecated ontology must state what replaces it."@en, "Une ontologie obsolète doit indiquer ce qui la remplace."@fr, "Una ontología obsoleta debe indicar qué la reemplaza."@es, "Uma ontologia obsoleta deve indicar o que a substitui."@pt ;
+        sh:or (
+            [ sh:not [ sh:path owl:deprecated ; sh:hasValue true ] ]
+            [ sh:path ontology:isReplacedBy ; sh:minCount 1 ]
+        ) ;
+    .
+
     :NodeShapeShape
         a sh:NodeShape ;
         sh:targetClass sh:NodeShape ;
@@ -225,7 +240,9 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             ontology:creator,
             ontology:description,
             ontology:example,
+            ontology:hasCurrentVersion,
             ontology:incompatibleWith,
+            ontology:isReplacedBy,
             ontology:issued,
             ontology:language,
             ontology:license,
@@ -260,8 +277,15 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ], [
             sh:path owl:deprecated ;
             sh:name "deprecated"@en, "obsolète"@fr, "obsoleto"@es, "obsoleto"@pt ;
+            sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:datatype xsd:boolean ;
+        ], [
+            sh:path ontology:hasCurrentVersion ;
+            sh:name "has current version"@en, "a pour version actuelle"@fr, "tiene como versión actual"@es, "tem como versão atual"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
         ], [
             sh:path ontology:title ;
             sh:name "title"@en, "titre"@fr, "título"@es, "título"@pt ;
@@ -342,6 +366,10 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ], [
             sh:path ontology:incompatibleWith ;
             sh:name "incompatible with"@en, "incompatible avec"@fr, "incompatible con"@es, "incompatível com"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path ontology:isReplacedBy ;
+            sh:name "is replaced by"@en, "est remplacée par"@fr, "es reemplazada por"@es, "é substituída por"@pt ;
             sh:nodeKind sh:IRI ;
         ], [
             sh:path rdfs:seeAlso ;

@@ -23,6 +23,8 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:seeAlso <https://example.org/kitchen/docs/> ;
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://example.org/kitchen/0.1.0> ;
+        owl:deprecated false ;
+        ontology:hasCurrentVersion <https://example.org/kitchen/0.1.0> ;
         ontology:title "Kitchens"@en, "Cuisines"@fr, "Cocinas"@es, "Cozinhas"@pt ;
         ontology:creator [
             ontology:creatorName "Alex Martin" ;

@@ -21,6 +21,8 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:seeAlso <https://example.org/menu/docs/> ;
         owl:versionInfo "1.0.0" ;
         owl:versionIRI <https://example.org/menu/1.0.0> ;
+        owl:deprecated false ;
+        ontology:hasCurrentVersion <https://example.org/menu/1.0.0> ;
         ontology:title "Menus"@en, "Menus"@fr, "Menús"@es ;
         ontology:creator [
             ontology:creatorName "Alex Martin" ;

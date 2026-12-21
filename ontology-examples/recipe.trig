@@ -24,6 +24,8 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:seeAlso <https://example.org/recipe/docs/> ;
         owl:versionInfo "1.1.0" ;
         owl:versionIRI <https://example.org/recipe/1.1.0> ;
+        owl:deprecated false ;
+        ontology:hasCurrentVersion <https://example.org/recipe/1.1.0> ;
         ontology:title "Recipes"@en, "Recettes"@fr, "Recetas"@es, "Receitas"@pt ;
         ontology:creator [
             ontology:creatorName "Alex Martin" ;
