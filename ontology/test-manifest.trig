@@ -7,13 +7,13 @@ prefix ontology:        <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
 prefix sh:              <http://www.w3.org/ns/shacl#>
-prefix shapes:          <https://ns.rdf.link/ontology-shapes/>
+prefix shapes:          <https://shapes.rdf.link/ontology/>
 
 
 ## Graph
-<https://ns.rdf.link/ontology-tests/0.1.0> {
+<https://test.rdf.link/ontology/0.1.0> {
     ## Manifest
-    <https://ns.rdf.link/ontology-tests/>
+    <https://test.rdf.link/ontology/0.1.0>
         a :Manifest ;
         rdfs:label "SHACL test suite for the RDF Link Ontology ontology" ;
         :entries (
@@ -22,7 +22,7 @@ prefix shapes:          <https://ns.rdf.link/ontology-shapes/>
                 rdfs:label "The root ontology conforms to the ontology shapes" ;
                 :validation [
                     :dataGraph <https://ns.rdf.link/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/ontology/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms true ;
@@ -32,7 +32,7 @@ prefix shapes:          <https://ns.rdf.link/ontology-shapes/>
                 rdfs:label "The ontology for defining ontologies conforms to its shapes" ;
                 :validation [
                     :dataGraph <https://ns.rdf.link/ontology/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/ontology/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms true ;
@@ -43,8 +43,8 @@ prefix shapes:          <https://ns.rdf.link/ontology-shapes/>
             [
                 rdfs:label "The ontology shapes conform to themselves" ;
                 :validation [
-                    :dataGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+                    :dataGraph <https://shapes.rdf.link/ontology/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/ontology/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms true ;
@@ -56,7 +56,7 @@ prefix shapes:          <https://ns.rdf.link/ontology-shapes/>
                 rdfs:label "The recipe example conforms" ;
                 :validation [
                     :dataGraph <https://example.rdf.link/ontology-examples/recipe/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/ontology/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms true ;
@@ -66,7 +66,7 @@ prefix shapes:          <https://ns.rdf.link/ontology-shapes/>
                 rdfs:label "The deprecated recipe example conforms, as it points to the version that replaces it" ;
                 :validation [
                     :dataGraph <https://example.rdf.link/ontology-examples/recipe-deprecated/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/ontology/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms true ;
@@ -76,7 +76,7 @@ prefix shapes:          <https://ns.rdf.link/ontology-shapes/>
                 rdfs:label "The menu example fails, as it declares Portuguese but has no title in Portuguese" ;
                 :validation [
                     :dataGraph <https://example.rdf.link/ontology-examples/menu-missing-title/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/ontology/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms false ;
@@ -94,7 +94,7 @@ prefix shapes:          <https://ns.rdf.link/ontology-shapes/>
                 rdfs:label "The pantry example fails, as it has a prior version but does not say whether it is backward compatible with it" ;
                 :validation [
                     :dataGraph <https://example.rdf.link/ontology-examples/pantry-no-compatibility/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/ontology/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms false ;
@@ -112,7 +112,7 @@ prefix shapes:          <https://ns.rdf.link/ontology-shapes/>
                 rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of shapes:PropertyShape, which cannot be named from this graph." ;
                 :validation [
                     :dataGraph <https://example.rdf.link/ontology-examples/kitchen-property-without-range/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/ontology/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms false ;
@@ -128,7 +128,7 @@ prefix shapes:          <https://ns.rdf.link/ontology-shapes/>
                 rdfs:label "The larder example fails, as it is deprecated but does not say what replaces it" ;
                 :validation [
                     :dataGraph <https://example.rdf.link/ontology-examples/larder-deprecated-without-replacement/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/ontology/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms false ;
@@ -146,7 +146,7 @@ prefix shapes:          <https://ns.rdf.link/ontology-shapes/>
                 rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of shapes:OntologyShape, which cannot be named from this graph." ;
                 :validation [
                     :dataGraph <https://example.rdf.link/ontology-examples/cellar-deprecated-not-boolean/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/ontology/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms false ;

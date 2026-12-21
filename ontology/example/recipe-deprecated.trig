@@ -12,29 +12,28 @@ prefix sh:              <http://www.w3.org/ns/shacl#>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
-## Graph
-<https://example.rdf.link/ontology-examples/recipe/0.1.0> {
-    <https://example.rdf.link/ontology-examples/recipe/0.1.0>
-        sh:shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> .
+## Graph: version 1.0.0 of the recipe example, deprecated and replaced by version 1.1.0, whose prior version it is
+<https://example.rdf.link/ontology-examples/recipe-deprecated/0.1.0> {
+    <https://example.rdf.link/ontology-examples/recipe-deprecated/0.1.0>
+        sh:shapesGraph <https://shapes.rdf.link/ontology/0.1.0> .
 
     ## Ontology
     <https://example.org/recipe/>
         a owl:Ontology ;
         rdfs:isDefinedBy <https://example.org/recipe/> ;
         rdfs:seeAlso <https://example.org/recipe/docs/> ;
-        owl:versionInfo "1.1.0" ;
-        owl:versionIRI <https://example.org/recipe/1.1.0> ;
-        owl:deprecated false ;
+        owl:versionInfo "1.0.0" ;
+        owl:versionIRI <https://example.org/recipe/1.0.0> ;
+        owl:deprecated true ;
         ontology:hasCurrentVersion <https://example.org/recipe/1.1.0> ;
+        ontology:isReplacedBy <https://example.org/recipe/1.1.0> ;
         ontology:title "Recipes"@en, "Recettes"@fr, "Recetas"@es, "Receitas"@pt ;
         ontology:creator [
             ontology:creatorName "Alex Martin" ;
         ] ;
-        ontology:description "Defines the terms used to describe recipes: their ingredients, steps and cooking times."@en, "Définit les termes utilisés pour décrire des recettes : leurs ingrédients, leurs étapes et leurs temps de cuisson."@fr, "Define los términos utilizados para describir recetas: sus ingredientes, pasos y tiempos de cocción."@es, "Define os termos usados para descrever receitas: seus ingredientes, etapas e tempos de preparo."@pt ;
+        ontology:description "Defines the terms used to describe recipes: their ingredients."@en, "Définit les termes utilisés pour décrire des recettes : leurs ingrédients."@fr, "Define los términos utilizados para describir recetas: sus ingredientes."@es, "Define os termos usados para descrever receitas: seus ingredientes."@pt ;
         ontology:issued "2026-01-10"^^xsd:date ;
         ontology:modified "2026-06-01"^^xsd:date ;
-        ontology:priorVersion <https://example.org/recipe/1.0.0> ;
-        ontology:backwardCompatibleWith <https://example.org/recipe/1.0.0> ;
         ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
         ontology:language
             <http://publications.europa.eu/resource/authority/language/ENG>,
@@ -65,16 +64,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
     ## Properties
-    recipe:cookingTime
-        a owl:DatatypeProperty ;
-        rdfs:subPropertyOf schema:cookTime ;
-        rdfs:domain recipe:Recipe ;
-        rdfs:range xsd:duration ;
-        rdfs:isDefinedBy <https://example.org/recipe/> ;
-        rdfs:label "cooking time"@en, "temps de cuisson"@fr, "tiempo de cocción"@es, "tempo de cozimento"@pt ;
-        rdfs:comment "The time it takes to cook a recipe."@en, "Le temps nécessaire pour cuire une recette."@fr, "El tiempo necesario para cocinar una receta."@es, "O tempo necessário para cozinhar uma receita."@pt ;
-    .
-
     recipe:ingredient
         a owl:ObjectProperty ;
         rdfs:subPropertyOf dc:hasPart ;

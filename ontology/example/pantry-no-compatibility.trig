@@ -12,7 +12,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 ## Graph: fails OntologyShape, as it has a prior version but does not say whether it is backward compatible with it
 <https://example.rdf.link/ontology-examples/pantry-no-compatibility/0.1.0> {
     <https://example.rdf.link/ontology-examples/pantry-no-compatibility/0.1.0>
-        sh:shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> .
+        sh:shapesGraph <https://shapes.rdf.link/ontology/0.1.0> .
 
     ## Ontology
     <https://example.org/pantry/>

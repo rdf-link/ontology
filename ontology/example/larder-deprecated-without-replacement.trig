@@ -12,7 +12,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 ## Graph: fails DeprecatedOntologyShape, as it is deprecated but does not say what replaces it
 <https://example.rdf.link/ontology-examples/larder-deprecated-without-replacement/0.1.0> {
     <https://example.rdf.link/ontology-examples/larder-deprecated-without-replacement/0.1.0>
-        sh:shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> .
+        sh:shapesGraph <https://shapes.rdf.link/ontology/0.1.0> .
 
     ## Ontology
     <https://example.org/larder/>

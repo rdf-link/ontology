@@ -43,6 +43,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ontology:preferredNamespacePrefix "validation" ;
         ontology:preferredNamespaceUri "https://ns.rdf.link/validation/"^^xsd:anyURI ;
         ontology:example <https://example.rdf.link/validation-examples/recipe-tests/0.1.0> ;
+        ontology:testManifest <https://test.rdf.link/validation/0.1.0> ;
     .
 
 

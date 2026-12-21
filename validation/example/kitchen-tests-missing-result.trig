@@ -10,7 +10,7 @@ prefix validation:      <https://ns.rdf.link/validation/>
 ## Graph: fails TestShape, as its test has no result
 <https://example.rdf.link/validation-examples/kitchen-tests-missing-result/0.1.0> {
     <https://example.rdf.link/validation-examples/kitchen-tests-missing-result/0.1.0>
-        sh:shapesGraph <https://ns.rdf.link/validation-shapes/0.1.0> .
+        sh:shapesGraph <https://shapes.rdf.link/validation/0.1.0> .
 
     ## Manifest
     <https://example.org/kitchen-tests/>

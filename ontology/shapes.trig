@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Matthieu Bosquet
 
 ## Namespaces
-prefix :                <https://ns.rdf.link/ontology-shapes/>
+prefix :                <https://shapes.rdf.link/ontology/>
 prefix ontology:        <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -13,17 +13,17 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
 ## Graph
-<https://ns.rdf.link/ontology-shapes/0.1.0> {
+<https://shapes.rdf.link/ontology/0.1.0> {
     ## Ontology
-    <https://ns.rdf.link/ontology-shapes/>
+    <https://shapes.rdf.link/ontology/>
         a owl:Ontology ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology-shapes/> ;
-        rdfs:seeAlso <https://ontology.rdf.link/ontology-shapes/> ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
+        rdfs:seeAlso <https://ontology.rdf.link/ontology/> ;
         owl:imports <https://ns.rdf.link/ontology/0.1.0> ;
         owl:versionInfo "0.1.0" ;
-        owl:versionIRI <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+        owl:versionIRI <https://shapes.rdf.link/ontology/0.1.0> ;
         owl:deprecated false ;
-        ontology:hasCurrentVersion <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+        ontology:hasCurrentVersion <https://shapes.rdf.link/ontology/0.1.0> ;
         ontology:title "Shapes for defining ontologies in RDF Link"@en, "Formes pour définir des ontologies avec RDF Link"@fr, "Formas para definir ontologías con RDF Link"@es, "Formas para definir ontologias com RDF Link"@pt ;
         ontology:creator [
             ontology:creatorName "Matthieu Bosquet" ;
@@ -38,7 +38,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             <http://publications.europa.eu/resource/authority/language/SPA>,
             <http://publications.europa.eu/resource/authority/language/POR> ;
         ontology:preferredNamespacePrefix "ontology-shapes" ;
-        ontology:preferredNamespaceUri "https://ns.rdf.link/ontology-shapes/"^^xsd:anyURI ;
+        ontology:preferredNamespaceUri "https://shapes.rdf.link/ontology/"^^xsd:anyURI ;
         sh:declare [
             sh:prefix "ontology" ;
             sh:namespace "https://ns.rdf.link/ontology/"^^xsd:anyURI ;
@@ -49,7 +49,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     ## Shapes
     :ClassShape
         a sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology-shapes/> ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
         sh:targetClass owl:Class ;
         rdfs:label "Class shape"@en, "Forme de classe"@fr, "Forma de clase"@es, "Forma de classe"@pt ;
         rdfs:comment "The constraints on the definition of a class."@en, "Les contraintes sur la définition d'une classe."@fr, "Las restricciones sobre la definición de una clase."@es, "As restrições sobre a definição de uma classe."@pt ;
@@ -91,13 +91,13 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     :DeclaredLanguageTextShape
         a sh:NodeShape ;
         sh:targetSubjectsOf ontology:language ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology-shapes/> ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
         rdfs:label "Declared language text shape"@en, "Forme de texte des langues déclarées"@fr, "Forma de texto de los idiomas declarados"@es, "Forma de texto dos idiomas declarados"@pt ;
         rdfs:comment "The constraints on the text of an ontology in each language it declares."@en, "Les contraintes sur le texte d'une ontologie dans chaque langue qu'elle déclare."@fr, "Las restricciones sobre el texto de una ontología en cada idioma que declara."@es, "As restrições sobre o texto de uma ontologia em cada idioma que declara."@pt ;
         sh:sparql [
             a sh:SPARQLConstraint ;
             sh:message "The ontology declares {?value} but has no {?path} in that language."@en, "L'ontologie déclare {?value} mais n'a pas de {?path} dans cette langue."@fr, "La ontología declara {?value} pero no tiene {?path} en ese idioma."@es, "A ontologia declara {?value} mas não tem {?path} nesse idioma."@pt ;
-            sh:prefixes <https://ns.rdf.link/ontology-shapes/> ;
+            sh:prefixes <https://shapes.rdf.link/ontology/> ;
             sh:select """
                 SELECT $this ?path ?value
                 WHERE {
@@ -174,7 +174,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     :DeprecatedOntologyShape
         a sh:NodeShape ;
         sh:targetClass owl:Ontology ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology-shapes/> ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
         rdfs:label "Deprecated ontology shape"@en, "Forme d'ontologie obsolète"@fr, "Forma de ontología obsoleta"@es, "Forma de ontologia obsoleta"@pt ;
         rdfs:comment "The constraints on a deprecated ontology."@en, "Les contraintes sur une ontologie obsolète."@fr, "Las restricciones sobre una ontología obsoleta."@es, "As restrições sobre uma ontologia obsoleta."@pt ;
         sh:message "A deprecated ontology must state what replaces it."@en, "Une ontologie obsolète doit indiquer ce qui la remplace."@fr, "Una ontología obsoleta debe indicar qué la reemplaza."@es, "Uma ontologia obsoleta deve indicar o que a substitui."@pt ;
@@ -187,7 +187,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     :NodeShapeShape
         a sh:NodeShape ;
         sh:targetClass sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology-shapes/> ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
         rdfs:label "Node shape shape"@en, "Forme de forme de nœud"@fr, "Forma de forma de nodo"@es, "Forma de forma de nó"@pt ;
         rdfs:comment "The constraints on the definition of a node shape."@en, "Les contraintes sur la définition d'une forme de nœud."@fr, "Las restricciones sobre la definición de una forma de nodo."@es, "As restrições sobre a definição de uma forma de nó."@pt ;
         sh:property [
@@ -219,7 +219,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         a sh:NodeShape ;
         sh:targetClass ontology:OntologyCreator ;
         sh:targetSubjectsOf ontology:creatorName ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology-shapes/> ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
         rdfs:label "Ontology creator shape"@en, "Forme de créateur d'ontologie"@fr, "Forma de creador de ontología"@es, "Forma de criador de ontologia"@pt ;
         rdfs:comment "The constraints on the description of an ontology creator."@en, "Les contraintes sur la description du créateur d'une ontologie."@fr, "Las restricciones sobre la descripción del creador de una ontología."@es, "As restrições sobre a descrição do criador de uma ontologia."@pt ;
         sh:property [
@@ -250,8 +250,9 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             ontology:preferredNamespacePrefix,
             ontology:preferredNamespaceUri,
             ontology:priorVersion,
+            ontology:testManifest,
             ontology:title ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology-shapes/> ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
         rdfs:label "Ontology shape"@en, "Forme d'ontologie"@fr, "Forma de ontología"@es, "Forma de ontologia"@pt ;
         rdfs:comment "The constraints on the description of an ontology."@en, "Les contraintes sur la description d'une ontologie."@fr, "Las restricciones sobre la descripción de una ontología."@es, "As restrições sobre a descrição de uma ontologia."@pt ;
         sh:message "An ontology with a prior version must state whether it is backward compatible with it."@en, "Une ontologie qui a une version précédente doit indiquer si elle est rétrocompatible avec elle."@fr, "Una ontología con una versión anterior debe indicar si es retrocompatible con ella."@es, "Uma ontologia com uma versão anterior deve indicar se é retrocompatível com ela."@pt ;
@@ -307,6 +308,10 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ], [
             sh:path ontology:example ;
             sh:name "example"@en, "exemple"@fr, "ejemplo"@es, "exemplo"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path ontology:testManifest ;
+            sh:name "test manifest"@en, "manifeste de tests"@fr, "manifiesto de pruebas"@es, "manifesto de testes"@pt ;
             sh:nodeKind sh:IRI ;
         ], [
             sh:path ontology:issued ;
@@ -382,7 +387,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     :PropertyShape
         a sh:NodeShape ;
         sh:targetClass owl:AnnotationProperty, owl:DatatypeProperty, owl:ObjectProperty ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology-shapes/> ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
         rdfs:label "Property shape"@en, "Forme de propriété"@fr, "Forma de propiedad"@es, "Forma de propriedade"@pt ;
         rdfs:comment "The constraints on the definition of a property."@en, "Les contraintes sur la définition d'une propriété."@fr, "Las restricciones sobre la definición de una propiedad."@es, "As restrições sobre a definição de uma propriedade."@pt ;
         sh:property [
@@ -429,7 +434,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         a sh:NodeShape ;
         sh:targetClass sh:PropertyShape ;
         sh:targetObjectsOf sh:property ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology-shapes/> ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
         rdfs:label "Property shape shape"@en, "Forme de forme de propriété"@fr, "Forma de forma de propiedad"@es, "Forma de forma de propriedade"@pt ;
         rdfs:comment "The constraints on the definition of a property shape."@en, "Les contraintes sur la définition d'une forme de propriété."@fr, "Las restricciones sobre la definición de una forma de propiedad."@es, "As restrições sobre a definição de uma forma de propriedade."@pt ;
         sh:property [

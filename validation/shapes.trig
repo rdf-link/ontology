@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Matthieu Bosquet
 
 ## Namespaces
-prefix :                <https://ns.rdf.link/validation-shapes/>
+prefix :                <https://shapes.rdf.link/validation/>
 prefix ontology:        <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -13,17 +13,17 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
 ## Graph
-<https://ns.rdf.link/validation-shapes/0.1.0> {
+<https://shapes.rdf.link/validation/0.1.0> {
     ## Ontology
-    <https://ns.rdf.link/validation-shapes/>
+    <https://shapes.rdf.link/validation/>
         a owl:Ontology ;
-        rdfs:isDefinedBy <https://ns.rdf.link/validation-shapes/> ;
-        rdfs:seeAlso <https://ontology.rdf.link/validation-shapes/> ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/validation/> ;
+        rdfs:seeAlso <https://ontology.rdf.link/validation/> ;
         owl:imports <https://ns.rdf.link/validation/0.1.0> ;
         owl:versionInfo "0.1.0" ;
-        owl:versionIRI <https://ns.rdf.link/validation-shapes/0.1.0> ;
+        owl:versionIRI <https://shapes.rdf.link/validation/0.1.0> ;
         owl:deprecated false ;
-        ontology:hasCurrentVersion <https://ns.rdf.link/validation-shapes/0.1.0> ;
+        ontology:hasCurrentVersion <https://shapes.rdf.link/validation/0.1.0> ;
         ontology:title "Shapes for validating data in RDF Link"@en, "Formes pour valider des données avec RDF Link"@fr, "Formas para validar datos con RDF Link"@es, "Formas para validar dados com RDF Link"@pt ;
         ontology:creator [
             ontology:creatorName "Matthieu Bosquet" ;
@@ -38,7 +38,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             <http://publications.europa.eu/resource/authority/language/SPA>,
             <http://publications.europa.eu/resource/authority/language/POR> ;
         ontology:preferredNamespacePrefix "validation-shapes" ;
-        ontology:preferredNamespaceUri "https://ns.rdf.link/validation-shapes/"^^xsd:anyURI ;
+        ontology:preferredNamespaceUri "https://shapes.rdf.link/validation/"^^xsd:anyURI ;
     .
 
 
@@ -47,7 +47,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         a sh:NodeShape ;
         sh:targetClass validation:Manifest ;
         sh:targetSubjectsOf validation:entries ;
-        rdfs:isDefinedBy <https://ns.rdf.link/validation-shapes/> ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/validation/> ;
         rdfs:label "Manifest shape"@en, "Forme de manifeste"@fr, "Forma de manifiesto"@es, "Forma de manifesto"@pt ;
         rdfs:comment "The constraints on the description of a test manifest."@en, "Les contraintes sur la description d'un manifeste de tests."@fr, "Las restricciones sobre la descripción de un manifiesto de pruebas."@es, "As restrições sobre a descrição de um manifesto de testes."@pt ;
         sh:property [
@@ -70,7 +70,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         sh:targetSubjectsOf
             validation:result,
             validation:validation ;
-        rdfs:isDefinedBy <https://ns.rdf.link/validation-shapes/> ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/validation/> ;
         rdfs:label "Test shape"@en, "Forme de test"@fr, "Forma de prueba"@es, "Forma de teste"@pt ;
         rdfs:comment "The constraints on the description of a test."@en, "Les contraintes sur la description d'un test."@fr, "Las restricciones sobre la descripción de una prueba."@es, "As restrições sobre a descrição de um teste."@pt ;
         sh:property [
@@ -95,7 +95,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         sh:targetSubjectsOf
             validation:dataGraph,
             validation:shapesGraph ;
-        rdfs:isDefinedBy <https://ns.rdf.link/validation-shapes/> ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/validation/> ;
         rdfs:label "Validation shape"@en, "Forme de validation"@fr, "Forma de validación"@es, "Forma de validação"@pt ;
         rdfs:comment "The constraints on the description of a validation."@en, "Les contraintes sur la description d'une validation."@fr, "Las restricciones sobre la descripción de una validación."@es, "As restrições sobre a descrição de uma validação."@pt ;
         sh:property [

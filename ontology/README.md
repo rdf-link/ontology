@@ -2,9 +2,9 @@
 
 SHACL shapes that check an RDF Link ontology: its description, its classes and properties, and its shapes.
 
-- [`ontology-shapes.trig`](ontology-shapes.trig): the shapes `https://ns.rdf.link/ontology-shapes/`, version `https://ns.rdf.link/ontology-shapes/0.1.0`.
-- [`ontology.trig`](../ontology/ontology.trig): the ontology they check, `https://ns.rdf.link/ontology/`, version `https://ns.rdf.link/ontology/0.1.0`.
-- [`ontology-examples`](../ontology-examples/README.md) and [`ontology-tests`](../ontology-tests/README.md): examples checked against these shapes, and the tests that check them.
+- [`shapes.trig`](shapes.trig): the shapes `https://shapes.rdf.link/ontology/`, version `https://shapes.rdf.link/ontology/0.1.0`.
+- [`ontology.trig`](ontology.trig): the ontology they check, `https://ns.rdf.link/ontology/`, version `https://ns.rdf.link/ontology/0.1.0`.
+- [`example`](example/) and [`test-manifest.trig`](test-manifest.trig): examples checked against these shapes, and the tests that check them, `https://test.rdf.link/ontology/0.1.0`.
 
 
 ## Shapes
@@ -86,6 +86,7 @@ Targets `ontology:Ontology` and the subject of any property whose domain it is.
 | `priorVersion` | at most one IRI. If present, the ontology also needs `backwardCompatibleWith` or `incompatibleWith` |
 | `backwardCompatibleWith` | IRIs, never also `incompatibleWith` |
 | `incompatibleWith` | IRIs |
+| `testManifest` | IRIs |
 | `isReplacedBy` | IRIs |
 | `rdfs:seeAlso` | at least one IRI |
 

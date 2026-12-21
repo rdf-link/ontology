@@ -42,6 +42,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         :example
             <https://example.rdf.link/ontology-examples/recipe/0.1.0>,
             <https://example.rdf.link/ontology-examples/recipe-deprecated/0.1.0> ;
+        :testManifest <https://test.rdf.link/ontology/0.1.0> ;
     .
 
 
@@ -212,6 +213,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
         rdfs:label "prior version"@en, "version précédente"@fr, "versión anterior"@es, "versão anterior"@pt ;
         rdfs:comment "The previous version of an ontology."@en, "La version précédente d'une ontologie."@fr, "La versión anterior de una ontología."@es, "A versão anterior de uma ontologia."@pt ;
+    .
+
+    :testManifest
+        a owl:AnnotationProperty ;
+        rdfs:subPropertyOf rdfs:seeAlso ;
+        rdfs:domain :Ontology ;
+        rdfs:range rdfs:Resource ;
+        rdfs:isDefinedBy <https://ns.rdf.link/ontology/> ;
+        rdfs:label "test manifest"@en, "manifeste de tests"@fr, "manifiesto de pruebas"@es, "manifesto de testes"@pt ;
+        rdfs:comment "A named graph of test manifests that checks an ontology, its shapes and its examples."@en, "Un graphe nommé de manifestes de tests qui vérifie une ontologie, ses formes et ses exemples."@fr, "Un grafo con nombre de manifiestos de pruebas que comprueba una ontología, sus formas y sus ejemplos."@es, "Um grafo nomeado de manifestos de testes que verifica uma ontologia, suas formas e seus exemplos."@pt ;
     .
 
     :title

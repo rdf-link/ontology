@@ -9,9 +9,9 @@ prefix sh:              <http://www.w3.org/ns/shacl#>
 
 
 ## Graph
-<https://ns.rdf.link/validation-tests/0.1.0> {
+<https://test.rdf.link/validation/0.1.0> {
     ## Manifest
-    <https://ns.rdf.link/validation-tests/>
+    <https://test.rdf.link/validation/0.1.0>
         a :Manifest ;
         rdfs:label "SHACL test suite for the RDF Link Validation ontology" ;
         :entries (
@@ -20,7 +20,7 @@ prefix sh:              <http://www.w3.org/ns/shacl#>
                 rdfs:label "The validation ontology conforms to the ontology shapes" ;
                 :validation [
                     :dataGraph <https://ns.rdf.link/validation/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/ontology/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms true ;
@@ -31,8 +31,8 @@ prefix sh:              <http://www.w3.org/ns/shacl#>
             [
                 rdfs:label "The validation shapes conform to the ontology shapes" ;
                 :validation [
-                    :dataGraph <https://ns.rdf.link/validation-shapes/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+                    :dataGraph <https://shapes.rdf.link/validation/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/ontology/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms true ;
@@ -44,7 +44,7 @@ prefix sh:              <http://www.w3.org/ns/shacl#>
                 rdfs:label "The recipe tests example conforms" ;
                 :validation [
                     :dataGraph <https://example.rdf.link/validation-examples/recipe-tests/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/validation-shapes/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/validation/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms true ;
@@ -55,7 +55,7 @@ prefix sh:              <http://www.w3.org/ns/shacl#>
                 rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of shapes:ManifestShape, which cannot be named from this graph." ;
                 :validation [
                     :dataGraph <https://example.rdf.link/validation-examples/menu-tests-missing-entries/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/validation-shapes/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/validation/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms false ;
@@ -72,7 +72,7 @@ prefix sh:              <http://www.w3.org/ns/shacl#>
                 rdfs:comment "The missing shapes graph fails the validation, which fails its test, which fails the manifest. The expected results have no sh:sourceShape: the source shapes are blank property shapes, which cannot be named from this graph." ;
                 :validation [
                     :dataGraph <https://example.rdf.link/validation-examples/pantry-tests-missing-shapes-graph/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/validation-shapes/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/validation/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms false ;
@@ -101,7 +101,7 @@ prefix sh:              <http://www.w3.org/ns/shacl#>
                 rdfs:comment "The missing result fails the test, which fails the manifest. The expected results have no sh:sourceShape: the source shapes are blank property shapes, which cannot be named from this graph." ;
                 :validation [
                     :dataGraph <https://example.rdf.link/validation-examples/kitchen-tests-missing-result/0.1.0> ;
-                    :shapesGraph <https://ns.rdf.link/validation-shapes/0.1.0> ;
+                    :shapesGraph <https://shapes.rdf.link/validation/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms false ;
