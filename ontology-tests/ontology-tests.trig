@@ -63,6 +63,16 @@ prefix shapes:          <https://ns.rdf.link/ontology-shapes/>
                 ] ;
             ]
             [
+                rdfs:label "The deprecated recipe example conforms, as it points to the version that replaces it" ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/recipe-deprecated/0.1.0> ;
+                    :shapesGraph <https://ns.rdf.link/ontology-shapes/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms true ;
+                ] ;
+            ]
+            [
                 rdfs:label "The menu example fails, as it declares Portuguese but has no title in Portuguese" ;
                 :validation [
                     :dataGraph <https://example.rdf.link/ontology-examples/menu-missing-title/0.1.0> ;

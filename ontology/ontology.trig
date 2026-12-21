@@ -39,7 +39,9 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             <http://publications.europa.eu/resource/authority/language/POR> ;
         :preferredNamespacePrefix "ontology" ;
         :preferredNamespaceUri "https://ns.rdf.link/ontology/"^^xsd:anyURI ;
-        :example <https://example.rdf.link/ontology-examples/recipe/0.1.0> ;
+        :example
+            <https://example.rdf.link/ontology-examples/recipe/0.1.0>,
+            <https://example.rdf.link/ontology-examples/recipe-deprecated/0.1.0> ;
     .
 
 
