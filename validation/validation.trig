@@ -5,7 +5,7 @@
 prefix :                <https://ns.rdf.link/validation/>
 prefix earl:            <http://www.w3.org/ns/earl#>
 prefix mf:              <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>
-prefix ontology:        <https://ns.rdf.link/ontology/>
+prefix o:               <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
@@ -26,26 +26,26 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://ns.rdf.link/validation/0.1.0> ;
         owl:deprecated false ;
-        ontology:hasCurrentVersion <https://ns.rdf.link/validation/0.1.0> ;
-        ontology:title "Validating data in RDF Link"@en, "Valider des données avec RDF Link"@fr, "Validar datos con RDF Link"@es, "Validar dados com RDF Link"@pt ;
-        ontology:creator [
-            ontology:creatorName "Matthieu Bosquet" ;
+        o:hasCurrentVersion <https://ns.rdf.link/validation/0.1.0> ;
+        o:title "Validating data in RDF Link"@en, "Valider des données avec RDF Link"@fr, "Validar datos con RDF Link"@es, "Validar dados com RDF Link"@pt ;
+        o:creator [
+            o:creatorName "Matthieu Bosquet" ;
         ] ;
-        ontology:description "Defines the terms used to describe the validation of data against RDF Link shapes: test manifests, their tests and the results the tests expect."@en, "Définit les termes utilisés pour décrire la validation de données par rapport aux formes RDF Link : les manifestes de tests, leurs tests et les résultats attendus par les tests."@fr, "Define los términos utilizados para describir la validación de datos con respecto a las formas de RDF Link: los manifiestos de pruebas, sus pruebas y los resultados que esperan las pruebas."@es, "Define os termos usados para descrever a validação de dados em relação às formas do RDF Link: os manifestos de testes, seus testes e os resultados que os testes esperam."@pt ;
-        ontology:created "2026-12-20"^^xsd:date ;
-        ontology:issued "2026-12-20"^^xsd:date ;
-        ontology:modified "2026-12-22"^^xsd:date ;
-        ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
-        ontology:copyrightNotice "© 2026 Matthieu Bosquet" ;
-        ontology:language
+        o:description "Defines the terms used to describe the validation of data against RDF Link shapes: test manifests, their tests and the results the tests expect."@en, "Définit les termes utilisés pour décrire la validation de données par rapport aux formes RDF Link : les manifestes de tests, leurs tests et les résultats attendus par les tests."@fr, "Define los términos utilizados para describir la validación de datos con respecto a las formas de RDF Link: los manifiestos de pruebas, sus pruebas y los resultados que esperan las pruebas."@es, "Define os termos usados para descrever a validação de dados em relação às formas do RDF Link: os manifestos de testes, seus testes e os resultados que os testes esperam."@pt ;
+        o:created "2026-12-20"^^xsd:date ;
+        o:issued "2026-12-20"^^xsd:date ;
+        o:modified "2026-12-22"^^xsd:date ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:copyrightNotice "© 2026 Matthieu Bosquet" ;
+        o:language
             <http://publications.europa.eu/resource/authority/language/ENG>,
             <http://publications.europa.eu/resource/authority/language/FRA>,
             <http://publications.europa.eu/resource/authority/language/SPA>,
             <http://publications.europa.eu/resource/authority/language/POR> ;
-        ontology:preferredNamespacePrefix "validation" ;
-        ontology:preferredNamespaceUri "https://ns.rdf.link/validation/"^^xsd:anyURI ;
-        ontology:example <https://example.rdf.link/validation-examples/recipe-tests/0.1.0> ;
-        ontology:testManifest <https://test.rdf.link/validation/0.1.0> ;
+        o:preferredNamespacePrefix "validation" ;
+        o:preferredNamespaceUri "https://ns.rdf.link/validation/"^^xsd:anyURI ;
+        o:example <https://example.rdf.link/validation-examples/recipe-tests/0.1.0> ;
+        o:testManifest <https://test.rdf.link/validation/0.1.0> ;
     .
 
 

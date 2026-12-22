@@ -3,7 +3,7 @@
 
 ## Namespaces
 prefix :                <https://shapes.rdf.link/ontology/>
-prefix ontology:        <https://ns.rdf.link/ontology/>
+prefix o:               <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
@@ -23,26 +23,26 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://shapes.rdf.link/ontology/0.1.0> ;
         owl:deprecated false ;
-        ontology:hasCurrentVersion <https://shapes.rdf.link/ontology/0.1.0> ;
-        ontology:title "Shapes for defining ontologies in RDF Link"@en, "Formes pour définir des ontologies avec RDF Link"@fr, "Formas para definir ontologías con RDF Link"@es, "Formas para definir ontologias com RDF Link"@pt ;
-        ontology:creator [
-            ontology:creatorName "Matthieu Bosquet" ;
+        o:hasCurrentVersion <https://shapes.rdf.link/ontology/0.1.0> ;
+        o:title "Shapes for defining ontologies in RDF Link"@en, "Formes pour définir des ontologies avec RDF Link"@fr, "Formas para definir ontologías con RDF Link"@es, "Formas para definir ontologias com RDF Link"@pt ;
+        o:creator [
+            o:creatorName "Matthieu Bosquet" ;
         ] ;
-        ontology:description "SHACL shapes that check an RDF Link ontology: its description, its classes and properties, and its shapes."@en, "Des formes SHACL qui vérifient une ontologie RDF Link : sa description, ses classes et propriétés, et ses formes."@fr, "Formas SHACL que comprueban una ontología de RDF Link: su descripción, sus clases y propiedades, y sus formas."@es, "Formas SHACL que verificam uma ontologia do RDF Link: sua descrição, suas classes e propriedades, e suas formas."@pt ;
-        ontology:created "2026-12-20"^^xsd:date ;
-        ontology:issued "2026-12-20"^^xsd:date ;
-        ontology:modified "2026-12-22"^^xsd:date ;
-        ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
-        ontology:copyrightNotice "© 2026 Matthieu Bosquet" ;
-        ontology:language
+        o:description "SHACL shapes that check an RDF Link ontology: its description, its classes and properties, and its shapes."@en, "Des formes SHACL qui vérifient une ontologie RDF Link : sa description, ses classes et propriétés, et ses formes."@fr, "Formas SHACL que comprueban una ontología de RDF Link: su descripción, sus clases y propiedades, y sus formas."@es, "Formas SHACL que verificam uma ontologia do RDF Link: sua descrição, suas classes e propriedades, e suas formas."@pt ;
+        o:created "2026-12-20"^^xsd:date ;
+        o:issued "2026-12-20"^^xsd:date ;
+        o:modified "2026-12-22"^^xsd:date ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:copyrightNotice "© 2026 Matthieu Bosquet" ;
+        o:language
             <http://publications.europa.eu/resource/authority/language/ENG>,
             <http://publications.europa.eu/resource/authority/language/FRA>,
             <http://publications.europa.eu/resource/authority/language/SPA>,
             <http://publications.europa.eu/resource/authority/language/POR> ;
-        ontology:preferredNamespacePrefix "ontology-shapes" ;
-        ontology:preferredNamespaceUri "https://shapes.rdf.link/ontology/"^^xsd:anyURI ;
+        o:preferredNamespacePrefix "ontology-shapes" ;
+        o:preferredNamespaceUri "https://shapes.rdf.link/ontology/"^^xsd:anyURI ;
         sh:declare [
-            sh:prefix "ontology" ;
+            sh:prefix "o" ;
             sh:namespace "https://ns.rdf.link/ontology/"^^xsd:anyURI ;
         ] ;
     .
@@ -92,7 +92,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :DeclaredLanguageTextShape
         a sh:NodeShape ;
-        sh:targetSubjectsOf ontology:language ;
+        sh:targetSubjectsOf o:language ;
         rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
         rdfs:label "Declared language text shape"@en, "Forme de texte des langues déclarées"@fr, "Forma de texto de los idiomas declarados"@es, "Forma de texto dos idiomas declarados"@pt ;
         rdfs:comment "The constraints on the text of an ontology in each language it declares."@en, "Les contraintes sur le texte d'une ontologie dans chaque langue qu'elle déclare."@fr, "Las restricciones sobre el texto de una ontología en cada idioma que declara."@es, "As restrições sobre o texto de uma ontologia em cada idioma que declara."@pt ;
@@ -103,7 +103,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:select """
                 SELECT $this ?path ?value
                 WHERE {
-                    $this ontology:language ?value .
+                    $this o:language ?value .
                     VALUES (?value ?tag) {
                         (<http://publications.europa.eu/resource/authority/language/AMH> "am")
                         (<http://publications.europa.eu/resource/authority/language/ARA> "ar")
@@ -163,7 +163,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                         (<http://publications.europa.eu/resource/authority/language/YOR> "yo")
                         (<http://publications.europa.eu/resource/authority/language/ZHO> "zh")
                     }
-                    VALUES ?path { ontology:title ontology:description }
+                    VALUES ?path { o:title o:description }
                     FILTER NOT EXISTS {
                         $this ?path ?text .
                         FILTER (langMatches(lang(?text), ?tag))
@@ -182,7 +182,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         sh:message "A deprecated ontology must state what replaces it."@en, "Une ontologie obsolète doit indiquer ce qui la remplace."@fr, "Una ontología obsoleta debe indicar qué la reemplaza."@es, "Uma ontologia obsoleta deve indicar o que a substitui."@pt ;
         sh:or (
             [ sh:not [ sh:path owl:deprecated ; sh:hasValue true ] ]
-            [ sh:path ontology:isReplacedBy ; sh:minCount 1 ]
+            [ sh:path o:isReplacedBy ; sh:minCount 1 ]
         ) ;
     .
 
@@ -219,13 +219,13 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :OntologyContributorShape
         a sh:NodeShape ;
-        sh:targetClass ontology:OntologyContributor ;
-        sh:targetSubjectsOf ontology:contributorName ;
+        sh:targetClass o:OntologyContributor ;
+        sh:targetSubjectsOf o:contributorName ;
         rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
         rdfs:label "Ontology contributor shape"@en, "Forme de contributeur à une ontologie"@fr, "Forma de colaborador de ontología"@es, "Forma de colaborador de ontologia"@pt ;
         rdfs:comment "The constraints on the description of an ontology contributor."@en, "Les contraintes sur la description d'un contributeur à une ontologie."@fr, "Las restricciones sobre la descripción de un colaborador de una ontología."@es, "As restrições sobre a descrição de um colaborador de uma ontologia."@pt ;
         sh:property [
-            sh:path ontology:contributorName ;
+            sh:path o:contributorName ;
             sh:name "contributor name"@en, "nom du contributeur"@fr, "nombre del colaborador"@es, "nome do colaborador"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
@@ -236,13 +236,13 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :OntologyCreatorShape
         a sh:NodeShape ;
-        sh:targetClass ontology:OntologyCreator ;
-        sh:targetSubjectsOf ontology:creatorName ;
+        sh:targetClass o:OntologyCreator ;
+        sh:targetSubjectsOf o:creatorName ;
         rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
         rdfs:label "Ontology creator shape"@en, "Forme de créateur d'ontologie"@fr, "Forma de creador de ontología"@es, "Forma de criador de ontologia"@pt ;
         rdfs:comment "The constraints on the description of an ontology creator."@en, "Les contraintes sur la description du créateur d'une ontologie."@fr, "Las restricciones sobre la descripción del creador de una ontología."@es, "As restrições sobre a descrição do criador de uma ontologia."@pt ;
         sh:property [
-            sh:path ontology:creatorName ;
+            sh:path o:creatorName ;
             sh:name "creator name"@en, "nom du créateur"@fr, "nombre del creador"@es, "nome do criador"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
@@ -253,13 +253,13 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :OntologyPublisherShape
         a sh:NodeShape ;
-        sh:targetClass ontology:OntologyPublisher ;
-        sh:targetSubjectsOf ontology:publisherName ;
+        sh:targetClass o:OntologyPublisher ;
+        sh:targetSubjectsOf o:publisherName ;
         rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
         rdfs:label "Ontology publisher shape"@en, "Forme d'éditeur d'ontologie"@fr, "Forma de editor de ontología"@es, "Forma de editor de ontologia"@pt ;
         rdfs:comment "The constraints on the description of an ontology publisher."@en, "Les contraintes sur la description d'un éditeur d'ontologie."@fr, "Las restricciones sobre la descripción de un editor de una ontología."@es, "As restrições sobre a descrição de um editor de uma ontologia."@pt ;
         sh:property [
-            sh:path ontology:publisherName ;
+            sh:path o:publisherName ;
             sh:name "publisher name"@en, "nom de l'éditeur"@fr, "nombre del editor"@es, "nome do editor"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
@@ -270,38 +270,38 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :OntologyShape
         a sh:NodeShape ;
-        sh:targetClass ontology:Ontology ;
+        sh:targetClass o:Ontology ;
         sh:targetSubjectsOf
-            ontology:backwardCompatibleWith,
-            ontology:citation,
-            ontology:contributor,
-            ontology:copyrightNotice,
-            ontology:created,
-            ontology:creator,
-            ontology:description,
-            ontology:example,
-            ontology:hasCurrentVersion,
-            ontology:incompatibleWith,
-            ontology:isReplacedBy,
-            ontology:issued,
-            ontology:language,
-            ontology:license,
-            ontology:modified,
-            ontology:preferredNamespacePrefix,
-            ontology:preferredNamespaceUri,
-            ontology:priorVersion,
-            ontology:publisher,
-            ontology:replaces,
-            ontology:testManifest,
-            ontology:title ;
+            o:backwardCompatibleWith,
+            o:citation,
+            o:contributor,
+            o:copyrightNotice,
+            o:created,
+            o:creator,
+            o:description,
+            o:example,
+            o:hasCurrentVersion,
+            o:incompatibleWith,
+            o:isReplacedBy,
+            o:issued,
+            o:language,
+            o:license,
+            o:modified,
+            o:preferredNamespacePrefix,
+            o:preferredNamespaceUri,
+            o:priorVersion,
+            o:publisher,
+            o:replaces,
+            o:testManifest,
+            o:title ;
         rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
         rdfs:label "Ontology shape"@en, "Forme d'ontologie"@fr, "Forma de ontología"@es, "Forma de ontologia"@pt ;
         rdfs:comment "The constraints on the description of an ontology."@en, "Les contraintes sur la description d'une ontologie."@fr, "Las restricciones sobre la descripción de una ontología."@es, "As restrições sobre a descrição de uma ontologia."@pt ;
         sh:message "An ontology with a prior version must state whether it is backward compatible with it."@en, "Une ontologie qui a une version précédente doit indiquer si elle est rétrocompatible avec elle."@fr, "Una ontología con una versión anterior debe indicar si es retrocompatible con ella."@es, "Uma ontologia com uma versão anterior deve indicar se é retrocompatível com ela."@pt ;
         sh:or (
-            [ sh:path ontology:priorVersion ; sh:maxCount 0 ]
-            [ sh:path ontology:backwardCompatibleWith ; sh:minCount 1 ]
-            [ sh:path ontology:incompatibleWith ; sh:minCount 1 ]
+            [ sh:path o:priorVersion ; sh:maxCount 0 ]
+            [ sh:path o:backwardCompatibleWith ; sh:minCount 1 ]
+            [ sh:path o:incompatibleWith ; sh:minCount 1 ]
         ) ;
         sh:property [
             sh:path rdf:type ;
@@ -324,66 +324,66 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:maxCount 1 ;
             sh:datatype xsd:boolean ;
         ], [
-            sh:path ontology:hasCurrentVersion ;
+            sh:path o:hasCurrentVersion ;
             sh:name "has current version"@en, "a pour version actuelle"@fr, "tiene como versión actual"@es, "tem como versão atual"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
         ], [
-            sh:path ontology:title ;
+            sh:path o:title ;
             sh:name "title"@en, "titre"@fr, "título"@es, "título"@pt ;
             sh:minCount 1 ;
             sh:datatype rdf:langString ;
             sh:uniqueLang true ;
         ], [
-            sh:path ontology:creator ;
+            sh:path o:creator ;
             sh:name "creator"@en, "créateur"@fr, "creador"@es, "criador"@pt ;
             sh:minCount 1 ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:node :OntologyCreatorShape ;
         ], [
-            sh:path ontology:contributor ;
+            sh:path o:contributor ;
             sh:name "contributor"@en, "contributeur"@fr, "colaborador"@es, "colaborador"@pt ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:node :OntologyContributorShape ;
         ], [
-            sh:path ontology:publisher ;
+            sh:path o:publisher ;
             sh:name "publisher"@en, "éditeur"@fr, "editor"@es, "editor"@pt ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:node :OntologyPublisherShape ;
         ], [
-            sh:path ontology:description ;
+            sh:path o:description ;
             sh:name "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
             sh:minCount 1 ;
             sh:datatype rdf:langString ;
             sh:uniqueLang true ;
         ], [
-            sh:path ontology:example ;
+            sh:path o:example ;
             sh:name "example"@en, "exemple"@fr, "ejemplo"@es, "exemplo"@pt ;
             sh:nodeKind sh:IRI ;
         ], [
-            sh:path ontology:testManifest ;
+            sh:path o:testManifest ;
             sh:name "test manifest"@en, "manifeste de tests"@fr, "manifiesto de pruebas"@es, "manifesto de testes"@pt ;
             sh:nodeKind sh:IRI ;
         ], [
-            sh:path ontology:citation ;
+            sh:path o:citation ;
             sh:name "citation"@en, "citation"@fr, "cita"@es, "citação"@pt ;
             sh:nodeKind sh:IRI ;
         ], [
-            sh:path ontology:created ;
+            sh:path o:created ;
             sh:name "created"@en, "date de création"@fr, "fecha de creación"@es, "data de criação"@pt ;
             sh:maxCount 1 ;
             sh:datatype xsd:date ;
-            sh:lessThanOrEquals ontology:issued ;
+            sh:lessThanOrEquals o:issued ;
         ], [
-            sh:path ontology:issued ;
+            sh:path o:issued ;
             sh:name "issued"@en, "date de publication"@fr, "fecha de publicación"@es, "data de publicação"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:datatype xsd:date ;
-            sh:lessThanOrEquals ontology:modified ;
+            sh:lessThanOrEquals o:modified ;
         ], [
-            sh:path ontology:modified ;
+            sh:path o:modified ;
             sh:name "modified"@en, "date de modification"@fr, "fecha de modificación"@es, "data de modificação"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
@@ -396,55 +396,55 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:datatype xsd:string ;
             sh:pattern "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" ;
         ], [
-            sh:path ontology:license ;
+            sh:path o:license ;
             sh:name "licence"@en, "licence"@fr, "licencia"@es, "licença"@pt ;
             sh:maxCount 1 ;
             sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ;
         ], [
-            sh:path ontology:copyrightNotice ;
+            sh:path o:copyrightNotice ;
             sh:name "copyright notice"@en, "mention de droit d'auteur"@fr, "aviso de derechos de autor"@es, "aviso de direitos autorais"@pt ;
             sh:maxCount 1 ;
             sh:datatype xsd:string ;
         ], [
-            sh:path ontology:language ;
+            sh:path o:language ;
             sh:name "language"@en, "langue"@fr, "idioma"@es, "idioma"@pt ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:pattern "^http://publications\\.europa\\.eu/resource/authority/language/[0-9A-Z_]+$" ;
         ], [
-            sh:path ontology:preferredNamespacePrefix ;
+            sh:path o:preferredNamespacePrefix ;
             sh:name "preferred namespace prefix"@en, "préfixe d'espace de noms préféré"@fr, "prefijo de espacio de nombres preferido"@es, "prefixo preferencial do espaço de nomes"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:datatype xsd:string ;
             sh:pattern "^[A-Za-z]([A-Za-z0-9_.-]*[A-Za-z0-9_-])?$" ;
         ], [
-            sh:path ontology:preferredNamespaceUri ;
+            sh:path o:preferredNamespaceUri ;
             sh:name "preferred namespace URI"@en, "URI d'espace de noms préféré"@fr, "URI de espacio de nombres preferido"@es, "URI preferencial do espaço de nomes"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:datatype xsd:anyURI ;
             sh:pattern "^https?://.*/$" ;
         ], [
-            sh:path ontology:priorVersion ;
+            sh:path o:priorVersion ;
             sh:name "prior version"@en, "version précédente"@fr, "versión anterior"@es, "versão anterior"@pt ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
         ], [
-            sh:path ontology:backwardCompatibleWith ;
+            sh:path o:backwardCompatibleWith ;
             sh:name "backward compatible with"@en, "rétrocompatible avec"@fr, "retrocompatible con"@es, "retrocompatível com"@pt ;
             sh:nodeKind sh:IRI ;
-            sh:disjoint ontology:incompatibleWith ;
+            sh:disjoint o:incompatibleWith ;
         ], [
-            sh:path ontology:incompatibleWith ;
+            sh:path o:incompatibleWith ;
             sh:name "incompatible with"@en, "incompatible avec"@fr, "incompatible con"@es, "incompatível com"@pt ;
             sh:nodeKind sh:IRI ;
         ], [
-            sh:path ontology:isReplacedBy ;
+            sh:path o:isReplacedBy ;
             sh:name "is replaced by"@en, "est remplacée par"@fr, "es reemplazada por"@es, "é substituída por"@pt ;
             sh:nodeKind sh:IRI ;
         ], [
-            sh:path ontology:replaces ;
+            sh:path o:replaces ;
             sh:name "replaces"@en, "remplace"@fr, "reemplaza"@es, "substitui"@pt ;
             sh:nodeKind sh:IRI ;
         ], [

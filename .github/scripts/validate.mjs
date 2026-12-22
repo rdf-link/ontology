@@ -4,7 +4,7 @@
 // Runs the test manifests of the RDF Link ontologies, with @rdf-link/shacl-test.
 //
 // Reads every RDF file in the repository, finds the ontologies in it, and runs the test manifests
-// in the named graphs that they link with ontology:testManifest. Other manifests, such as the
+// in the named graphs that they link with o:testManifest. Other manifests, such as the
 // examples of the validation ontology, are not run.
 //
 // Usage, from the repository root: node .github/scripts/validate.mjs

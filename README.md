@@ -47,9 +47,9 @@ Ontologies' version IRI is the named graph they are created in: `<https://ns.exa
 
 Ontologies state whether they are deprecated: `<https://ns.example.org/{ontology-name}/> owl:deprecated false`.
 
-Ontologies point to their current version, their own version IRI when they are the latest version: `<https://ns.example.org/{ontology-name}/> ontology:hasCurrentVersion <https://ns.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}>`.
+Ontologies point to their current version, their own version IRI when they are the latest version: `<https://ns.example.org/{ontology-name}/> o:hasCurrentVersion <https://ns.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}>`.
 
-Deprecated ontologies point to the version that replaces them: `<https://ns.example.org/{ontology-name}/> owl:deprecated true ; ontology:isReplacedBy <https://ns.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}> .`.
+Deprecated ontologies point to the version that replaces them: `<https://ns.example.org/{ontology-name}/> owl:deprecated true ; o:isReplacedBy <https://ns.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}> .`.
 
 
 ### Shapes
@@ -69,7 +69,7 @@ Shapes ontologies import their corresponding ontology version: `<https://shapes.
 
 Ontologies have example data graphs, checked against their shapes.
 
-Ontologies point to their valid example data graphs via `ontology:example`, a subproperty of `vann:example`.
+Ontologies point to their valid example data graphs via `o:example`, a subproperty of `vann:example`.
 
 Example data graphs live in `https://example.rdf.link/{ontology-name}-examples/{example-id}/{MAJOR}.{MINOR}.{PATCH}`, one graph per file: `{ontology-name}/example/{example-id}.trig`.
 
@@ -86,7 +86,7 @@ Test manifests use the [validation ontology](validation/validation.trig), which 
 
 Test manifests are created in the named graph corresponding to their version: `<https://test.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}>`.
 
-Ontologies point to their test manifest graph via `ontology:testManifest`, a subproperty of `rdfs:seeAlso`: `<https://ns.example.org/{ontology-name}/> ontology:testManifest <https://test.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}>`.
+Ontologies point to their test manifest graph via `o:testManifest`, a subproperty of `rdfs:seeAlso`: `<https://ns.example.org/{ontology-name}/> o:testManifest <https://test.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}>`.
 
 The RDF Link namespace for test manifests is `https://test.rdf.link/`.
 

@@ -3,7 +3,7 @@
 
 ## Namespaces
 prefix dc:              <http://purl.org/dc/terms/>
-prefix ontology:        <https://ns.rdf.link/ontology/>
+prefix o:               <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
 prefix recipe:          <https://example.org/recipe/>
@@ -25,34 +25,34 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         owl:versionInfo "1.1.0" ;
         owl:versionIRI <https://example.org/recipe/1.1.0> ;
         owl:deprecated false ;
-        ontology:hasCurrentVersion <https://example.org/recipe/1.1.0> ;
-        ontology:title "Recipes"@en, "Recettes"@fr, "Recetas"@es, "Receitas"@pt ;
-        ontology:creator [
-            ontology:creatorName "Alex Martin" ;
+        o:hasCurrentVersion <https://example.org/recipe/1.1.0> ;
+        o:title "Recipes"@en, "Recettes"@fr, "Recetas"@es, "Receitas"@pt ;
+        o:creator [
+            o:creatorName "Alex Martin" ;
         ] ;
-        ontology:contributor [
-            ontology:contributorName "Sam Dubois" ;
+        o:contributor [
+            o:contributorName "Sam Dubois" ;
         ] ;
-        ontology:publisher [
-            ontology:publisherName "Example Kitchen" ;
+        o:publisher [
+            o:publisherName "Example Kitchen" ;
         ] ;
-        ontology:description "Defines the terms used to describe recipes: their ingredients, steps and cooking times."@en, "Définit les termes utilisés pour décrire des recettes : leurs ingrédients, leurs étapes et leurs temps de cuisson."@fr, "Define los términos utilizados para describir recetas: sus ingredientes, pasos y tiempos de cocción."@es, "Define os termos usados para descrever receitas: seus ingredientes, etapas e tempos de preparo."@pt ;
-        ontology:created "2025-11-03"^^xsd:date ;
-        ontology:issued "2026-01-10"^^xsd:date ;
-        ontology:modified "2026-06-01"^^xsd:date ;
-        ontology:priorVersion <https://example.org/recipe/1.0.0> ;
-        ontology:backwardCompatibleWith <https://example.org/recipe/1.0.0> ;
-        ontology:replaces <https://example.org/recipe/1.0.0> ;
-        ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
-        ontology:copyrightNotice "© 2026 Example Kitchen" ;
-        ontology:language
+        o:description "Defines the terms used to describe recipes: their ingredients, steps and cooking times."@en, "Définit les termes utilisés pour décrire des recettes : leurs ingrédients, leurs étapes et leurs temps de cuisson."@fr, "Define los términos utilizados para describir recetas: sus ingredientes, pasos y tiempos de cocción."@es, "Define os termos usados para descrever receitas: seus ingredientes, etapas e tempos de preparo."@pt ;
+        o:created "2025-11-03"^^xsd:date ;
+        o:issued "2026-01-10"^^xsd:date ;
+        o:modified "2026-06-01"^^xsd:date ;
+        o:priorVersion <https://example.org/recipe/1.0.0> ;
+        o:backwardCompatibleWith <https://example.org/recipe/1.0.0> ;
+        o:replaces <https://example.org/recipe/1.0.0> ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:copyrightNotice "© 2026 Example Kitchen" ;
+        o:language
             <http://publications.europa.eu/resource/authority/language/ENG>,
             <http://publications.europa.eu/resource/authority/language/FRA>,
             <http://publications.europa.eu/resource/authority/language/SPA>,
             <http://publications.europa.eu/resource/authority/language/POR> ;
-        ontology:preferredNamespacePrefix "recipe" ;
-        ontology:preferredNamespaceUri "https://example.org/recipe/"^^xsd:anyURI ;
-        ontology:citation <https://example.org/recipe-specification/> ;
+        o:preferredNamespacePrefix "recipe" ;
+        o:preferredNamespaceUri "https://example.org/recipe/"^^xsd:anyURI ;
+        o:citation <https://example.org/recipe-specification/> ;
     .
 
 

@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Matthieu Bosquet
 
 ## Namespaces
-prefix ontology:        <https://ns.rdf.link/ontology/>
+prefix o:               <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
 prefix sh:              <http://www.w3.org/ns/shacl#>
@@ -22,22 +22,22 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://example.org/grocery/0.1.0> ;
         owl:deprecated false ;
-        ontology:hasCurrentVersion <https://example.org/grocery/0.1.0> ;
-        ontology:title "Groceries"@en, "Épiceries"@fr, "Tiendas de comestibles"@es, "Mercearias"@pt ;
-        ontology:creator [
-            ontology:creatorName "Alex Martin" ;
+        o:hasCurrentVersion <https://example.org/grocery/0.1.0> ;
+        o:title "Groceries"@en, "Épiceries"@fr, "Tiendas de comestibles"@es, "Mercearias"@pt ;
+        o:creator [
+            o:creatorName "Alex Martin" ;
         ] ;
-        ontology:publisher <https://example.org/grocery/publisher> ;
-        ontology:description "Defines the terms used to describe groceries: their aisles."@en, "Définit les termes utilisés pour décrire des épiceries : leurs rayons."@fr, "Define los términos utilizados para describir tiendas de comestibles: sus pasillos."@es, "Define os termos usados para descrever mercearias: seus corredores."@pt ;
-        ontology:issued "2026-05-01"^^xsd:date ;
-        ontology:modified "2026-05-01"^^xsd:date ;
-        ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
-        ontology:language
+        o:publisher <https://example.org/grocery/publisher> ;
+        o:description "Defines the terms used to describe groceries: their aisles."@en, "Définit les termes utilisés pour décrire des épiceries : leurs rayons."@fr, "Define los términos utilizados para describir tiendas de comestibles: sus pasillos."@es, "Define os termos usados para descrever mercearias: seus corredores."@pt ;
+        o:issued "2026-05-01"^^xsd:date ;
+        o:modified "2026-05-01"^^xsd:date ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:language
             <http://publications.europa.eu/resource/authority/language/ENG>,
             <http://publications.europa.eu/resource/authority/language/FRA>,
             <http://publications.europa.eu/resource/authority/language/SPA>,
             <http://publications.europa.eu/resource/authority/language/POR> ;
-        ontology:preferredNamespacePrefix "grocery" ;
-        ontology:preferredNamespaceUri "https://example.org/grocery/"^^xsd:anyURI ;
+        o:preferredNamespacePrefix "grocery" ;
+        o:preferredNamespaceUri "https://example.org/grocery/"^^xsd:anyURI ;
     .
 }

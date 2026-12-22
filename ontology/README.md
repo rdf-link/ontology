@@ -65,7 +65,7 @@ Targets `sh:NodeShape`.
 
 ### `OntologyShape`
 
-Targets `ontology:Ontology` and the subject of any property whose domain it is.
+Targets `o:Ontology` and the subject of any property whose domain it is.
 
 | Property | Constraint |
 |---|---|
@@ -99,7 +99,7 @@ Targets `ontology:Ontology` and the subject of any property whose domain it is.
 
 ### `OntologyContributorShape`
 
-Targets `ontology:OntologyContributor` and the subject of `contributorName`.
+Targets `o:OntologyContributor` and the subject of `contributorName`.
 
 | Property | Constraint |
 |---|---|
@@ -108,7 +108,7 @@ Targets `ontology:OntologyContributor` and the subject of `contributorName`.
 
 ### `OntologyCreatorShape`
 
-Targets `ontology:OntologyCreator` and the subject of `creatorName`.
+Targets `o:OntologyCreator` and the subject of `creatorName`.
 
 | Property | Constraint |
 |---|---|
@@ -117,7 +117,7 @@ Targets `ontology:OntologyCreator` and the subject of `creatorName`.
 
 ### `OntologyPublisherShape`
 
-Targets `ontology:OntologyPublisher` and the subject of `publisherName`.
+Targets `o:OntologyPublisher` and the subject of `publisherName`.
 
 | Property | Constraint |
 |---|---|

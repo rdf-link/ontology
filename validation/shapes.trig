@@ -3,7 +3,7 @@
 
 ## Namespaces
 prefix :                <https://shapes.rdf.link/validation/>
-prefix ontology:        <https://ns.rdf.link/ontology/>
+prefix o:               <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
@@ -23,24 +23,24 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://shapes.rdf.link/validation/0.1.0> ;
         owl:deprecated false ;
-        ontology:hasCurrentVersion <https://shapes.rdf.link/validation/0.1.0> ;
-        ontology:title "Shapes for validating data in RDF Link"@en, "Formes pour valider des données avec RDF Link"@fr, "Formas para validar datos con RDF Link"@es, "Formas para validar dados com RDF Link"@pt ;
-        ontology:creator [
-            ontology:creatorName "Matthieu Bosquet" ;
+        o:hasCurrentVersion <https://shapes.rdf.link/validation/0.1.0> ;
+        o:title "Shapes for validating data in RDF Link"@en, "Formes pour valider des données avec RDF Link"@fr, "Formas para validar datos con RDF Link"@es, "Formas para validar dados com RDF Link"@pt ;
+        o:creator [
+            o:creatorName "Matthieu Bosquet" ;
         ] ;
-        ontology:description "SHACL shapes that check test manifests and their tests."@en, "Des formes SHACL qui vérifient les manifestes de tests et leurs tests."@fr, "Formas SHACL que comprueban los manifiestos de pruebas y sus pruebas."@es, "Formas SHACL que verificam os manifestos de testes e seus testes."@pt ;
-        ontology:created "2026-12-20"^^xsd:date ;
-        ontology:issued "2026-12-20"^^xsd:date ;
-        ontology:modified "2026-12-22"^^xsd:date ;
-        ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
-        ontology:copyrightNotice "© 2026 Matthieu Bosquet" ;
-        ontology:language
+        o:description "SHACL shapes that check test manifests and their tests."@en, "Des formes SHACL qui vérifient les manifestes de tests et leurs tests."@fr, "Formas SHACL que comprueban los manifiestos de pruebas y sus pruebas."@es, "Formas SHACL que verificam os manifestos de testes e seus testes."@pt ;
+        o:created "2026-12-20"^^xsd:date ;
+        o:issued "2026-12-20"^^xsd:date ;
+        o:modified "2026-12-22"^^xsd:date ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:copyrightNotice "© 2026 Matthieu Bosquet" ;
+        o:language
             <http://publications.europa.eu/resource/authority/language/ENG>,
             <http://publications.europa.eu/resource/authority/language/FRA>,
             <http://publications.europa.eu/resource/authority/language/SPA>,
             <http://publications.europa.eu/resource/authority/language/POR> ;
-        ontology:preferredNamespacePrefix "validation-shapes" ;
-        ontology:preferredNamespaceUri "https://shapes.rdf.link/validation/"^^xsd:anyURI ;
+        o:preferredNamespacePrefix "validation-shapes" ;
+        o:preferredNamespaceUri "https://shapes.rdf.link/validation/"^^xsd:anyURI ;
     .
 
 

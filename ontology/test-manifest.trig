@@ -3,7 +3,7 @@
 
 ## Namespaces
 prefix :                <https://ns.rdf.link/validation/>
-prefix ontology:        <https://ns.rdf.link/ontology/>
+prefix o:               <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
 prefix sh:              <http://www.w3.org/ns/shacl#>
@@ -83,7 +83,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                     sh:conforms false ;
                     sh:result [
                         sh:focusNode <https://example.org/menu/> ;
-                        sh:resultPath ontology:title ;
+                        sh:resultPath o:title ;
                         sh:value <http://publications.europa.eu/resource/authority/language/POR> ;
                         sh:resultSeverity sh:Violation ;
                         sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
@@ -171,7 +171,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                     sh:conforms false ;
                     sh:result [
                         sh:focusNode <https://example.org/bakery/> ;
-                        sh:resultPath ontology:contributor ;
+                        sh:resultPath o:contributor ;
                         sh:value <https://example.org/bakery/contributor> ;
                         sh:resultSeverity sh:Violation ;
                         sh:sourceConstraintComponent sh:NodeConstraintComponent ;
@@ -189,7 +189,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                     sh:conforms false ;
                     sh:result [
                         sh:focusNode <https://example.org/grocery/> ;
-                        sh:resultPath ontology:publisher ;
+                        sh:resultPath o:publisher ;
                         sh:value <https://example.org/grocery/publisher> ;
                         sh:resultSeverity sh:Violation ;
                         sh:sourceConstraintComponent sh:NodeConstraintComponent ;
@@ -207,7 +207,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                     sh:conforms false ;
                     sh:result [
                         sh:focusNode <https://example.org/oven/> ;
-                        sh:resultPath ontology:created ;
+                        sh:resultPath o:created ;
                         sh:value "2026-05-02"^^xsd:date ;
                         sh:resultSeverity sh:Violation ;
                         sh:sourceConstraintComponent sh:LessThanOrEqualsConstraintComponent ;
@@ -225,7 +225,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                     sh:conforms false ;
                     sh:result [
                         sh:focusNode <https://example.org/tableware/> ;
-                        sh:resultPath ontology:copyrightNotice ;
+                        sh:resultPath o:copyrightNotice ;
                         sh:value "© 2026 Alex Martin"@en ;
                         sh:resultSeverity sh:Violation ;
                         sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
@@ -243,7 +243,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                     sh:conforms false ;
                     sh:result [
                         sh:focusNode <https://example.org/spice/> ;
-                        sh:resultPath ontology:citation ;
+                        sh:resultPath o:citation ;
                         sh:value "The spice specification" ;
                         sh:resultSeverity sh:Violation ;
                         sh:sourceConstraintComponent sh:NodeKindConstraintComponent ;
@@ -261,7 +261,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                     sh:conforms false ;
                     sh:result [
                         sh:focusNode <https://example.org/utensil/> ;
-                        sh:resultPath ontology:replaces ;
+                        sh:resultPath o:replaces ;
                         sh:value "The cutlery ontology" ;
                         sh:resultSeverity sh:Violation ;
                         sh:sourceConstraintComponent sh:NodeKindConstraintComponent ;
