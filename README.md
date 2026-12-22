@@ -139,7 +139,7 @@ Then come `## Namespaces`, SPARQL-style `prefix` declarations for the prefixes t
 1. `## Ontology`: the header.
 1. `## Classes`: alphabetical.
 1. `## Properties`: alphabetical.
-1. `## Individuals`: alphabetical.
+1. `## Individuals`: grouped by class under a `### <Class>` heading, classes and individuals alphabetical.
 
 ```trig
 ## Graph
