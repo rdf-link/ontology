@@ -139,6 +139,7 @@ Then come `## Namespaces`, SPARQL-style `prefix` declarations for the prefixes t
 1. `## Ontology`: the header.
 1. `## Classes`: alphabetical.
 1. `## Properties`: alphabetical.
+1. `## Individuals`: alphabetical.
 
 ```trig
 ## Graph
@@ -272,6 +273,7 @@ Order the statements as: type, superclass or superproperty, `rdfs:isDefinedBy`, 
 ### Naming
 
 - Classes use `PascalCase`. Properties use `camelCase` and are named for their class, for example `creatorName`, not `name`.
+- Named individuals use `PascalCase`, and never share a name with a class.
 - Labels are plain words: "Ontology creator" for a class, "preferred namespace URI" for a property.
 - Comments are one sentence about the domain, for example "The title of an ontology.", not "of something".
 - Translations should read naturally rather than word for word.
@@ -279,6 +281,21 @@ Order the statements as: type, superclass or superproperty, `rdfs:isDefinedBy`, 
 ### Property types
 
 A property that specialises an annotation property is an `owl:AnnotationProperty`. Dublin Core terms don't specialise `rdfs:label`; add it as a second superproperty where labels are wanted, for example `rdfs:subPropertyOf dc:title, rdfs:label`.
+
+### Named individuals
+
+When a property takes one of a set of values that an ontology defines, give the set a class, a subclass of `skos:Concept`, and each value a named individual of that class. The property is an `owl:ObjectProperty` whose range is the class.
+
+```trig
+:Numbered
+    a owl:NamedIndividual, :HeadingStyle ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "numbered"@en, "numérotés"@fr, "numerados"@es, "numerados"@pt ;
+    rdfs:comment "The heading style that numbers each heading by its place in the page, such as 1, 1.1 and 1.2."@en, "Le style de titres qui numérote chaque titre selon sa place dans la page, comme 1, 1.1 et 1.2."@fr, "El estilo de encabezados que numera cada encabezado según su lugar en la página, como 1, 1.1 y 1.2."@es, "O estilo de títulos que numera cada título de acordo com o seu lugar na página, como 1, 1.1 e 1.2."@pt ;
+.
+```
+
+A range doesn't reject other values: inference only gives them the class. Shapes check that a value is one of the individuals.
 
 ### Domains
 
