@@ -32,9 +32,11 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             ontology:creatorName "Matthieu Bosquet" ;
         ] ;
         ontology:description "Defines the terms used to describe the validation of data against RDF Link shapes: test manifests, their tests and the results the tests expect."@en, "Définit les termes utilisés pour décrire la validation de données par rapport aux formes RDF Link : les manifestes de tests, leurs tests et les résultats attendus par les tests."@fr, "Define los términos utilizados para describir la validación de datos con respecto a las formas de RDF Link: los manifiestos de pruebas, sus pruebas y los resultados que esperan las pruebas."@es, "Define os termos usados para descrever a validação de dados em relação às formas do RDF Link: os manifestos de testes, seus testes e os resultados que os testes esperam."@pt ;
-        ontology:issued "2026-11-18"^^xsd:date ;
-        ontology:modified "2026-11-19"^^xsd:date ;
+        ontology:created "2026-12-20"^^xsd:date ;
+        ontology:issued "2026-12-20"^^xsd:date ;
+        ontology:modified "2026-12-22"^^xsd:date ;
         ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
+        ontology:copyrightNotice "© 2026 Matthieu Bosquet" ;
         ontology:language
             <http://publications.europa.eu/resource/authority/language/ENG>,
             <http://publications.europa.eu/resource/authority/language/FRA>,

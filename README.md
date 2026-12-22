@@ -204,6 +204,9 @@ Model the header on [`ontology/ontology.trig`](ontology/ontology.trig).
 **Values:**
 
 - **Creator:** a blank node or IRI with `creatorName`, not a string.
+- **Contributor and publisher:** optional, blank nodes or IRIs with `contributorName` or `publisherName`, not strings.
+- **Copyright notice:** optional, a plain string with no language tag. It doesn't replace the licence.
+- **Citation:** optional, the IRI of a resource the ontology cites, such as the specification it implements.
 - **Languages:** IRIs from the [EU Publications Office language list](http://publications.europa.eu/resource/authority/language), declared on every ontology. Annotations don't carry over through imports.
 - **Licence:** CC BY 4.0.
 - **See also:** `https://ontology.rdf.link/<name>/`.
@@ -213,8 +216,9 @@ Model the header on [`ontology/ontology.trig`](ontology/ontology.trig).
 
 - Semantic versions: `owl:versionInfo "0.1.0"`.
 - The ontology IRI `https://ns.rdf.link/<name>/` is the latest version. The version IRI `https://ns.rdf.link/<name>/<version>` (no trailing slash) names one version, and is also the name of the graph that holds it. The root ontology's is `https://ns.rdf.link/<version>`.
-- `issued` is the first release date. `modified` is the current version's date.
+- `issued` is the first release date. `modified` is the current version's date. `created`, which is optional, is the date work on the ontology began, no later than `issued`.
 - From the second release, add `priorVersion` and either `backwardCompatibleWith` or `incompatibleWith`. All three take version IRIs, for example `<https://ns.rdf.link/ontology/0.1.0>`, never ontology IRIs.
+- `replaces` is optional and names what an ontology supersedes, which can be a different ontology. It is the inverse of `isReplacedBy`, and does not stand in for `priorVersion`.
 - Shapes, examples and tests share their ontology's version. For version `<version>` of `https://ns.rdf.link/<name>/`, the shapes have `owl:versionInfo "<version>"`, import `https://ns.rdf.link/<name>/<version>`, and are named `https://shapes.rdf.link/<name>/<version>`. The examples' graphs are `https://example.rdf.link/<name>-examples/<example-id>/<version>`, and the test manifest's is `https://test.rdf.link/<name>/<version>`. Bumping an ontology therefore bumps its shapes, examples and tests too, even when they don't change. Shapes link to their own prior version, for example `<https://shapes.rdf.link/ontology/0.1.0>`.
 
 ### Imports
@@ -291,7 +295,7 @@ Every property has a range.
 | Value | Range |
 |---|---|
 | Text | `rdf:langString`, always language-tagged |
-| Names, identifiers, versions | `xsd:string` |
+| Names, identifiers, versions, copyright notices | `xsd:string` |
 | Dates | `xsd:date` |
 | URI literals | `xsd:anyURI` |
 | Resources | The target class. Use an IRI or blank node, never a literal. |

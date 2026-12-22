@@ -29,9 +29,11 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             ontology:creatorName "Matthieu Bosquet" ;
         ] ;
         ontology:description "SHACL shapes that check test manifests and their tests."@en, "Des formes SHACL qui vérifient les manifestes de tests et leurs tests."@fr, "Formas SHACL que comprueban los manifiestos de pruebas y sus pruebas."@es, "Formas SHACL que verificam os manifestos de testes e seus testes."@pt ;
-        ontology:issued "2026-11-18"^^xsd:date ;
-        ontology:modified "2026-11-19"^^xsd:date ;
+        ontology:created "2026-12-20"^^xsd:date ;
+        ontology:issued "2026-12-20"^^xsd:date ;
+        ontology:modified "2026-12-22"^^xsd:date ;
         ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
+        ontology:copyrightNotice "© 2026 Matthieu Bosquet" ;
         ontology:language
             <http://publications.europa.eu/resource/authority/language/ENG>,
             <http://publications.europa.eu/resource/authority/language/FRA>,

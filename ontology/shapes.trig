@@ -29,9 +29,11 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             ontology:creatorName "Matthieu Bosquet" ;
         ] ;
         ontology:description "SHACL shapes that check an RDF Link ontology: its description, its classes and properties, and its shapes."@en, "Des formes SHACL qui vérifient une ontologie RDF Link : sa description, ses classes et propriétés, et ses formes."@fr, "Formas SHACL que comprueban una ontología de RDF Link: su descripción, sus clases y propiedades, y sus formas."@es, "Formas SHACL que verificam uma ontologia do RDF Link: sua descrição, suas classes e propriedades, e suas formas."@pt ;
-        ontology:issued "2026-11-15"^^xsd:date ;
-        ontology:modified "2026-11-17"^^xsd:date ;
+        ontology:created "2026-12-20"^^xsd:date ;
+        ontology:issued "2026-12-20"^^xsd:date ;
+        ontology:modified "2026-12-22"^^xsd:date ;
         ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
+        ontology:copyrightNotice "© 2026 Matthieu Bosquet" ;
         ontology:language
             <http://publications.europa.eu/resource/authority/language/ENG>,
             <http://publications.europa.eu/resource/authority/language/FRA>,
@@ -215,6 +217,23 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ] ;
     .
 
+    :OntologyContributorShape
+        a sh:NodeShape ;
+        sh:targetClass ontology:OntologyContributor ;
+        sh:targetSubjectsOf ontology:contributorName ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
+        rdfs:label "Ontology contributor shape"@en, "Forme de contributeur à une ontologie"@fr, "Forma de colaborador de ontología"@es, "Forma de colaborador de ontologia"@pt ;
+        rdfs:comment "The constraints on the description of an ontology contributor."@en, "Les contraintes sur la description d'un contributeur à une ontologie."@fr, "Las restricciones sobre la descripción de un colaborador de una ontología."@es, "As restrições sobre a descrição de um colaborador de uma ontologia."@pt ;
+        sh:property [
+            sh:path ontology:contributorName ;
+            sh:name "contributor name"@en, "nom du contributeur"@fr, "nombre del colaborador"@es, "nome do colaborador"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+            sh:minLength 1 ;
+        ] ;
+    .
+
     :OntologyCreatorShape
         a sh:NodeShape ;
         sh:targetClass ontology:OntologyCreator ;
@@ -232,11 +251,32 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ] ;
     .
 
+    :OntologyPublisherShape
+        a sh:NodeShape ;
+        sh:targetClass ontology:OntologyPublisher ;
+        sh:targetSubjectsOf ontology:publisherName ;
+        rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
+        rdfs:label "Ontology publisher shape"@en, "Forme d'éditeur d'ontologie"@fr, "Forma de editor de ontología"@es, "Forma de editor de ontologia"@pt ;
+        rdfs:comment "The constraints on the description of an ontology publisher."@en, "Les contraintes sur la description d'un éditeur d'ontologie."@fr, "Las restricciones sobre la descripción de un editor de una ontología."@es, "As restrições sobre a descrição de um editor de uma ontologia."@pt ;
+        sh:property [
+            sh:path ontology:publisherName ;
+            sh:name "publisher name"@en, "nom de l'éditeur"@fr, "nombre del editor"@es, "nome do editor"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+            sh:minLength 1 ;
+        ] ;
+    .
+
     :OntologyShape
         a sh:NodeShape ;
         sh:targetClass ontology:Ontology ;
         sh:targetSubjectsOf
             ontology:backwardCompatibleWith,
+            ontology:citation,
+            ontology:contributor,
+            ontology:copyrightNotice,
+            ontology:created,
             ontology:creator,
             ontology:description,
             ontology:example,
@@ -250,6 +290,8 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             ontology:preferredNamespacePrefix,
             ontology:preferredNamespaceUri,
             ontology:priorVersion,
+            ontology:publisher,
+            ontology:replaces,
             ontology:testManifest,
             ontology:title ;
         rdfs:isDefinedBy <https://shapes.rdf.link/ontology/> ;
@@ -300,6 +342,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:node :OntologyCreatorShape ;
         ], [
+            sh:path ontology:contributor ;
+            sh:name "contributor"@en, "contributeur"@fr, "colaborador"@es, "colaborador"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:node :OntologyContributorShape ;
+        ], [
+            sh:path ontology:publisher ;
+            sh:name "publisher"@en, "éditeur"@fr, "editor"@es, "editor"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:node :OntologyPublisherShape ;
+        ], [
             sh:path ontology:description ;
             sh:name "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
             sh:minCount 1 ;
@@ -313,6 +365,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:path ontology:testManifest ;
             sh:name "test manifest"@en, "manifeste de tests"@fr, "manifiesto de pruebas"@es, "manifesto de testes"@pt ;
             sh:nodeKind sh:IRI ;
+        ], [
+            sh:path ontology:citation ;
+            sh:name "citation"@en, "citation"@fr, "cita"@es, "citação"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path ontology:created ;
+            sh:name "created"@en, "date de création"@fr, "fecha de creación"@es, "data de criação"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:date ;
+            sh:lessThanOrEquals ontology:issued ;
         ], [
             sh:path ontology:issued ;
             sh:name "issued"@en, "date de publication"@fr, "fecha de publicación"@es, "data de publicação"@pt ;
@@ -338,6 +400,11 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:name "licence"@en, "licence"@fr, "licencia"@es, "licença"@pt ;
             sh:maxCount 1 ;
             sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ;
+        ], [
+            sh:path ontology:copyrightNotice ;
+            sh:name "copyright notice"@en, "mention de droit d'auteur"@fr, "aviso de derechos de autor"@es, "aviso de direitos autorais"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
         ], [
             sh:path ontology:language ;
             sh:name "language"@en, "langue"@fr, "idioma"@es, "idioma"@pt ;
@@ -375,6 +442,10 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ], [
             sh:path ontology:isReplacedBy ;
             sh:name "is replaced by"@en, "est remplacée par"@fr, "es reemplazada por"@es, "é substituída por"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path ontology:replaces ;
+            sh:name "replaces"@en, "remplace"@fr, "reemplaza"@es, "substitui"@pt ;
             sh:nodeKind sh:IRI ;
         ], [
             sh:path rdfs:seeAlso ;

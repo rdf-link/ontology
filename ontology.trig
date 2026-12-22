@@ -29,9 +29,11 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             :creatorName "Matthieu Bosquet" ;
         ] ;
         :description "The RDF Link ontology brings together vocabularies that make up RDF Link. All of its terms are labelled and described in several languages."@en, "L'ontologie RDF Link rassemble les vocabulaires qui composent RDF Link. Tous ses termes sont nommés et décrits en plusieurs langues."@fr, "La ontología RDF Link reúne los vocabularios que componen RDF Link. Todos sus términos están etiquetados y descritos en varios idiomas."@es, "A ontologia RDF Link reúne os vocabulários que compõem o RDF Link. Todos os seus termos estão rotulados e descritos em vários idiomas."@pt ;
-        :issued "2026-11-14"^^xsd:date ;
-        :modified "2026-11-14"^^xsd:date ;
+        :created "2026-12-20"^^xsd:date ;
+        :issued "2026-12-20"^^xsd:date ;
+        :modified "2026-12-22"^^xsd:date ;
         :license <https://creativecommons.org/licenses/by/4.0/> ;
+        :copyrightNotice "© 2026 Matthieu Bosquet" ;
         :language
             <http://publications.europa.eu/resource/authority/language/ENG>,
             <http://publications.europa.eu/resource/authority/language/FRA>,

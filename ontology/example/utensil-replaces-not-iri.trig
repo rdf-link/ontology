@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix ontology:        <https://ns.rdf.link/ontology/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph: fails OntologyShape, as what it replaces is text, not an IRI
+<https://example.rdf.link/ontology-examples/utensil-replaces-not-iri/0.1.0> {
+    <https://example.rdf.link/ontology-examples/utensil-replaces-not-iri/0.1.0>
+        sh:shapesGraph <https://shapes.rdf.link/ontology/0.1.0> .
+
+    ## Ontology
+    <https://example.org/utensil/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://example.org/utensil/> ;
+        rdfs:seeAlso <https://example.org/utensil/docs/> ;
+        owl:versionInfo "0.1.0" ;
+        owl:versionIRI <https://example.org/utensil/0.1.0> ;
+        owl:deprecated false ;
+        ontology:hasCurrentVersion <https://example.org/utensil/0.1.0> ;
+        ontology:title "Utensils"@en, "Ustensiles"@fr, "Utensilios"@es, "Utensílios"@pt ;
+        ontology:creator [
+            ontology:creatorName "Alex Martin" ;
+        ] ;
+        ontology:description "Defines the terms used to describe utensils: their handles."@en, "Définit les termes utilisés pour décrire des ustensiles : leurs manches."@fr, "Define los términos utilizados para describir utensilios: sus mangos."@es, "Define os termos usados para descrever utensílios: seus cabos."@pt ;
+        ontology:issued "2026-05-01"^^xsd:date ;
+        ontology:modified "2026-05-01"^^xsd:date ;
+        ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
+        ontology:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        ontology:preferredNamespacePrefix "utensil" ;
+        ontology:preferredNamespaceUri "https://example.org/utensil/"^^xsd:anyURI ;
+        ontology:replaces "The cutlery ontology" ;
+    .
+}

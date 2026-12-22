@@ -30,12 +30,21 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ontology:creator [
             ontology:creatorName "Alex Martin" ;
         ] ;
+        ontology:contributor [
+            ontology:contributorName "Sam Dubois" ;
+        ] ;
+        ontology:publisher [
+            ontology:publisherName "Example Kitchen" ;
+        ] ;
         ontology:description "Defines the terms used to describe recipes: their ingredients, steps and cooking times."@en, "Définit les termes utilisés pour décrire des recettes : leurs ingrédients, leurs étapes et leurs temps de cuisson."@fr, "Define los términos utilizados para describir recetas: sus ingredientes, pasos y tiempos de cocción."@es, "Define os termos usados para descrever receitas: seus ingredientes, etapas e tempos de preparo."@pt ;
+        ontology:created "2025-11-03"^^xsd:date ;
         ontology:issued "2026-01-10"^^xsd:date ;
         ontology:modified "2026-06-01"^^xsd:date ;
         ontology:priorVersion <https://example.org/recipe/1.0.0> ;
         ontology:backwardCompatibleWith <https://example.org/recipe/1.0.0> ;
+        ontology:replaces <https://example.org/recipe/1.0.0> ;
         ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
+        ontology:copyrightNotice "© 2026 Example Kitchen" ;
         ontology:language
             <http://publications.europa.eu/resource/authority/language/ENG>,
             <http://publications.europa.eu/resource/authority/language/FRA>,
@@ -43,6 +52,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             <http://publications.europa.eu/resource/authority/language/POR> ;
         ontology:preferredNamespacePrefix "recipe" ;
         ontology:preferredNamespaceUri "https://example.org/recipe/"^^xsd:anyURI ;
+        ontology:citation <https://example.org/recipe-specification/> ;
     .
 
 

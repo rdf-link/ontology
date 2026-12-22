@@ -76,10 +76,14 @@ Targets `ontology:Ontology` and the subject of any property whose domain it is.
 | `hasCurrentVersion` | exactly one IRI |
 | `title`, `description` | at least one language-tagged string, at most one per language tag |
 | `creator` | at least one, an IRI or blank node conforming to `OntologyCreatorShape` |
+| `contributor` | IRIs or blank nodes conforming to `OntologyContributorShape` |
+| `publisher` | IRIs or blank nodes conforming to `OntologyPublisherShape` |
+| `created` | at most one `xsd:date`, no later than `issued` |
 | `issued` | exactly one `xsd:date`, no later than `modified` |
 | `modified` | exactly one `xsd:date` |
 | `owl:versionInfo` | exactly one semantic version, such as `0.1.0` |
 | `license` | exactly `<https://creativecommons.org/licenses/by/4.0/>` |
+| `copyrightNotice` | at most one `xsd:string` |
 | `language` | at least one IRI matching the [EU language authority](http://publications.europa.eu/resource/authority/language) pattern `…/language/<CODE>` |
 | `preferredNamespacePrefix` | exactly one `xsd:string` usable as a Turtle prefix |
 | `preferredNamespaceUri` | exactly one `xsd:anyURI` ending in `/` |
@@ -88,7 +92,18 @@ Targets `ontology:Ontology` and the subject of any property whose domain it is.
 | `incompatibleWith` | IRIs |
 | `testManifest` | IRIs |
 | `isReplacedBy` | IRIs |
+| `replaces` | IRIs |
+| `citation` | IRIs |
 | `rdfs:seeAlso` | at least one IRI |
+
+
+### `OntologyContributorShape`
+
+Targets `ontology:OntologyContributor` and the subject of `contributorName`.
+
+| Property | Constraint |
+|---|---|
+| `contributorName` | exactly one non-empty `xsd:string` |
 
 
 ### `OntologyCreatorShape`
@@ -98,6 +113,15 @@ Targets `ontology:OntologyCreator` and the subject of `creatorName`.
 | Property | Constraint |
 |---|---|
 | `creatorName` | exactly one non-empty `xsd:string` |
+
+
+### `OntologyPublisherShape`
+
+Targets `ontology:OntologyPublisher` and the subject of `publisherName`.
+
+| Property | Constraint |
+|---|---|
+| `publisherName` | exactly one non-empty `xsd:string` |
 
 
 ### `PropertyShape`
