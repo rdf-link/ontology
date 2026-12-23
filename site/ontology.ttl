@@ -66,7 +66,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 ## Properties
 :author
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf dc:creator ;
+    rdfs:subPropertyOf dc:creator, schema:author, schema:publisher ;
     rdfs:domain :Site ;
     rdfs:range page:Author ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
@@ -86,7 +86,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :copyrightNotice
     a owl:DatatypeProperty ;
-    rdfs:subPropertyOf dc:rights ;
+    rdfs:subPropertyOf dc:rights, schema:copyrightNotice ;
     rdfs:domain :Site ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
@@ -106,7 +106,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :description
     a owl:DatatypeProperty ;
-    rdfs:subPropertyOf dc:description ;
+    rdfs:subPropertyOf dc:description, schema:description ;
     rdfs:domain :Site ;
     rdfs:range rdf:langString ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
@@ -176,7 +176,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :logo
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf schema:logo ;
+    rdfs:subPropertyOf schema:image ;
     rdfs:domain :Site ;
     rdfs:range rdfs:Resource ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
@@ -196,7 +196,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :page
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf dc:hasPart ;
+    rdfs:subPropertyOf dc:hasPart, schema:hasPart ;
     rdfs:domain :Site ;
     rdfs:range page:Page ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
@@ -246,7 +246,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :title
     a owl:AnnotationProperty ;
-    rdfs:subPropertyOf dc:title, rdfs:label ;
+    rdfs:subPropertyOf dc:title, rdfs:label, schema:name ;
     rdfs:domain :Site ;
     rdfs:range rdf:langString ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;

@@ -57,7 +57,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :Author
     a owl:Class ;
-    rdfs:subClassOf dc:Agent, foaf:Agent ;
+    rdfs:subClassOf dc:Agent, foaf:Agent, schema:Person ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "Author"@en, "Auteur"@fr, "Autor"@es, "Autor"@pt ;
     rdfs:comment "The author of a page or contribution."@en, "L'auteur d'une page ou d'une contribution."@fr, "El autor de una página o contribución."@es, "O autor de uma página ou contribuição."@pt ;
@@ -113,7 +113,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :PageStatus
     a owl:Class ;
-    rdfs:subClassOf skos:Concept ;
+    rdfs:subClassOf skos:Concept, schema:DefinedTerm ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "Page status"@en, "Statut de page"@fr, "Estado de página"@es, "Status de página"@pt ;
     rdfs:comment "A stage that a page can reach."@en, "Une étape qu'une page peut atteindre."@fr, "Una etapa en que se puede encontrar una página."@es, "Uma etapa em que uma página pode se encontrar."@pt ;
@@ -123,7 +123,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 ## Properties
 :about
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf dc:subject ;
+    rdfs:subPropertyOf dc:subject, schema:about ;
     rdfs:domain :Page ;
     rdfs:range rdfs:Resource ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
@@ -133,7 +133,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :author
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf dc:creator ;
+    rdfs:subPropertyOf dc:creator, schema:author ;
     rdfs:range :Author ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "author"@en, "auteur"@fr, "autor"@es, "autor"@pt ;
@@ -162,7 +162,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :authorName
     a owl:DatatypeProperty ;
-    rdfs:subPropertyOf foaf:name ;
+    rdfs:subPropertyOf foaf:name, schema:name ;
     rdfs:domain :Author ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
@@ -172,7 +172,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :authorPicture
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf foaf:depiction ;
+    rdfs:subPropertyOf foaf:depiction, schema:image ;
     rdfs:domain :Author ;
     rdfs:range foaf:Image ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
@@ -182,7 +182,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :citation
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf dc:references ;
+    rdfs:subPropertyOf dc:references, schema:citation ;
     rdfs:domain :Page ;
     rdfs:range rdfs:Resource ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
@@ -202,7 +202,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :dateCreated
     a owl:DatatypeProperty ;
-    rdfs:subPropertyOf dc:created ;
+    rdfs:subPropertyOf dc:created, schema:dateCreated ;
     rdfs:domain :Page ;
     rdfs:range rdfs:Literal ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
@@ -212,7 +212,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :dateIssued
     a owl:DatatypeProperty ;
-    rdfs:subPropertyOf dc:issued ;
+    rdfs:subPropertyOf dc:issued, schema:datePublished ;
     rdfs:domain :Page ;
     rdfs:range rdfs:Literal ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
@@ -222,7 +222,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :dateModified
     a owl:DatatypeProperty ;
-    rdfs:subPropertyOf dc:modified ;
+    rdfs:subPropertyOf dc:modified, schema:dateModified ;
     rdfs:domain :Page ;
     rdfs:range rdfs:Literal ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
@@ -242,7 +242,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :description
     a owl:DatatypeProperty ;
-    rdfs:subPropertyOf dc:description ;
+    rdfs:subPropertyOf dc:description, schema:description ;
     rdfs:range rdf:langString ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
@@ -374,7 +374,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :parent
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf schema:breadcrumb ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
     rdfs:domain :Page ;
     rdfs:range rdf:List ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
@@ -394,7 +394,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :related
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf dc:relation ;
+    rdfs:subPropertyOf dc:relation, schema:relatedLink ;
     rdfs:domain :Page ;
     rdfs:range foaf:Document ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
@@ -423,7 +423,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :tag
     a owl:DatatypeProperty ;
-    rdfs:subPropertyOf dcat:keyword ;
+    rdfs:subPropertyOf dcat:keyword, schema:keywords ;
     rdfs:domain :Page ;
     rdfs:range rdf:langString ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
@@ -433,7 +433,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :title
     a owl:AnnotationProperty ;
-    rdfs:subPropertyOf dc:title, rdfs:label ;
+    rdfs:subPropertyOf dc:title, rdfs:label, schema:name, schema:headline ;
     rdfs:range rdf:langString ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "title"@en, "titre"@fr, "título"@es, "título"@pt ;
@@ -462,7 +462,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :version
     a owl:DatatypeProperty ;
-    rdfs:subPropertyOf dcat:version ;
+    rdfs:subPropertyOf dcat:version, schema:version ;
     rdfs:domain :Page ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
