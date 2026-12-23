@@ -124,6 +124,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:comment "The name of a crawler that a site asks not to visit it, such as GPTBot."@en, "Le nom d'un robot d'exploration auquel un site demande de ne pas le visiter, comme GPTBot."@fr, "El nombre de un rastreador al que un sitio pide que no lo visite, como GPTBot."@es, "O nome de um rastreador ao qual um site pede que não o visite, como GPTBot."@pt ;
 .
 
+:favicon
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf schema:image ;
+    rdfs:domain :Site ;
+    rdfs:range rdfs:Resource ;
+    rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
+    rdfs:label "favicon"@en, "favicon"@fr, "favicon"@es, "favicon"@pt ;
+    rdfs:comment "The icon that browsers show for a site, such as in its tabs."@en, "L'icône que les navigateurs affichent pour un site, par exemple dans ses onglets."@fr, "El icono que los navegadores muestran para un sitio, por ejemplo en sus pestañas."@es, "O ícone que os navegadores mostram para um site, por exemplo nos seus separadores."@pt ;
+.
+
 :footerNavigation
     a owl:ObjectProperty ;
     rdfs:subPropertyOf owl:topObjectProperty ;
@@ -242,6 +252,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
     rdfs:label "title"@en, "titre"@fr, "título"@es, "título"@pt ;
     rdfs:comment "The title of a site."@en, "Le titre d'un site."@fr, "El título de un sitio."@es, "O título de um site."@pt ;
+.
+
+:touchIcon
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf schema:image ;
+    rdfs:domain :Site ;
+    rdfs:range rdfs:Resource ;
+    rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
+    rdfs:label "touch icon"@en, "icône tactile"@fr, "icono táctil"@es, "ícone tátil"@pt ;
+    rdfs:comment "The icon that stands for a site on the home screen of a device."@en, "L'icône qui représente un site sur l'écran d'accueil d'un appareil."@fr, "El icono que representa un sitio en la pantalla de inicio de un dispositivo."@es, "O ícone que representa um site no ecrã inicial de um dispositivo."@pt ;
 .
 
 :url
