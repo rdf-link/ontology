@@ -161,7 +161,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:range rdfs:Resource ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
     rdfs:label "image"@en, "image"@fr, "imagen"@es, "imagem"@pt ;
-    rdfs:comment "The image that represents a site, and its pages that have none."@en, "L'image qui représente un site, ainsi que ses pages qui n'en ont pas."@fr, "La imagen que representa un sitio, y sus páginas que no tienen ninguna."@es, "A imagem que representa um site, e as suas páginas que não têm nenhuma."@pt ;
+    rdfs:comment "The image that represents a site, and its homepage when it has none."@en, "L'image qui représente un site, ainsi que sa page d'accueil si elle n'en a pas."@fr, "La imagen que representa un sitio, y su página de inicio si no tiene ninguna."@es, "A imagem que representa um site, e a sua página inicial se não tiver nenhuma."@pt ;
 .
 
 :imageDescription
