@@ -32,7 +32,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     o:description "Defines the terms used to describe websites, such as in their configuration: their titles, authors, addresses, navigation and pages."@en, "Définit les termes utilisés pour décrire des sites web, par exemple dans leur configuration : leurs titres, auteurs, adresses, navigation et pages."@fr, "Define los términos utilizados para describir sitios web, por ejemplo en su configuración: sus títulos, autores, direcciones, navegación y páginas."@es, "Define os termos usados para descrever sites, por exemplo em sua configuração: seus títulos, autores, endereços, navegação e páginas."@pt ;
     o:created "2026-12-22"^^xsd:date ;
     o:issued "2026-12-22"^^xsd:date ;
-    o:modified "2026-12-22"^^xsd:date ;
+    o:modified "2026-12-23"^^xsd:date ;
     o:license <https://creativecommons.org/licenses/by/4.0/> ;
     o:copyrightNotice "© 2026 Matthieu Bosquet" ;
     o:language
@@ -162,6 +162,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
     rdfs:label "logo"@en, "logo"@fr, "logotipo"@es, "logotipo"@pt ;
     rdfs:comment "The logo of a site."@en, "Le logo d'un site."@fr, "El logotipo de un sitio."@es, "O logotipo de um site."@pt ;
+.
+
+:notFoundPage
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf :page ;
+    rdfs:domain :Site ;
+    rdfs:range page:Page ;
+    rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
+    rdfs:label "not found page"@en, "page introuvable"@fr, "página no encontrada"@es, "página não encontrada"@pt ;
+    rdfs:comment "The page that a site shows for an address that has none."@en, "La page qu'un site affiche pour une adresse qui n'en a pas."@fr, "La página que un sitio muestra para una dirección que no tiene ninguna."@es, "A página que um site mostra para um endereço que não tem nenhuma."@pt ;
 .
 
 :page
