@@ -5,6 +5,7 @@
 prefix :                <https://ns.rdf.link/page/>
 prefix dc:              <http://purl.org/dc/terms/>
 prefix dcat:            <http://www.w3.org/ns/dcat#>
+prefix dcmitype:        <http://purl.org/dc/dcmitype/>
 prefix foaf:            <http://xmlns.com/foaf/0.1/>
 prefix o:               <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
@@ -105,7 +106,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :PageSeries
     a owl:Class ;
-    rdfs:subClassOf schema:CreativeWorkSeries ;
+    rdfs:subClassOf dcmitype:Collection, schema:CreativeWorkSeries ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "Page series"@en, "Série de pages"@fr, "Serie de páginas"@es, "Série de páginas"@pt ;
     rdfs:comment "A series of pages to read in order."@en, "Une série de pages à lire dans l'ordre."@fr, "Una serie de páginas para leer en orden."@es, "Uma série de páginas para ler em ordem."@pt ;
