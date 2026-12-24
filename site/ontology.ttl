@@ -224,6 +224,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:comment "The repository that holds the source of a site."@en, "Le dépôt qui contient les sources d'un site."@fr, "El repositorio que contiene el código fuente de un sitio."@es, "O repositório que contém o código-fonte de um site."@pt ;
 .
 
+:searchFilter
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    rdfs:domain :Site ;
+    rdfs:range rdf:List ;
+    rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
+    rdfs:label "search filter"@en, "filtres de recherche"@fr, "filtros de búsqueda"@es, "filtros de pesquisa"@pt ;
+    rdfs:comment "The ordered list of the properties of pages that the search of a site can be filtered by, such as their author."@en, "La liste ordonnée des propriétés des pages selon lesquelles la recherche d'un site peut être filtrée, comme leur auteur."@fr, "La lista ordenada de las propiedades de las páginas por las que se puede filtrar la búsqueda de un sitio, como su autor."@es, "A lista ordenada das propriedades das páginas pelas quais a pesquisa de um site pode ser filtrada, como o seu autor."@pt ;
+.
+
 :stylesheet
     a owl:ObjectProperty ;
     rdfs:subPropertyOf dc:requires ;
