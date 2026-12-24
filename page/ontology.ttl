@@ -412,6 +412,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:comment "A script that a page loads."@en, "Un script que charge une page."@fr, "Un script que carga una página."@es, "Um script que uma página carrega."@pt ;
 .
 
+:series
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf dc:isPartOf, schema:isPartOf ;
+    rdfs:domain :Page ;
+    rdfs:range :PageSeries ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "series"@en, "série"@fr, "serie"@es, "série"@pt ;
+    rdfs:comment "The series that a page is part of, which has the page in its ordered list of pages."@en, "La série dont une page fait partie, qui a cette page dans sa liste ordonnée de pages."@fr, "La serie de la que forma parte una página, que tiene esa página en su lista ordenada de páginas."@es, "A série de que uma página faz parte, que tem essa página na sua lista ordenada de páginas."@pt ;
+.
+
 :status
     a owl:ObjectProperty ;
     rdfs:subPropertyOf schema:creativeWorkStatus ;
