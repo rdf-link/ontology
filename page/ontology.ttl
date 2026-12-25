@@ -34,7 +34,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     o:description "Defines the terms used to describe web pages, such as in their front matter: their titles, authors, dates, versions and how they are shown."@en, "Définit les termes utilisés pour décrire des pages web, par exemple dans leurs métadonnées d'en-tête : leurs titres, auteurs, dates, versions et leur affichage."@fr, "Define los términos utilizados para describir páginas web, por ejemplo en sus metadatos iniciales: sus títulos, autores, fechas, versiones y cómo se muestran."@es, "Define os termos usados para descrever páginas web, por exemplo em seus metadados iniciais: seus títulos, autores, datas, versões e como são exibidas."@pt ;
     o:created "2026-12-22"^^xsd:date ;
     o:issued "2026-12-22"^^xsd:date ;
-    o:modified "2026-12-22"^^xsd:date ;
+    o:modified "2026-12-25"^^xsd:date ;
     o:license <https://creativecommons.org/licenses/by/4.0/> ;
     o:copyrightNotice "© 2026 Matthieu Bosquet" ;
     o:language
@@ -179,6 +179,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "author picture"@en, "photo de profil de l'auteur"@fr, "foto de perfil del autor"@es, "foto de perfil do autor"@pt ;
     rdfs:comment "The profile picture of an author."@en, "La photo de profil d'un auteur."@fr, "La foto de perfil de un autor."@es, "A foto de perfil de um autor."@pt ;
+.
+
+:bookmarked
+    a owl:DatatypeProperty ;
+    rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :Page ;
+    rdfs:range xsd:boolean ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "bookmarked"@en, "en favori"@fr, "en marcadores"@es, "nos favoritos"@pt ;
+    rdfs:comment "Whether the reader of a page has bookmarked it."@en, "Indique si le lecteur d'une page l'a ajoutée à ses favoris."@fr, "Indica si el lector de una página la ha añadido a sus marcadores."@es, "Indica se o leitor de uma página a adicionou aos favoritos."@pt ;
 .
 
 :citation
@@ -391,6 +401,15 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "prior version"@en, "version antérieure"@fr, "versión anterior"@es, "versão anterior"@pt ;
     rdfs:comment "An earlier version of a page."@en, "Une version antérieure d'une page."@fr, "Una versión anterior de una página."@es, "Uma versão anterior de uma página."@pt ;
+.
+
+:published
+    a owl:DatatypeProperty ;
+    rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "published"@en, "publiée"@fr, "publicada"@es, "publicada"@pt ;
+    rdfs:comment "Whether a page is published on its site."@en, "Indique si une page est publiée sur son site."@fr, "Indica si una página está publicada en su sitio."@es, "Indica se uma página está publicada no seu site."@pt ;
 .
 
 :related

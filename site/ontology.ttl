@@ -32,7 +32,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     o:description "Defines the terms used to describe websites, such as in their configuration: their titles, authors, addresses, navigation and pages."@en, "Définit les termes utilisés pour décrire des sites web, par exemple dans leur configuration : leurs titres, auteurs, adresses, navigation et pages."@fr, "Define los términos utilizados para describir sitios web, por ejemplo en su configuración: sus títulos, autores, direcciones, navegación y páginas."@es, "Define os termos usados para descrever sites, por exemplo em sua configuração: seus títulos, autores, endereços, navegação e páginas."@pt ;
     o:created "2026-12-22"^^xsd:date ;
     o:issued "2026-12-22"^^xsd:date ;
-    o:modified "2026-12-23"^^xsd:date ;
+    o:modified "2026-12-25"^^xsd:date ;
     o:license <https://creativecommons.org/licenses/by/4.0/> ;
     o:copyrightNotice "© 2026 Matthieu Bosquet" ;
     o:language
@@ -134,6 +134,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:comment "The icon that browsers show for a site, such as in its tabs."@en, "L'icône que les navigateurs affichent pour un site, par exemple dans ses onglets."@fr, "El icono que los navegadores muestran para un sitio, por ejemplo en sus pestañas."@es, "O ícone que os navegadores mostram para um site, por exemplo nos seus separadores."@pt ;
 .
 
+:feed
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf :page ;
+    rdfs:domain :Site ;
+    rdfs:range page:Collection ;
+    rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
+    rdfs:label "feed"@en, "flux"@fr, "canal"@es, "feed"@pt ;
+    rdfs:comment "The feed of a site, which lists its latest pages for feed readers."@en, "Le flux d'un site, qui liste ses dernières pages pour les lecteurs de flux."@fr, "El canal de un sitio, que enumera sus últimas páginas para los lectores de canales."@es, "O feed de um site, que lista as suas últimas páginas para os leitores de feeds."@pt ;
+.
+
 :footerNavigation
     a owl:ObjectProperty ;
     rdfs:subPropertyOf owl:topObjectProperty ;
@@ -222,6 +232,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
     rdfs:label "repository"@en, "dépôt"@fr, "repositorio"@es, "repositório"@pt ;
     rdfs:comment "The repository that holds the source of a site."@en, "Le dépôt qui contient les sources d'un site."@fr, "El repositorio que contiene el código fuente de un sitio."@es, "O repositório que contém o código-fonte de um site."@pt ;
+.
+
+:robots
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf :page ;
+    rdfs:domain :Site ;
+    rdfs:range page:Page ;
+    rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
+    rdfs:label "robots"@en, "robots"@fr, "robots"@es, "robots"@pt ;
+    rdfs:comment "The file that tells crawlers which parts of a site they may visit."@en, "Le fichier qui indique aux robots d'indexation quelles parties d'un site ils peuvent visiter."@fr, "El archivo que indica a los rastreadores qué partes de un sitio pueden visitar."@es, "O ficheiro que indica aos rastreadores que partes de um site podem visitar."@pt ;
 .
 
 :searchFilter
