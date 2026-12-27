@@ -52,12 +52,12 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
     ## Classes
-    :Defaults
+    :PageDefaults
         a owl:Class ;
         rdfs:subClassOf rdfs:Resource ;
         rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
-        rdfs:label "Defaults"@en, "Valeurs par défaut"@fr, "Valores predeterminados"@es, "Valores padrão"@pt ;
-        rdfs:comment "Values for the properties that pages don't set, given with the properties of the page ontology."@en, "Des valeurs pour les propriétés que les pages ne définissent pas, données avec les propriétés de l'ontologie des pages."@fr, "Valores para las propiedades que las páginas no definen, dados con las propiedades de la ontología de páginas."@es, "Valores para as propriedades que as páginas não definem, dados com as propriedades da ontologia de páginas."@pt ;
+        rdfs:label "Page defaults"@en, "Valeurs par défaut des pages"@fr, "Valores predeterminados de las páginas"@es, "Valores padrão das páginas"@pt ;
+        rdfs:comment "Values for the properties that pages don't set, given with the properties of the page ontology. They apply to every page of a site or, as an override, to the targets that they name with sh:targetClass and sh:targetNode."@en, "Des valeurs pour les propriétés que les pages ne définissent pas, données avec les propriétés de l'ontologie des pages. Elles s'appliquent à toutes les pages d'un site ou, comme exception, aux cibles qu'elles nomment avec sh:targetClass et sh:targetNode."@fr, "Valores para las propiedades que las páginas no definen, dados con las propiedades de la ontología de páginas. Se aplican a todas las páginas de un sitio o, como excepción, a los objetivos que nombran con sh:targetClass y sh:targetNode."@es, "Valores para as propriedades que as páginas não definem, dados com as propriedades da ontologia de páginas. Aplicam-se a todas as páginas de um site ou, como exceção, aos alvos que nomeiam com sh:targetClass e sh:targetNode."@pt ;
     .
 
     :Site
@@ -108,16 +108,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
         rdfs:label "copyright notice"@en, "mention de droit d'auteur"@fr, "aviso de derechos de autor"@es, "aviso de direitos autorais"@pt ;
         rdfs:comment "The text that states who holds the copyright of a site."@en, "Le texte qui indique qui détient les droits d'auteur d'un site."@fr, "El texto que indica quién posee los derechos de autor de un sitio."@es, "O texto que indica quem detém os direitos autorais de um site."@pt ;
-    .
-
-    :defaults
-        a owl:ObjectProperty ;
-        rdfs:subPropertyOf owl:topObjectProperty ;
-        rdfs:domain :Site ;
-        rdfs:range :Defaults ;
-        rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
-        rdfs:label "defaults"@en, "valeurs par défaut"@fr, "valores predeterminados"@es, "valores padrão"@pt ;
-        rdfs:comment "A set of values that a site's pages take for the properties they don't set."@en, "Un ensemble de valeurs que prennent les pages d'un site pour les propriétés qu'elles ne définissent pas."@fr, "Un conjunto de valores que toman las páginas de un sitio para las propiedades que no definen."@es, "Um conjunto de valores que as páginas de um site assumem para as propriedades que não definem."@pt ;
     .
 
     :description
@@ -220,6 +210,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:comment "The page that a site shows for an address that has none."@en, "La page qu'un site affiche pour une adresse qui n'en a pas."@fr, "La página que un sitio muestra para una dirección que no tiene ninguna."@es, "A página que um site mostra para um endereço que não tem nenhuma."@pt ;
     .
 
+    :override
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf owl:topObjectProperty ;
+        rdfs:domain :PageDefaults ;
+        rdfs:range :PageDefaults ;
+        rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
+        rdfs:label "override"@en, "exception"@fr, "excepción"@es, "exceção"@pt ;
+        rdfs:comment "Defaults that replace these for the pages they target. Those that target a page itself replace those that target its class."@en, "Des valeurs par défaut qui remplacent celles-ci pour les pages qu'elles ciblent. Celles qui ciblent une page elle-même remplacent celles qui ciblent sa classe."@fr, "Valores predeterminados que sustituyen a estos en las páginas a las que se dirigen. Los que se dirigen a una página concreta sustituyen a los que se dirigen a su clase."@es, "Valores padrão que substituem estes nas páginas que têm como alvo. Os que têm como alvo a própria página substituem os que têm como alvo a sua classe."@pt ;
+    .
+
     :page
         a owl:ObjectProperty ;
         rdfs:subPropertyOf dc:hasPart, schema:hasPart ;
@@ -230,14 +230,14 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:comment "A page of a site."@en, "Une page d'un site."@fr, "Una página de un sitio."@es, "Uma página de um site."@pt ;
     .
 
-    :pageType
+    :pageDefaults
         a owl:ObjectProperty ;
         rdfs:subPropertyOf owl:topObjectProperty ;
-        rdfs:domain :Defaults ;
-        rdfs:range rdfs:Class ;
+        rdfs:domain :Site ;
+        rdfs:range :PageDefaults ;
         rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
-        rdfs:label "page type"@en, "type de page"@fr, "tipo de página"@es, "tipo de página"@pt ;
-        rdfs:comment "The class of the pages that defaults apply to, which is every page when there is none."@en, "La classe des pages auxquelles s'appliquent des valeurs par défaut, soit toutes les pages en son absence."@fr, "La clase de las páginas a las que se aplican unos valores predeterminados, que son todas si no se indica."@es, "A classe das páginas às quais se aplicam valores padrão, que são todas quando não é indicada."@pt ;
+        rdfs:label "page defaults"@en, "valeurs par défaut des pages"@fr, "valores predeterminados de las páginas"@es, "valores padrão das páginas"@pt ;
+        rdfs:comment "The values that every page of a site takes for the properties it doesn't set."@en, "Les valeurs que prend chaque page d'un site pour les propriétés qu'elle ne définit pas."@fr, "Los valores que toma cada página de un sitio para las propiedades que no define."@es, "Os valores que cada página de um site assume para as propriedades que não define."@pt ;
     .
 
     :repository

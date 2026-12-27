@@ -575,6 +575,15 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:comment "A word or phrase for a subject of a page."@en, "Un mot ou une expression qui désigne un sujet d'une page."@fr, "Una palabra o frase que designa un tema de una página."@es, "Uma palavra ou expressão que designa um assunto de uma página."@pt ;
     .
 
+    :template
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf owl:topDataProperty ;
+        rdfs:range xsd:string ;
+        rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+        rdfs:label "template"@en, "modèle"@fr, "plantilla"@es, "modelo"@pt ;
+        rdfs:comment "The name of the template that a site shows the content of a page with, instead of the one for its type."@en, "Le nom du modèle avec lequel un site affiche le contenu d'une page, à la place de celui de son type."@fr, "El nombre de la plantilla con la que un sitio muestra el contenido de una página, en lugar de la de su tipo."@es, "O nome do modelo com que um site mostra o conteúdo de uma página, em vez do modelo do seu tipo."@pt ;
+    .
+
     :title
         a owl:AnnotationProperty ;
         rdfs:subPropertyOf dc:title, rdfs:label, schema:name, schema:headline ;
