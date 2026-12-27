@@ -56,45 +56,22 @@ Deprecated ontologies point to the version that replaces them: `<https://ns.exam
 
 Shapes are written using the [Shapes Constraint Language (SHACL)](https://www.w3.org/TR/shacl/).
 
-Shapes live in their own repository, [rdf-link/shapes](https://github.com/rdf-link/shapes), whose README has the instructions for writing them.
+Shapes live in their own repository, [rdf-link/shapes](https://github.com/rdf-link/shapes), with the examples and tests that check them. Its README has the instructions for writing all three.
 
 Shapes graphs are OWL ontologies via their version IRI: `<https://shape.example.org/{ontology-name}/> a owl:Ontology ; owl:versionIRI <https://shape.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}> .`.
 
 The RDF Link namespace for ontologies is `https://ns.rdf.link/`, and for shapes `https://shape.rdf.link/`.
 
-***Note: The shapes in `ontology/shapes.trig` and `validation/shapes.trig` have not moved to that repository yet, and still have the previous namespace, `https://shapes.rdf.link/`. So do the examples and tests that name them.***
-
-Shapes ontologies import their corresponding ontology version: `<https://shape.example.org/{ontology-name}/> owl:imports <https://ns.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}> .`.
+Ontologies never import shapes. Shapes ontologies import their corresponding ontology version: `<https://shape.example.org/{ontology-name}/> owl:imports <https://ns.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}> .`.
 
 
-## Data shapes test suite
+### Examples and tests
 
-### Example data
+Ontologies point to their valid example data graphs via `o:example`, a subproperty of `vann:example`: `<https://ns.example.org/{ontology-name}/> o:example <https://example.example.org/{ontology-name}-examples/{example-id}/{MAJOR}.{MINOR}.{PATCH}> .`.
 
-Ontologies have example data graphs, checked against their shapes.
+Ontologies point to their test manifest graph via `o:testManifest`, a subproperty of `rdfs:seeAlso`: `<https://ns.example.org/{ontology-name}/> o:testManifest <https://test.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}> .`.
 
-Ontologies point to their valid example data graphs via `o:example`, a subproperty of `vann:example`.
-
-Example data graphs live in `https://example.rdf.link/{ontology-name}-examples/{example-id}/{MAJOR}.{MINOR}.{PATCH}`, one graph per file: `{ontology-name}/example/{example-id}.trig`.
-
-Some example data graphs will be valid, others will illustrate validation errors.
-
-The RDF Link namespace for example data graphs is `https://example.rdf.link/`.
-
-Example data graphs point to their corresponding shapes graph via `sh:shapesGraph`.
-
-
-### Test manifest
-
-Test manifests use the [validation ontology](validation/validation.trig), which specialises the [SHACL test suite](https://w3c.github.io/data-shapes/data-shapes-test-suite/) vocabulary: `<https://test.example.org/{ontology-name}/> a validation:Manifest .`.
-
-Test manifests are created in the named graph corresponding to their version: `<https://test.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}>`.
-
-Ontologies point to their test manifest graph via `o:testManifest`, a subproperty of `rdfs:seeAlso`: `<https://ns.example.org/{ontology-name}/> o:testManifest <https://test.example.org/{ontology-name}/{MAJOR}.{MINOR}.{PATCH}>`.
-
-The RDF Link namespace for test manifests is `https://test.rdf.link/`.
-
-Test manifests validate the ontology, its shapes and every example data graph against the shapes, and state the validation report each is expected to give.
+The RDF Link namespace for example data graphs is `https://example.rdf.link/`, and for test manifests `https://test.rdf.link/`.
 
 
 ## Internationalisation
@@ -121,14 +98,12 @@ Domains and ranges never let inference derive a false triple.
 
 ## File layout
 
-Every RDF file is TriG. Each ontology has a folder, which also holds its test manifest and, in `example/`, its examples. Its shapes are in the folder with the same name in [rdf-link/shapes](https://github.com/rdf-link/shapes).
+Every RDF file is TriG. Each ontology has a folder. Its shapes, examples and tests are in the folder with the same name in [rdf-link/shapes](https://github.com/rdf-link/shapes).
 
 | File | Named graph |
 |---|---|
 | `ontology.trig` | `https://ns.rdf.link/<version>`, the root ontology |
 | `<name>/<name>.trig` | `https://ns.rdf.link/<name>/<version>` |
-| `<name>/example/<example-id>.trig` | `https://example.rdf.link/<name>-examples/<example-id>/<version>` |
-| `<name>/test-manifest.trig` | `https://test.rdf.link/<name>/<version>` |
 
 Each file holds a single named graph, named by its current [version IRI](#versioning). It starts with an SPDX header:
 
@@ -157,30 +132,6 @@ Then come `## Namespaces`, SPARQL-style `prefix` declarations for the prefixes t
 ```
 
 The namespace is `https://ns.rdf.link/<name>/`, bound to `:`. The root `ontology.trig` is the exception: it defines no terms, so it binds `:` to `https://ns.rdf.link/ontology/`, whose terms describe its header.
-
-### Examples
-
-`<name>/example/<example-id>.trig` holds one example, named for what it shows, such as `recipe` or `menu-missing-title`. Its graph first names the shapes it is checked against, then describes an ontology in the same sections as any ontology file:
-
-```trig
-## Graph
-<https://example.rdf.link/ontology-examples/recipe/0.1.0> {
-    <https://example.rdf.link/ontology-examples/recipe/0.1.0>
-        sh:shapesGraph <https://shape.rdf.link/ontology/0.1.0> .
-
-    ## Ontology
-    ...
-}
-```
-
-An example that fails its shapes says so in its graph heading, naming the shape and the reason: `## Graph: fails PropertyShape, as its property has no range`. The ontology links its conforming examples with `:example`.
-
-
-### Tests
-
-`<name>/test-manifest.trig` holds a test manifest, described with the [validation ontology](validation/validation.trig), whose namespace `https://ns.rdf.link/validation/` it binds to `:`. Inside the graph come `## Manifest`, a `:Manifest` listing every test in `:entries`, then the tests, grouped by what they check: `## Ontologies`, `## Shapes` and `## Examples`.
-
-Each test has an `rdfs:label`, a `:validation` naming its `:dataGraph` and `:shapesGraph`, and the `sh:ValidationReport` it expects as `:result`. Data and shapes graphs are named by their version IRIs, the graph names in the files of this repository and of rdf-link/shapes. Add a test, and a failing example, with every new constraint. The ontology links its test manifest with `:testManifest`.
 
 
 ## Ontology definition
@@ -224,7 +175,7 @@ A release is a version of the root ontology. It is tagged with that version, for
 
 To release:
 
-1. Bump `versionInfo`, `owl:versionIRI`, the graph name and `modified` of every changed ontology, and add `priorVersion` and a compatibility link. Do the same for its shapes, in rdf-link/shapes, and bump the graph names of its examples and tests.
+1. Bump `versionInfo`, `owl:versionIRI`, the graph name and `modified` of every changed ontology, and add `priorVersion` and a compatibility link. Point `:example` and `:testManifest` to the same version.
 1. Do the same for every importer in turn, up to the root (see [Imports](#imports)). The root changes with every release.
 1. Merge to `main` with the [automated checks](#automated-checks) passing.
 1. Run the **Release** workflow from the Actions tab. It is not written yet (see [Planned checks](#planned-checks)).
@@ -237,7 +188,7 @@ The workflow copies every ontology whose version has no snapshot yet to `.versio
 | `https://ns.rdf.link/1.0.0` | `.version/1.0.0.trig` |
 | `https://ns.rdf.link/ontology/1.0.0` | `.version/ontology/1.0.0.trig` |
 
-Shapes are released from rdf-link/shapes. How examples and test manifests, which live on `https://example.rdf.link/` and `https://test.rdf.link/`, are snapshotted is not decided yet.
+Shapes, examples and tests live in [rdf-link/shapes](https://github.com/rdf-link/shapes), at the same version as their ontology. How they are released is not decided yet.
 
 Then it commits the snapshots to `main`, tags that commit with the root version and publishes the GitHub release. It refuses a version that is already tagged.
 
@@ -326,28 +277,30 @@ Then run the [automated checks](#automated-checks), and check what they can't:
 
 ### Automated checks
 
-[`parse.js`](.github/scripts/parse.js) runs in CI on every push and pull request ([`.github/workflows/CI.yml`](.github/workflows/CI.yml)). It checks that every RDF file Git tracks parses. To run it locally:
+Two checks run in CI on every push and pull request ([`.github/workflows/CI.yml`](.github/workflows/CI.yml)).
+
+[`parse.mjs`](.github/scripts/parse.mjs) checks that every RDF file Git tracks parses. To run it locally:
 
 ```sh
 npm install --no-save n3@2
-node .github/scripts/parse.js
+node .github/scripts/parse.mjs
 ```
+
+`validate.mjs`, in [rdf-link/shapes](https://github.com/rdf-link/shapes), runs the test manifests that the ontologies link. To run it locally, see that repository's README.
 
 
 ### Planned checks
 
 The checks below, and the Release workflow, are not written yet:
 
-1. **Every file is its current version.** For `ontology.trig` and every `<name>/<name>.trig`, `<name>/example/<example-id>.trig` and `<name>/test-manifest.trig`:
-   - the version IRI matches the file's path and `owl:versionInfo`, and examples and tests are at their ontology's version;
+1. **Every file is its current version.** For `ontology.trig` and every `<name>/<name>.trig`:
+   - the version IRI matches the file's path and `owl:versionInfo`;
    - the file holds a single graph, named by the version IRI;
    - every `owl:imports` is a version IRI that is either released or the current version of a file, and the root ontology imports the current version of every other ontology;
    - after a first release, an ontology links to the latest earlier snapshot with `priorVersion` and a compatibility link;
    - if the version is already released, the file holds exactly the snapshot's quads.
 1. **Every term is defined.** Every `https://ns.rdf.link/` IRI used in a file is an ontology, class, property or shape defined in the current files, or a current or released version IRI. This catches misspelt terms.
-1. **Shapes cover, accept and reject.**
-   - Every class an ontology defines has its `<Class>Shape`, which targets the class and, for every property whose domain it is, targets its subjects and has a property shape.
-   - Every test in a [test manifest](#tests) gives the validation report it expects.
+1. **Shapes cover every class.** Every class an ontology defines has its `<Class>Shape` in rdf-link/shapes, which targets the class and, for every property whose domain it is, targets its subjects and has a property shape.
 1. **Releases are never edited.** For every tag, no file in `.version/` at that tag has since been modified, deleted or renamed. This reads the tags, so CI checks out with `fetch-depth: 0`.
 
 
@@ -361,9 +314,9 @@ The repository documents itself. GitHub Pages publishes it to `https://ontology.
 | `<folder>/README.md` | `https://ontology.rdf.link/<folder>/` |
 | `<folder>/<file>.trig` | `https://ontology.rdf.link/<folder>/<file>.trig` |
 
-Each ontology's `rdfs:seeAlso` points to its published page, so the data links to its own documentation. Shapes are documented by their own repository, at `https://shapes.rdf.link/<name>/`, which their `rdfs:seeAlso` points to.
+Each ontology's `rdfs:seeAlso` points to its published page, so the data links to its own documentation. Shapes are documented by their own repository, at `https://shapes.rdf.link/<name>/`.
 
-To add an ontology, create `<name>/<name>.trig` and `<name>/README.md`, import it from the root ontology, and add a row to [Contents](#contents). If it defines classes and properties, also create its shapes in [rdf-link/shapes](https://github.com/rdf-link/shapes), and `<name>/test-manifest.trig` and `<name>/example/` here, as described in [File layout](#file-layout), and import the shapes from the root ontology too.
+To add an ontology, create `<name>/<name>.trig` and `<name>/README.md`, import it from the root ontology, and add a row to [Contents](#contents). If it defines classes and properties, also create its shapes, examples and tests in [rdf-link/shapes](https://github.com/rdf-link/shapes).
 
 For this to keep working:
 
@@ -391,13 +344,7 @@ Either way:
 |---|---|---|
 | [`ontology.trig`](ontology.trig) | `https://ns.rdf.link/` | Root ontology. Imports a version of each RDF Link vocabulary. |
 | [`ontology/ontology.trig`](ontology/ontology.trig) | `https://ns.rdf.link/ontology/` | Terms for describing ontologies. |
-| [`ontology/shapes.trig`](ontology/shapes.trig) | `https://shapes.rdf.link/ontology/` | Shapes that check ontologies. |
-| [`ontology/example/`](ontology/example/) | `https://example.rdf.link/ontology-examples/` | Example ontology descriptions, valid and invalid. |
-| [`ontology/test-manifest.trig`](ontology/test-manifest.trig) | `https://test.rdf.link/ontology/` | Tests of the ontologies, shapes and examples against the shapes. |
 | [`validation/validation.trig`](validation/validation.trig) | `https://ns.rdf.link/validation/` | Terms for describing data validation. |
-| [`validation/shapes.trig`](validation/shapes.trig) | `https://shapes.rdf.link/validation/` | Shapes that check test manifests. |
-| [`validation/example/`](validation/example/) | `https://example.rdf.link/validation-examples/` | Example test manifests, valid and invalid. |
-| [`validation/test-manifest.trig`](validation/test-manifest.trig) | `https://test.rdf.link/validation/` | Tests of the validation ontology, shapes and examples. |
 | [`file/file.trig`](file/file.trig) | `https://ns.rdf.link/file/` | Terms for describing files and their formats. |
 | [`page/page.trig`](page/page.trig) | `https://ns.rdf.link/page/` | Terms for describing web pages. |
 | [`site/site.trig`](site/site.trig) | `https://ns.rdf.link/site/` | Terms for describing websites. |

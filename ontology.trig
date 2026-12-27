@@ -17,9 +17,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:seeAlso <https://ontology.rdf.link/> ;
         owl:imports
             <https://ns.rdf.link/ontology/0.1.0>,
-            <https://shapes.rdf.link/ontology/0.1.0>,
-            <https://ns.rdf.link/validation/0.1.0>,
-            <https://shapes.rdf.link/validation/0.1.0> ;
+            <https://ns.rdf.link/validation/0.1.0> ;
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://ns.rdf.link/0.1.0> ;
         owl:deprecated false ;
