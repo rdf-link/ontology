@@ -4,6 +4,7 @@
 ## Namespaces
 prefix :                <https://ns.rdf.link/site/>
 prefix dc:              <http://purl.org/dc/terms/>
+prefix file:            <https://ns.rdf.link/file/>
 prefix o:               <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix page:            <https://ns.rdf.link/page/>
@@ -19,6 +20,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
     rdfs:seeAlso <https://ontology.rdf.link/site/> ;
     owl:imports
+        <https://ns.rdf.link/file/0.1.0>,
         <https://ns.rdf.link/ontology/0.1.0>,
         <https://ns.rdf.link/page/0.1.0> ;
     owl:versionInfo "0.1.0" ;
@@ -32,7 +34,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     o:description "Defines the terms used to describe websites, such as in their configuration: their titles, authors, addresses, navigation and pages."@en, "Définit les termes utilisés pour décrire des sites web, par exemple dans leur configuration : leurs titres, auteurs, adresses, navigation et pages."@fr, "Define los términos utilizados para describir sitios web, por ejemplo en su configuración: sus títulos, autores, direcciones, navegación y páginas."@es, "Define os termos usados para descrever sites, por exemplo em sua configuração: seus títulos, autores, endereços, navegação e páginas."@pt ;
     o:created "2026-12-22"^^xsd:date ;
     o:issued "2026-12-22"^^xsd:date ;
-    o:modified "2026-12-25"^^xsd:date ;
+    o:modified "2026-12-26"^^xsd:date ;
     o:license <https://creativecommons.org/licenses/by/4.0/> ;
     o:copyrightNotice "© 2026 Matthieu Bosquet" ;
     o:language
@@ -64,6 +66,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
 ## Properties
+:asset
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf dc:hasPart, schema:hasPart ;
+    rdfs:domain :Site ;
+    rdfs:range file:File ;
+    rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
+    rdfs:label "asset"@en, "ressource"@fr, "recurso"@es, "recurso"@pt ;
+    rdfs:comment "A file that a site publishes besides its pages, such as an image."@en, "Un fichier qu'un site publie en plus de ses pages, comme une image."@fr, "Un archivo que un sitio publica además de sus páginas, como una imagen."@es, "Um arquivo que um site publica além das suas páginas, como uma imagem."@pt ;
+.
+
 :author
     a owl:ObjectProperty ;
     rdfs:subPropertyOf dc:creator, schema:author, schema:publisher ;
@@ -71,7 +83,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:range page:Author ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
     rdfs:label "author"@en, "auteur"@fr, "autor"@es, "autor"@pt ;
-    rdfs:comment "The author of a site."@en, "L'auteur d'un site."@fr, "El autor de un sitio."@es, "O autor de um site."@pt ;
+    rdfs:comment "An author of a site."@en, "Un auteur d'un site."@fr, "Un autor de un sitio."@es, "Um autor de um site."@pt ;
 .
 
 :codeLicense
@@ -114,21 +126,11 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:comment "A description of a site."@en, "Une description d'un site."@fr, "Una descripción de un sitio."@es, "Uma descrição de um site."@pt ;
 .
 
-:disallowedUserAgent
-    a owl:DatatypeProperty ;
-    rdfs:subPropertyOf owl:topDataProperty ;
-    rdfs:domain :Site ;
-    rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
-    rdfs:label "disallowed user agent"@en, "agent utilisateur interdit"@fr, "agente de usuario no permitido"@es, "agente de usuário não permitido"@pt ;
-    rdfs:comment "The name of a crawler that a site asks not to visit it, such as GPTBot."@en, "Le nom d'un robot d'exploration auquel un site demande de ne pas le visiter, comme GPTBot."@fr, "El nombre de un rastreador al que un sitio pide que no lo visite, como GPTBot."@es, "O nome de um rastreador ao qual um site pede que não o visite, como GPTBot."@pt ;
-.
-
 :favicon
     a owl:ObjectProperty ;
     rdfs:subPropertyOf schema:image ;
     rdfs:domain :Site ;
-    rdfs:range rdfs:Resource ;
+    rdfs:range file:File ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
     rdfs:label "favicon"@en, "favicon"@fr, "favicon"@es, "favicon"@pt ;
     rdfs:comment "The icon that browsers show for a site, such as in its tabs."@en, "L'icône que les navigateurs affichent pour un site, par exemple dans ses onglets."@fr, "El icono que los navegadores muestran para un sitio, por ejemplo en sus pestañas."@es, "O ícone que os navegadores mostram para um site, por exemplo nos seus separadores."@pt ;
@@ -138,7 +140,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     a owl:ObjectProperty ;
     rdfs:subPropertyOf :page ;
     rdfs:domain :Site ;
-    rdfs:range page:Collection ;
+    rdfs:range page:FeedPage ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
     rdfs:label "feed"@en, "flux"@fr, "canal"@es, "feed"@pt ;
     rdfs:comment "The feed of a site, which lists its latest pages for feed readers."@en, "Le flux d'un site, qui liste ses dernières pages pour les lecteurs de flux."@fr, "El canal de un sitio, que enumera sus últimas páginas para los lectores de canales."@es, "O feed de um site, que lista as suas últimas páginas para os leitores de feeds."@pt ;
@@ -168,7 +170,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     a owl:ObjectProperty ;
     rdfs:subPropertyOf schema:image ;
     rdfs:domain :Site ;
-    rdfs:range rdfs:Resource ;
+    rdfs:range file:File ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
     rdfs:label "image"@en, "image"@fr, "imagen"@es, "imagem"@pt ;
     rdfs:comment "The image that represents a site, and its homepage when it has none."@en, "L'image qui représente un site, ainsi que sa page d'accueil si elle n'en a pas."@fr, "La imagen que representa un sitio, y su página de inicio si no tiene ninguna."@es, "A imagem que representa um site, e a sua página inicial se não tiver nenhuma."@pt ;
@@ -184,11 +186,21 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:comment "The text that describes a site's image to those who can't see it."@en, "Le texte qui décrit l'image d'un site aux personnes qui ne peuvent pas la voir."@fr, "El texto que describe la imagen de un sitio a quienes no pueden verla."@es, "O texto que descreve a imagem de um site para quem não pode vê-la."@pt ;
 .
 
+:link
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf dc:references ;
+    rdfs:domain :Site ;
+    rdfs:range page:Link ;
+    rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
+    rdfs:label "link"@en, "lien"@fr, "enlace"@es, "link"@pt ;
+    rdfs:comment "A page that a site refers to, on the same site or another."@en, "Une page à laquelle un site fait référence, sur le même site ou un autre."@fr, "Una página a la que un sitio hace referencia, en el mismo sitio o en otro."@es, "Uma página à qual um site faz referência, no mesmo site ou em outro."@pt ;
+.
+
 :logo
     a owl:ObjectProperty ;
     rdfs:subPropertyOf schema:image ;
     rdfs:domain :Site ;
-    rdfs:range rdfs:Resource ;
+    rdfs:range file:File ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
     rdfs:label "logo"@en, "logo"@fr, "logotipo"@es, "logotipo"@pt ;
     rdfs:comment "The logo of a site."@en, "Le logo d'un site."@fr, "El logotipo de un sitio."@es, "O logotipo de um site."@pt ;
@@ -238,7 +250,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     a owl:ObjectProperty ;
     rdfs:subPropertyOf :page ;
     rdfs:domain :Site ;
-    rdfs:range page:Page ;
+    rdfs:range page:RobotsPage ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
     rdfs:label "robots"@en, "robots"@fr, "robots"@es, "robots"@pt ;
     rdfs:comment "The file that tells crawlers which parts of a site they may visit."@en, "Le fichier qui indique aux robots d'indexation quelles parties d'un site ils peuvent visiter."@fr, "El archivo que indica a los rastreadores qué partes de un sitio pueden visitar."@es, "O ficheiro que indica aos rastreadores que partes de um site podem visitar."@pt ;
@@ -258,7 +270,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     a owl:ObjectProperty ;
     rdfs:subPropertyOf dc:requires ;
     rdfs:domain :Site ;
-    rdfs:range rdfs:Resource ;
+    rdfs:range file:File ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
     rdfs:label "stylesheet"@en, "feuille de style"@fr, "hoja de estilo"@es, "folha de estilo"@pt ;
     rdfs:comment "A stylesheet that every page of a site loads."@en, "Une feuille de style que charge chaque page d'un site."@fr, "Una hoja de estilo que carga cada página de un sitio."@es, "Uma folha de estilo que cada página de um site carrega."@pt ;
@@ -288,7 +300,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     a owl:ObjectProperty ;
     rdfs:subPropertyOf schema:image ;
     rdfs:domain :Site ;
-    rdfs:range rdfs:Resource ;
+    rdfs:range file:File ;
     rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
     rdfs:label "touch icon"@en, "icône tactile"@fr, "icono táctil"@es, "ícone tátil"@pt ;
     rdfs:comment "The icon that stands for a site on the home screen of a device."@en, "L'icône qui représente un site sur l'écran d'accueil d'un appareil."@fr, "El icono que representa un sitio en la pantalla de inicio de un dispositivo."@es, "O ícone que representa um site no ecrã inicial de um dispositivo."@pt ;

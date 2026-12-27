@@ -6,6 +6,7 @@ prefix :                <https://ns.rdf.link/page/>
 prefix dc:              <http://purl.org/dc/terms/>
 prefix dcat:            <http://www.w3.org/ns/dcat#>
 prefix dcmitype:        <http://purl.org/dc/dcmitype/>
+prefix file:            <https://ns.rdf.link/file/>
 prefix foaf:            <http://xmlns.com/foaf/0.1/>
 prefix o:               <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
@@ -22,7 +23,9 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     a owl:Ontology ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:seeAlso <https://ontology.rdf.link/page/> ;
-    owl:imports <https://ns.rdf.link/ontology/0.1.0> ;
+    owl:imports
+        <https://ns.rdf.link/file/0.1.0>,
+        <https://ns.rdf.link/ontology/0.1.0> ;
     owl:versionInfo "0.1.0" ;
     owl:versionIRI <https://ns.rdf.link/page/0.1.0> ;
     owl:deprecated false ;
@@ -34,7 +37,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     o:description "Defines the terms used to describe web pages, such as in their front matter: their titles, authors, dates, versions and how they are shown."@en, "Définit les termes utilisés pour décrire des pages web, par exemple dans leurs métadonnées d'en-tête : leurs titres, auteurs, dates, versions et leur affichage."@fr, "Define los términos utilizados para describir páginas web, por ejemplo en sus metadatos iniciales: sus títulos, autores, fechas, versiones y cómo se muestran."@es, "Define os termos usados para descrever páginas web, por exemplo em seus metadados iniciais: seus títulos, autores, datas, versões e como são exibidas."@pt ;
     o:created "2026-12-22"^^xsd:date ;
     o:issued "2026-12-22"^^xsd:date ;
-    o:modified "2026-12-25"^^xsd:date ;
+    o:modified "2026-12-27"^^xsd:date ;
     o:license <https://creativecommons.org/licenses/by/4.0/> ;
     o:copyrightNotice "© 2026 Matthieu Bosquet" ;
     o:language
@@ -66,10 +69,18 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :Collection
     a owl:Class ;
-    rdfs:subClassOf :Page, schema:CollectionPage ;
+    rdfs:subClassOf dcmitype:Collection ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "Collection"@en, "Collection"@fr, "Colección"@es, "Coleção"@pt ;
-    rdfs:comment "A page that lists every member of a class, such as every article of a site."@en, "Une page qui présente tous les membres d'une classe, comme tous les articles d'un site."@fr, "Una página que muestra todos los miembros de una clase, como todos los artículos de un sitio."@es, "Uma página que lista todos os membros de uma classe, como todos os artigos de um site."@pt ;
+    rdfs:comment "A set of things of one class, such as the articles, authors or events of a site. It is not a page, but a page can show it."@en, "Un ensemble de choses d'une même classe, comme les articles, les auteurs ou les événements d'un site. Ce n'est pas une page, mais une page peut la présenter."@fr, "Un conjunto de cosas de una misma clase, como los artículos, los autores o los eventos de un sitio. No es una página, pero una página puede mostrarla."@es, "Um conjunto de coisas de uma mesma classe, como os artigos, os autores ou os eventos de um site. Não é uma página, mas uma página pode mostrá-la."@pt ;
+.
+
+:CollectionPage
+    a owl:Class ;
+    rdfs:subClassOf :Page, schema:CollectionPage ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "Collection page"@en, "Page de collection"@fr, "Página de colección"@es, "Página de coleção"@pt ;
+    rdfs:comment "A page that shows the members of a collection, such as the articles of a site."@en, "Une page qui présente les membres d'une collection, comme les articles d'un site."@fr, "Una página que muestra los miembros de una colección, como los artículos de un sitio."@es, "Uma página que mostra os membros de uma coleção, como os artigos de um site."@pt ;
 .
 
 :Documentation
@@ -80,12 +91,28 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:comment "A page that explains how something works or how to use it."@en, "Une page qui explique comment quelque chose fonctionne ou comment l'utiliser."@fr, "Una página que explica cómo funciona algo o cómo usarlo."@es, "Uma página que explica como algo funciona ou como usá-lo."@pt ;
 .
 
+:FeedPage
+    a owl:Class ;
+    rdfs:subClassOf :CollectionPage, file:File ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "Feed page"@en, "Page de flux"@fr, "Página de canal"@es, "Página de feed"@pt ;
+    rdfs:comment "A page that lists the latest pages of a site for feed readers."@en, "Une page qui liste les dernières pages d'un site pour les lecteurs de flux."@fr, "Una página que lista las últimas páginas de un sitio para los lectores de canales."@es, "Uma página que lista as últimas páginas de um site para os leitores de feeds."@pt ;
+.
+
 :HeadingStyle
     a owl:Class ;
     rdfs:subClassOf skos:Concept ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "Heading style"@en, "Style de titres"@fr, "Estilo de encabezados"@es, "Estilo de títulos"@pt ;
     rdfs:comment "A style in which a page can show its headings."@en, "Un style dans lequel une page peut afficher ses titres."@fr, "Un estilo en que una página puede mostrar sus encabezados."@es, "Um estilo em que uma página pode mostrar os seus títulos."@pt ;
+.
+
+:Link
+    a owl:Class ;
+    rdfs:subClassOf :Page ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "Link"@en, "Lien"@fr, "Enlace"@es, "Link"@pt ;
+    rdfs:comment "A page that a site refers to, on the same site or another."@en, "Une page à laquelle un site fait référence, sur le même site ou un autre."@fr, "Una página a la que un sitio hace referencia, en el mismo sitio o en otro."@es, "Uma página à qual um site faz referência, no mesmo site ou em outro."@pt ;
 .
 
 :Page
@@ -106,7 +133,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 :PageSeries
     a owl:Class ;
-    rdfs:subClassOf dcmitype:Collection, schema:CreativeWorkSeries ;
+    rdfs:subClassOf :Collection, schema:CreativeWorkSeries ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "Page series"@en, "Série de pages"@fr, "Serie de páginas"@es, "Série de páginas"@pt ;
     rdfs:comment "A series of pages to read in order."@en, "Une série de pages à lire dans l'ordre."@fr, "Una serie de páginas para leer en orden."@es, "Uma série de páginas para ler em ordem."@pt ;
@@ -118,6 +145,14 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "Page status"@en, "Statut de page"@fr, "Estado de página"@es, "Status de página"@pt ;
     rdfs:comment "A stage that a page can reach."@en, "Une étape qu'une page peut atteindre."@fr, "Una etapa en que se puede encontrar una página."@es, "Uma etapa em que uma página pode se encontrar."@pt ;
+.
+
+:RobotsPage
+    a owl:Class ;
+    rdfs:subClassOf :Page, file:File ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "Robots page"@en, "Page pour robots"@fr, "Página para robots"@es, "Página para robôs"@pt ;
+    rdfs:comment "A page that tells crawlers whether they may visit a site, such as robots.txt."@en, "Une page qui indique aux robots d'exploration s'ils peuvent visiter un site, comme robots.txt."@fr, "Una página que indica a los rastreadores si pueden visitar un sitio, como robots.txt."@es, "Uma página que indica aos rastreadores se podem visitar um site, como robots.txt."@pt ;
 .
 
 
@@ -132,13 +167,24 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:comment "A thing that a page is about, such as a Wikidata entry."@en, "Une chose dont traite une page, comme une entrée de Wikidata."@fr, "Algo de lo que trata una página, como una entrada de Wikidata."@es, "Algo de que trata uma página, como uma entrada do Wikidata."@pt ;
 .
 
+:allowedUserAgent
+    a owl:DatatypeProperty ;
+    rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :RobotsPage ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "allowed user agent"@en, "agent utilisateur autorisé"@fr, "agente de usuario permitido"@es, "agente de usuário permitido"@pt ;
+    rdfs:comment "The name of a crawler that a site lets visit it, such as Googlebot, or * for any."@en, "Le nom d'un robot d'exploration qu'un site autorise à le visiter, comme Googlebot, ou * pour tous."@fr, "El nombre de un rastreador al que un sitio permite que lo visite, como Googlebot, o * para todos."@es, "O nome de um rastreador que um site permite que o visite, como Googlebot, ou * para todos."@pt ;
+.
+
 :author
     a owl:ObjectProperty ;
     rdfs:subPropertyOf dc:creator, schema:author ;
+    rdfs:domain rdfs:Resource ;
     rdfs:range :Author ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "author"@en, "auteur"@fr, "autor"@es, "autor"@pt ;
-    rdfs:comment "The author of a page or contribution."@en, "L'auteur d'une page ou d'une contribution."@fr, "El autor de una página o contribución."@es, "O autor de uma página ou contribuição."@pt ;
+    rdfs:comment "An author of a page or contribution."@en, "Un auteur d'une page ou d'une contribution."@fr, "Un autor de una página o contribución."@es, "Um autor de uma página ou contribuição."@pt ;
 .
 
 :authorBio
@@ -155,7 +201,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     a owl:ObjectProperty ;
     rdfs:subPropertyOf schema:sameAs ;
     rdfs:domain :Author ;
-    rdfs:range rdfs:Resource ;
+    rdfs:range :Link ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "author link"@en, "lien de l'auteur"@fr, "enlace del autor"@es, "link do autor"@pt ;
     rdfs:comment "A page or identifier elsewhere that identifies an author, such as an ORCID."@en, "Une page ou un identifiant externe qui identifie un auteur, comme un ORCID."@fr, "Una página o un identificador externo que identifica a un autor, como un ORCID."@es, "Uma página ou um identificador externo que identifica um autor, como um ORCID."@pt ;
@@ -171,11 +217,22 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:comment "The name of an author."@en, "Le nom d'un auteur."@fr, "El nombre de un autor."@es, "O nome de um autor."@pt ;
 .
 
+:authorOf
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf foaf:made ;
+    owl:inverseOf :author ;
+    rdfs:domain :Author ;
+    rdfs:range rdfs:Resource ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "author of"@en, "auteur de"@fr, "autor de"@es, "autor de"@pt ;
+    rdfs:comment "Something that an author is the author of, such as a page or a contribution to one."@en, "Une chose dont un auteur est l'auteur, comme une page ou une contribution à une page."@fr, "Algo de lo que un autor es autor, como una página o una contribución a una página."@es, "Algo de que um autor é autor, como uma página ou uma contribuição para uma página."@pt ;
+.
+
 :authorPicture
     a owl:ObjectProperty ;
     rdfs:subPropertyOf foaf:depiction, schema:image ;
     rdfs:domain :Author ;
-    rdfs:range foaf:Image ;
+    rdfs:range file:File ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "author picture"@en, "photo de profil de l'auteur"@fr, "foto de perfil del autor"@es, "foto de perfil do autor"@pt ;
     rdfs:comment "The profile picture of an author."@en, "La photo de profil d'un auteur."@fr, "La foto de perfil de un autor."@es, "A foto de perfil de um autor."@pt ;
@@ -199,6 +256,26 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "citation"@en, "citation"@fr, "cita"@es, "citação"@pt ;
     rdfs:comment "A resource that a page cites."@en, "Une ressource citée par une page."@fr, "Un recurso que cita una página."@es, "Um recurso que uma página cita."@pt ;
+.
+
+:collection
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf schema:mainEntity ;
+    rdfs:domain :CollectionPage ;
+    rdfs:range :Collection ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "collection"@en, "collection"@fr, "colección"@es, "coleção"@pt ;
+    rdfs:comment "The collection whose members a page shows."@en, "La collection dont une page présente les membres."@fr, "La colección cuyos miembros muestra una página."@es, "A coleção cujos membros uma página mostra."@pt ;
+.
+
+:content
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf schema:encoding ;
+    rdfs:domain :Page ;
+    rdfs:range file:File ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "content"@en, "contenu"@fr, "contenido"@es, "conteúdo"@pt ;
+    rdfs:comment "The file that the content of a page is written in, such as a Markdown file."@en, "Le fichier dans lequel le contenu d'une page est écrit, comme un fichier Markdown."@fr, "El archivo en que está escrito el contenido de una página, como un archivo Markdown."@es, "O arquivo em que o conteúdo de uma página está escrito, como um arquivo Markdown."@pt ;
 .
 
 :contribution
@@ -260,6 +337,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:comment "A description of a page, contribution or series."@en, "Une description d'une page, d'une contribution ou d'une série."@fr, "Una descripción de una página, contribución o serie."@es, "Uma descrição de uma página, contribuição ou série."@pt ;
 .
 
+:disallowedUserAgent
+    a owl:DatatypeProperty ;
+    rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :RobotsPage ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "disallowed user agent"@en, "agent utilisateur interdit"@fr, "agente de usuario no permitido"@es, "agente de usuário não permitido"@pt ;
+    rdfs:comment "The name of a crawler that a site asks not to visit it, such as GPTBot."@en, "Le nom d'un robot d'exploration auquel un site demande de ne pas le visiter, comme GPTBot."@fr, "El nombre de un rastreador al que un sitio pide que no lo visite, como GPTBot."@es, "O nome de um rastreador ao qual um site pede que não o visite, como GPTBot."@pt ;
+.
+
 :headingStyle
     a owl:ObjectProperty ;
     rdfs:subPropertyOf owl:topObjectProperty ;
@@ -273,7 +360,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     a owl:ObjectProperty ;
     rdfs:subPropertyOf schema:image ;
     rdfs:domain :Page ;
-    rdfs:range rdfs:Resource ;
+    rdfs:range file:File ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "icon"@en, "icône"@fr, "icono"@es, "ícone"@pt ;
     rdfs:comment "The icon that stands for a page in links to it."@en, "L'icône qui représente une page dans les liens vers elle."@fr, "El icono que representa una página en los enlaces a ella."@es, "O ícone que representa uma página nos links para ela."@pt ;
@@ -283,7 +370,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     a owl:ObjectProperty ;
     rdfs:subPropertyOf schema:image ;
     rdfs:domain :Page ;
-    rdfs:range rdfs:Resource ;
+    rdfs:range file:File ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "image"@en, "image"@fr, "imagen"@es, "imagem"@pt ;
     rdfs:comment "An image that represents a page, such as in link previews."@en, "Une image qui représente une page, par exemple dans les aperçus de liens."@fr, "Una imagen que representa una página, por ejemplo en las vistas previas de enlaces."@es, "Uma imagem que representa uma página, por exemplo nas prévias de links."@pt ;
@@ -345,6 +432,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:comment "The language tag of the language a page is written in, such as en or pt-BR."@en, "L'étiquette de la langue dans laquelle une page est écrite, comme en ou pt-BR."@fr, "La etiqueta del idioma en que está escrita una página, como en o pt-BR."@es, "A etiqueta do idioma em que uma página está escrita, como en ou pt-BR."@pt ;
 .
 
+:member
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf dc:hasPart ;
+    rdfs:domain :Collection ;
+    rdfs:range rdfs:Resource ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "member"@en, "membre"@fr, "miembro"@es, "membro"@pt ;
+    rdfs:comment "Something that is in a collection, such as an article or an event. The pages of a series are in its list of pages instead, in order."@en, "Une chose qui fait partie d'une collection, comme un article ou un événement. Les pages d'une série sont plutôt dans sa liste de pages, dans l'ordre."@fr, "Algo que forma parte de una colección, como un artículo o un evento. Las páginas de una serie están en cambio en su lista de páginas, en orden."@es, "Algo que faz parte de uma coleção, como um artigo ou um evento. As páginas de uma série estão, em vez disso, em sua lista de páginas, em ordem."@pt ;
+.
+
 :memberType
     a owl:ObjectProperty ;
     rdfs:subPropertyOf owl:topObjectProperty ;
@@ -352,7 +449,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:range rdfs:Class ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "member type"@en, "type des membres"@fr, "tipo de los miembros"@es, "tipo dos membros"@pt ;
-    rdfs:comment "The class whose members a collection lists."@en, "La classe dont une collection présente les membres."@fr, "La clase cuyos miembros muestra una colección."@es, "A classe cujos membros uma coleção lista."@pt ;
+    rdfs:comment "The class of the members of a collection."@en, "La classe des membres d'une collection."@fr, "La clase de los miembros de una colección."@es, "A classe dos membros de uma coleção."@pt ;
 .
 
 :outlineMaxLevel
@@ -382,6 +479,17 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     rdfs:label "page"@en, "pages"@fr, "páginas"@es, "páginas"@pt ;
     rdfs:comment "The ordered list of the pages in a series, from first to last."@en, "La liste ordonnée des pages d'une série, de la première à la dernière."@fr, "La lista ordenada de las páginas de una serie, de la primera a la última."@es, "A lista ordenada das páginas de uma série, da primeira à última."@pt ;
 .
+
+:pageSize
+    a owl:DatatypeProperty ;
+    rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :CollectionPage ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
+    rdfs:label "page size"@en, "taille de page"@fr, "tamaño de página"@es, "tamanho da página"@pt ;
+    rdfs:comment "The number of members of a collection that its page shows at a time, such as 20."@en, "Le nombre de membres d'une collection que sa page affiche à la fois, comme 20."@fr, "El número de miembros de una colección que su página muestra a la vez, como 20."@es, "O número de membros de uma coleção que sua página mostra de cada vez, como 20."@pt ;
+.
+
 
 :parent
     a owl:ObjectProperty ;
@@ -426,7 +534,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     a owl:ObjectProperty ;
     rdfs:subPropertyOf dc:requires ;
     rdfs:domain :Page ;
-    rdfs:range rdfs:Resource ;
+    rdfs:range file:File ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "script"@en, "script"@fr, "script"@es, "script"@pt ;
     rdfs:comment "A script that a page loads."@en, "Un script que charge une page."@fr, "Un script que carga una página."@es, "Um script que uma página carrega."@pt ;
@@ -483,11 +591,10 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 :url
     a owl:DatatypeProperty ;
     rdfs:subPropertyOf schema:url ;
-    rdfs:domain :Page ;
     rdfs:range xsd:anyURI ;
     rdfs:isDefinedBy <https://ns.rdf.link/page/> ;
     rdfs:label "URL"@en, "URL"@fr, "URL"@es, "URL"@pt ;
-    rdfs:comment "The address of a page, in full or as a path on its site."@en, "L'adresse d'une page, complète ou sous forme de chemin sur son site."@fr, "La dirección de una página, completa o como ruta en su sitio."@es, "O endereço de uma página, completo ou como caminho no seu site."@pt ;
+    rdfs:comment "The address of a page, or of the page about something, in full or as a path on its site."@en, "L'adresse d'une page, ou de la page qui porte sur une chose, complète ou sous forme de chemin sur son site."@fr, "La dirección de una página, o de la página sobre algo, completa o como ruta en su sitio."@es, "O endereço de uma página, ou da página sobre algo, completo ou como caminho no seu site."@pt ;
 .
 
 :version
