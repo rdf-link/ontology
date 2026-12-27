@@ -1,0 +1,54 @@
+{
+  "name": "@rdf-link/ontology",
+  "version": "0.0.0",
+  "description": "The RDF Link ontologies",
+  "type": "module",
+  "exports": {
+    ".": "./ontology.trig",
+    "./file": "./file/file.trig",
+    "./ontology": "./ontology/ontology.trig",
+    "./page": "./page/page.trig",
+    "./site": "./site/site.trig",
+    "./validation": "./validation/validation.trig"
+  },
+  "files": [
+    "ontology.trig",
+    "file/file.trig",
+    "ontology/ontology.trig",
+    "page/page.trig",
+    "site/site.trig",
+    "validation/validation.trig"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://ontology.rdf.link",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rdf-link/ontology.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rdf-link/ontology/issues"
+  },
+  "scripts": {
+    "parse": "node .github/scripts/parse.mjs",
+    "validate": "node ../shapes/.github/scripts/validate.mjs ../shapes",
+    "test": "npm run parse && npm run validate"
+  },
+  "keywords": [
+    "rdf",
+    "owl",
+    "ontology",
+    "linked data"
+  ],
+  "contributors": [
+    "Matthieu Bosquet (https://github.com/matthieubosquet)"
+  ],
+  "license": "CC-BY-4.0",
+  "devDependencies": {
+    "@rdf-link/object": "^0.2",
+    "@rdf-link/shacl-test": "^0.1",
+    "n3": "^2",
+    "shacl-engine": "^1"
+  }
+}

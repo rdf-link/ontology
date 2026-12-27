@@ -1,5 +1,9 @@
 # RDF Link
 
+[![npm version](https://img.shields.io/npm/v/@rdf-link/ontology)](https://www.npmjs.com/package/@rdf-link/ontology)
+[![CI](https://github.com/rdf-link/ontology/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rdf-link/ontology/actions/workflows/ci.yml?query=branch%3Amain)
+[![CC BY 4.0 license](https://img.shields.io/npm/l/@rdf-link/ontology)](https://github.com/rdf-link/ontology/blob/main/LICENSE)
+
 [RDF Link](https://ns.rdf.link/) is a family of multilingual [OWL](https://en.wikipedia.org/wiki/Web_Ontology_Language) ontologies following the principles below, it is envisaged to be [FAIR](https://en.wikipedia.org/wiki/FAIR_data).
 
 [RDF](https://en.wikipedia.org/wiki/Resource_Description_Framework) is at the heart of [Semantic Web](https://en.wikipedia.org/wiki/Semantic_Web) technologies, extending the [World Wide Web](https://en.wikipedia.org/wiki/World_Wide_Web) to make [Internet](https://en.wikipedia.org/wiki/Internet) data [machine-readable](https://en.wikipedia.org/wiki/Machine-readable_medium_and_data), enabling [decentralisation](https://en.wikipedia.org/wiki/Decentralized_web) and [federated querying](https://en.wikipedia.org/wiki/SPARQL) accross [trusted](https://en.wikipedia.org/wiki/Wikipedia:Trust_network) and [reliable](https://en.wikipedia.org/wiki/Wikipedia:Reliable_sources) data sources.
@@ -193,6 +197,8 @@ Shapes, examples and tests live in [rdf-link/shapes](https://github.com/rdf-link
 Then it commits the snapshots to `main`, tags that commit with the root version and publishes the GitHub release. It refuses a version that is already tagged.
 
 Never write or edit `.version/` by hand. Once a version is released, its source must keep matching its snapshot, so any later edit to an ontology needs a new version.
+
+Publishing a GitHub release runs the [automated checks](#automated-checks), then publishes the package `@rdf-link/ontology` to npm and GitHub Packages ([`cd.yml`](.github/workflows/cd.yml)). Set the `version` in `package.json` first.
 
 
 ## Defining terms
