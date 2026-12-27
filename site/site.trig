@@ -36,7 +36,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         o:description "Defines the terms used to describe websites, such as in their configuration: their titles, authors, addresses, navigation and pages."@en, "Définit les termes utilisés pour décrire des sites web, par exemple dans leur configuration : leurs titres, auteurs, adresses, navigation et pages."@fr, "Define los términos utilizados para describir sitios web, por ejemplo en su configuración: sus títulos, autores, direcciones, navegación y páginas."@es, "Define os termos usados para descrever sites, por exemplo em sua configuração: seus títulos, autores, endereços, navegação e páginas."@pt ;
         o:created "2026-12-22"^^xsd:date ;
         o:issued "2026-12-22"^^xsd:date ;
-        o:modified "2026-12-26"^^xsd:date ;
+        o:modified "2026-12-27"^^xsd:date ;
         o:license <https://creativecommons.org/licenses/by/4.0/> ;
         o:copyrightNotice "© 2026 Matthieu Bosquet" ;
         o:language
@@ -46,6 +46,8 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             <http://publications.europa.eu/resource/authority/language/POR> ;
         o:preferredNamespacePrefix "site" ;
         o:preferredNamespaceUri "https://ns.rdf.link/site/"^^xsd:anyURI ;
+        o:example <https://example.rdf.link/site-examples/bakery/0.1.0> ;
+        o:testManifest <https://test.rdf.link/site/0.1.0> ;
     .
 
 

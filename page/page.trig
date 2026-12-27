@@ -49,6 +49,10 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             <http://publications.europa.eu/resource/authority/language/POR> ;
         o:preferredNamespacePrefix "page" ;
         o:preferredNamespaceUri "https://ns.rdf.link/page/"^^xsd:anyURI ;
+        o:example
+            <https://example.rdf.link/page-examples/bread/0.1.0>,
+            <https://example.rdf.link/page-examples/recipes/0.1.0> ;
+        o:testManifest <https://test.rdf.link/page/0.1.0> ;
     .
 
 

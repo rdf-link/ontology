@@ -31,7 +31,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         o:description "Defines the terms used to describe files and their formats: their addresses, media types and extensions."@en, "Définit les termes utilisés pour décrire des fichiers et leurs formats : leurs adresses, types de média et extensions."@fr, "Define los términos utilizados para describir archivos y sus formatos: sus direcciones, tipos de medio y extensiones."@es, "Define os termos usados para descrever arquivos e seus formatos: seus endereços, tipos de mídia e extensões."@pt ;
         o:created "2026-12-26"^^xsd:date ;
         o:issued "2026-12-26"^^xsd:date ;
-        o:modified "2026-12-26"^^xsd:date ;
+        o:modified "2026-12-27"^^xsd:date ;
         o:license <https://creativecommons.org/licenses/by/4.0/> ;
         o:copyrightNotice "© 2026 Matthieu Bosquet" ;
         o:language
@@ -41,6 +41,8 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             <http://publications.europa.eu/resource/authority/language/POR> ;
         o:preferredNamespacePrefix "file" ;
         o:preferredNamespaceUri "https://ns.rdf.link/file/"^^xsd:anyURI ;
+        o:example <https://example.rdf.link/file-examples/photo/0.1.0> ;
+        o:testManifest <https://test.rdf.link/file/0.1.0> ;
     .
 
 
