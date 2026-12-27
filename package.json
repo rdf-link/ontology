@@ -46,9 +46,6 @@
   ],
   "license": "CC-BY-4.0",
   "devDependencies": {
-    "@rdf-link/object": "^0.2",
-    "@rdf-link/shacl-test": "^0.1",
-    "n3": "^2",
-    "shacl-engine": "^1"
+    "n3": "^2"
   }
 }
