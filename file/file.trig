@@ -7,6 +7,7 @@ prefix dc:              <http://purl.org/dc/terms/>
 prefix o:               <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix resource:        <https://ns.rdf.link/resource/>
 prefix schema:          <https://schema.org/>
 prefix skos:            <http://www.w3.org/2004/02/skos/core#>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
@@ -19,7 +20,9 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         a owl:Ontology ;
         rdfs:isDefinedBy <https://ns.rdf.link/file/> ;
         rdfs:seeAlso <https://ontology.rdf.link/file/> ;
-        owl:imports <https://ns.rdf.link/ontology/0.1.0> ;
+        owl:imports
+            <https://ns.rdf.link/ontology/0.1.0>,
+            <https://ns.rdf.link/resource/0.1.0> ;
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://ns.rdf.link/file/0.1.0> ;
         owl:deprecated false ;
@@ -49,7 +52,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     ## Classes
     :File
         a owl:Class ;
-        rdfs:subClassOf schema:MediaObject ;
+        rdfs:subClassOf resource:Datable, resource:Identifiable, resource:Publishable, schema:MediaObject ;
         rdfs:isDefinedBy <https://ns.rdf.link/file/> ;
         rdfs:label "File"@en, "Fichier"@fr, "Archivo"@es, "Arquivo"@pt ;
         rdfs:comment "A file at a fixed address, in a single format, such as an image."@en, "Un fichier à une adresse fixe, dans un seul format, comme une image."@fr, "Un archivo en una dirección fija, en un solo formato, como una imagen."@es, "Um arquivo em um endereço fixo, em um único formato, como uma imagem."@pt ;
@@ -92,16 +95,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:isDefinedBy <https://ns.rdf.link/file/> ;
         rdfs:label "media type"@en, "type de média"@fr, "tipo de medio"@es, "tipo de mídia"@pt ;
         rdfs:comment "The media type of a format, as registered with IANA, such as text/turtle."@en, "Le type de média d'un format, tel qu'enregistré auprès de l'IANA, comme text/turtle."@fr, "El tipo de medio de un formato, tal como está registrado en la IANA, como text/turtle."@es, "O tipo de mídia de um formato, conforme registrado na IANA, como text/turtle."@pt ;
-    .
-
-    :url
-        a owl:DatatypeProperty ;
-        rdfs:subPropertyOf schema:url ;
-        rdfs:domain :File ;
-        rdfs:range xsd:anyURI ;
-        rdfs:isDefinedBy <https://ns.rdf.link/file/> ;
-        rdfs:label "URL"@en, "URL"@fr, "URL"@es, "URL"@pt ;
-        rdfs:comment "The fixed address of a file, in full or as a path on its site, such as /img/photo.jpg."@en, "L'adresse fixe d'un fichier, complète ou sous forme de chemin sur son site, comme /img/photo.jpg."@fr, "La dirección fija de un archivo, completa o como ruta en su sitio, como /img/photo.jpg."@es, "O endereço fixo de um arquivo, completo ou como caminho no seu site, como /img/photo.jpg."@pt ;
     .
 
 

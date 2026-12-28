@@ -353,6 +353,7 @@ Either way:
 | [`validation/validation.trig`](validation/validation.trig) | `https://ns.rdf.link/validation/` | Terms for describing data validation. |
 | [`file/file.trig`](file/file.trig) | `https://ns.rdf.link/file/` | Terms for describing files and their formats. |
 | [`page/page.trig`](page/page.trig) | `https://ns.rdf.link/page/` | Terms for describing web pages. |
+| [`resource/resource.trig`](resource/resource.trig) | `https://ns.rdf.link/resource/` | Terms for what resources have in common: identifiers, addresses, dates, titles, languages, references and versions. |
 | [`site/site.trig`](site/site.trig) | `https://ns.rdf.link/site/` | Terms for describing websites. |
 
 

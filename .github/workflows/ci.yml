@@ -31,5 +31,5 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      - run: npm install --no-save n3@2 shacl-engine@1 @rdf-link/object@0.2 @rdf-link/shacl-test@0.1
+      - run: npm install --no-save n3@2 shacl-engine@1 @rdf-link/object@0.8 @rdf-link/shacl-test@0.1
       - run: node .shapes/.github/scripts/validate.mjs .shapes

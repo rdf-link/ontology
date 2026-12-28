@@ -10,7 +10,9 @@ prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix page:            <https://ns.rdf.link/page/>
 prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix resource:        <https://ns.rdf.link/resource/>
 prefix schema:          <https://schema.org/>
+prefix vann:            <http://purl.org/vocab/vann/>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
@@ -52,17 +54,9 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
     ## Classes
-    :PageDefaults
-        a owl:Class ;
-        rdfs:subClassOf rdfs:Resource ;
-        rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
-        rdfs:label "Page defaults"@en, "Valeurs par défaut des pages"@fr, "Valores predeterminados de las páginas"@es, "Valores padrão das páginas"@pt ;
-        rdfs:comment "Values for the properties that pages don't set, given with the properties of the page ontology. They apply to every page of a site or, as an override, to the targets that they name with sh:targetClass and sh:targetNode."@en, "Des valeurs pour les propriétés que les pages ne définissent pas, données avec les propriétés de l'ontologie des pages. Elles s'appliquent à toutes les pages d'un site ou, comme exception, aux cibles qu'elles nomment avec sh:targetClass et sh:targetNode."@fr, "Valores para las propiedades que las páginas no definen, dados con las propiedades de la ontología de páginas. Se aplican a todas las páginas de un sitio o, como excepción, a los objetivos que nombran con sh:targetClass y sh:targetNode."@es, "Valores para as propriedades que as páginas não definem, dados com as propriedades da ontologia de páginas. Aplicam-se a todas as páginas de um site ou, como exceção, aos alvos que nomeiam com sh:targetClass e sh:targetNode."@pt ;
-    .
-
     :Site
         a owl:Class ;
-        rdfs:subClassOf schema:WebSite ;
+        rdfs:subClassOf resource:Describable, resource:Versionable, schema:WebSite ;
         rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
         rdfs:label "Site"@en, "Site"@fr, "Sitio"@es, "Site"@pt ;
         rdfs:comment "A website described with RDF Link terms."@en, "Un site web décrit avec les termes de RDF Link."@fr, "Un sitio web descrito con los términos de RDF Link."@es, "Um site descrito com os termos do RDF Link."@pt ;
@@ -110,16 +104,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:comment "The text that states who holds the copyright of a site."@en, "Le texte qui indique qui détient les droits d'auteur d'un site."@fr, "El texto que indica quién posee los derechos de autor de un sitio."@es, "O texto que indica quem detém os direitos autorais de um site."@pt ;
     .
 
-    :description
-        a owl:DatatypeProperty ;
-        rdfs:subPropertyOf dc:description, schema:description ;
-        rdfs:domain :Site ;
-        rdfs:range rdf:langString ;
-        rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
-        rdfs:label "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
-        rdfs:comment "A description of a site."@en, "Une description d'un site."@fr, "Una descripción de un sitio."@es, "Uma descrição de um site."@pt ;
-    .
-
     :favicon
         a owl:ObjectProperty ;
         rdfs:subPropertyOf schema:image ;
@@ -147,7 +131,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:range rdf:List ;
         rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
         rdfs:label "footer navigation"@en, "navigation du pied de page"@fr, "navegación del pie de página"@es, "navegação do rodapé"@pt ;
-        rdfs:comment "The ordered list of the links in the footer of a site."@en, "La liste ordonnée des liens du pied de page d'un site."@fr, "La lista ordenada de los enlaces del pie de página de un sitio."@es, "A lista ordenada das ligações do rodapé de um site."@pt ;
+        rdfs:comment "The ordered list of what is referred to in the footer of a site."@en, "La liste ordonnée des liens du pied de page d'un site."@fr, "La lista ordenada de los enlaces del pie de página de un sitio."@es, "A lista ordenada das ligações do rodapé de um site."@pt ;
     .
 
     :headerNavigation
@@ -157,7 +141,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:range rdf:List ;
         rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
         rdfs:label "header navigation"@en, "navigation de l'en-tête"@fr, "navegación del encabezado"@es, "navegação do cabeçalho"@pt ;
-        rdfs:comment "The ordered list of the links in the header of a site."@en, "La liste ordonnée des liens de l'en-tête d'un site."@fr, "La lista ordenada de los enlaces del encabezado de un sitio."@es, "A lista ordenada das ligações do cabeçalho de um site."@pt ;
+        rdfs:comment "The ordered list of what is referred to in the header of a site."@en, "La liste ordonnée des liens de l'en-tête d'un site."@fr, "La lista ordenada de los enlaces del encabezado de un sitio."@es, "A lista ordenada das ligações do cabeçalho de um site."@pt ;
     .
 
     :image
@@ -180,16 +164,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:comment "The text that describes a site's image to those who can't see it."@en, "Le texte qui décrit l'image d'un site aux personnes qui ne peuvent pas la voir."@fr, "El texto que describe la imagen de un sitio a quienes no pueden verla."@es, "O texto que descreve a imagem de um site para quem não pode vê-la."@pt ;
     .
 
-    :link
-        a owl:ObjectProperty ;
-        rdfs:subPropertyOf dc:references ;
-        rdfs:domain :Site ;
-        rdfs:range page:Link ;
-        rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
-        rdfs:label "link"@en, "lien"@fr, "enlace"@es, "link"@pt ;
-        rdfs:comment "A page that a site refers to, on the same site or another."@en, "Une page à laquelle un site fait référence, sur le même site ou un autre."@fr, "Una página a la que un sitio hace referencia, en el mismo sitio o en otro."@es, "Uma página à qual um site faz referência, no mesmo site ou em outro."@pt ;
-    .
-
     :logo
         a owl:ObjectProperty ;
         rdfs:subPropertyOf schema:image ;
@@ -198,6 +172,26 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
         rdfs:label "logo"@en, "logo"@fr, "logotipo"@es, "logotipo"@pt ;
         rdfs:comment "The logo of a site."@en, "Le logo d'un site."@fr, "El logotipo de un sitio."@es, "O logotipo de um site."@pt ;
+    .
+
+    :namespacePrefix
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf vann:preferredNamespacePrefix ;
+        rdfs:domain :Site ;
+        rdfs:range xsd:string ;
+        rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
+        rdfs:label "namespace prefix"@en, "préfixe d'espace de noms"@fr, "prefijo de espacio de nombres"@es, "prefixo de namespace"@pt ;
+        rdfs:comment "The prefix that stands for the namespace URI of a site, such as notes, so that notes:lorem is https://notes.rdf.link/lorem."@en, "Le préfixe qui représente l'URI d'espace de noms d'un site, comme notes, de sorte que notes:lorem est https://notes.rdf.link/lorem."@fr, "El prefijo que representa el URI de espacio de nombres de un sitio, como notes, de modo que notes:lorem es https://notes.rdf.link/lorem."@es, "O prefixo que representa o URI de namespace de um site, como notes, de modo que notes:lorem é https://notes.rdf.link/lorem."@pt ;
+    .
+
+    :namespaceUri
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf vann:preferredNamespaceUri ;
+        rdfs:domain :Site ;
+        rdfs:range xsd:anyURI ;
+        rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
+        rdfs:label "namespace URI"@en, "URI d'espace de noms"@fr, "URI de espacio de nombres"@es, "URI de namespace"@pt ;
+        rdfs:comment "What the URI of anything on a site starts with, followed by its identifier: with https://notes.rdf.link/, lorem is https://notes.rdf.link/lorem."@en, "Ce par quoi commence l'URI de toute chose d'un site, suivi de son identifiant : avec https://notes.rdf.link/, lorem est https://notes.rdf.link/lorem."@fr, "Con lo que empieza el URI de cualquier cosa de un sitio, seguido de su identificador: con https://notes.rdf.link/, lorem es https://notes.rdf.link/lorem."@es, "Aquilo com que começa o URI de qualquer coisa de um site, seguido do seu identificador: com https://notes.rdf.link/, lorem é https://notes.rdf.link/lorem."@pt ;
     .
 
     :notFoundPage
@@ -210,16 +204,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:comment "The page that a site shows for an address that has none."@en, "La page qu'un site affiche pour une adresse qui n'en a pas."@fr, "La página que un sitio muestra para una dirección que no tiene ninguna."@es, "A página que um site mostra para um endereço que não tem nenhuma."@pt ;
     .
 
-    :override
-        a owl:ObjectProperty ;
-        rdfs:subPropertyOf owl:topObjectProperty ;
-        rdfs:domain :PageDefaults ;
-        rdfs:range :PageDefaults ;
-        rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
-        rdfs:label "override"@en, "exception"@fr, "excepción"@es, "exceção"@pt ;
-        rdfs:comment "Defaults that replace these for the pages they target. Those that target a page itself replace those that target its class."@en, "Des valeurs par défaut qui remplacent celles-ci pour les pages qu'elles ciblent. Celles qui ciblent une page elle-même remplacent celles qui ciblent sa classe."@fr, "Valores predeterminados que sustituyen a estos en las páginas a las que se dirigen. Los que se dirigen a una página concreta sustituyen a los que se dirigen a su clase."@es, "Valores padrão que substituem estes nas páginas que têm como alvo. Os que têm como alvo a própria página substituem os que têm como alvo a sua classe."@pt ;
-    .
-
     :page
         a owl:ObjectProperty ;
         rdfs:subPropertyOf dc:hasPart, schema:hasPart ;
@@ -230,24 +214,14 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:comment "A page of a site."@en, "Une page d'un site."@fr, "Una página de un sitio."@es, "Uma página de um site."@pt ;
     .
 
-    :pageDefaults
+    :reference
         a owl:ObjectProperty ;
-        rdfs:subPropertyOf owl:topObjectProperty ;
+        rdfs:subPropertyOf dc:hasPart, schema:hasPart ;
         rdfs:domain :Site ;
-        rdfs:range :PageDefaults ;
+        rdfs:range resource:Referenceable ;
         rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
-        rdfs:label "page defaults"@en, "valeurs par défaut des pages"@fr, "valores predeterminados de las páginas"@es, "valores padrão das páginas"@pt ;
-        rdfs:comment "The values that every page of a site takes for the properties it doesn't set."@en, "Les valeurs que prend chaque page d'un site pour les propriétés qu'elle ne définit pas."@fr, "Los valores que toma cada página de un sitio para las propiedades que no define."@es, "Os valores que cada página de um site assume para as propriedades que não define."@pt ;
-    .
-
-    :repository
-        a owl:ObjectProperty ;
-        rdfs:subPropertyOf dc:relation ;
-        rdfs:domain :Site ;
-        rdfs:range rdfs:Resource ;
-        rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
-        rdfs:label "repository"@en, "dépôt"@fr, "repositorio"@es, "repositório"@pt ;
-        rdfs:comment "The repository that holds the source of a site."@en, "Le dépôt qui contient les sources d'un site."@fr, "El repositorio que contiene el código fuente de un sitio."@es, "O repositório que contém o código-fonte de um site."@pt ;
+        rdfs:label "reference"@en, "référence"@fr, "referencia"@es, "referência"@pt ;
+        rdfs:comment "A reference that a site has, to something of its own or elsewhere."@en, "Une référence d'un site, à une chose qui est la sienne ou située ailleurs."@fr, "Una referencia de un sitio, a algo suyo o de otra parte."@es, "Uma referência de um site, a algo seu ou de outro lugar."@pt ;
     .
 
     :robots
@@ -288,16 +262,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
         rdfs:label "theme colour"@en, "couleur du thème"@fr, "color del tema"@es, "cor do tema"@pt ;
         rdfs:comment "The CSS colour that browsers can show around a site's pages, such as #0f4b69."@en, "La couleur CSS que les navigateurs peuvent afficher autour des pages d'un site, comme #0f4b69."@fr, "El color CSS que los navegadores pueden mostrar alrededor de las páginas de un sitio, como #0f4b69."@es, "A cor CSS que os navegadores podem mostrar ao redor das páginas de um site, como #0f4b69."@pt ;
-    .
-
-    :title
-        a owl:AnnotationProperty ;
-        rdfs:subPropertyOf dc:title, rdfs:label, schema:name ;
-        rdfs:domain :Site ;
-        rdfs:range rdf:langString ;
-        rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
-        rdfs:label "title"@en, "titre"@fr, "título"@es, "título"@pt ;
-        rdfs:comment "The title of a site."@en, "Le titre d'un site."@fr, "El título de un sitio."@es, "O título de um site."@pt ;
     .
 
     :touchIcon

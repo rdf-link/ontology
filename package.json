@@ -1,6 +1,6 @@
 {
   "name": "@rdf-link/ontology",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "The RDF Link ontologies",
   "type": "module",
   "exports": {
@@ -8,6 +8,7 @@
     "./file": "./file/file.trig",
     "./ontology": "./ontology/ontology.trig",
     "./page": "./page/page.trig",
+    "./resource": "./resource/resource.trig",
     "./site": "./site/site.trig",
     "./validation": "./validation/validation.trig"
   },
@@ -16,6 +17,7 @@
     "file/file.trig",
     "ontology/ontology.trig",
     "page/page.trig",
+    "resource/resource.trig",
     "site/site.trig",
     "validation/validation.trig"
   ],
