@@ -234,6 +234,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:comment "The file that tells crawlers which parts of a site they may visit."@en, "Le fichier qui indique aux robots d'indexation quelles parties d'un site ils peuvent visiter."@fr, "El archivo que indica a los rastreadores qué partes de un sitio pueden visitar."@es, "O ficheiro que indica aos rastreadores que partes de um site podem visitar."@pt ;
     .
 
+    :script
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf dc:requires ;
+        rdfs:domain :Site ;
+        rdfs:range file:File ;
+        rdfs:isDefinedBy <https://ns.rdf.link/site/> ;
+        rdfs:label "script"@en, "script"@fr, "script"@es, "script"@pt ;
+        rdfs:comment "A script that every page of a site loads."@en, "Un script que charge chaque page d'un site."@fr, "Un script que carga cada página de un sitio."@es, "Um script que cada página de um site carrega."@pt ;
+    .
+
     :searchFilter
         a owl:ObjectProperty ;
         rdfs:subPropertyOf owl:topObjectProperty ;
